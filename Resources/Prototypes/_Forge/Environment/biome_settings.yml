@@ -1,0 +1,96 @@
+- type: biome
+  id: Desert
+  # === ВРЕМЯ СУТОК ===
+  dayDurationMinutes: 10 # Длительность полного цикла день/ночь в минутах (24 игровых часа)
+  dayDurationJitter: 1 # Случайное отклонение длительности цикла ±N минут (для разнообразия между раундами)
+  # === ТЕМПЕРАТУРА ===
+  temperatureBase: 300 # Базовая температура в Кельвинах (27°C), центральная точка синусоиды
+  temperatureAmplitude: 18 # Амплитуда колебаний температуры (пик в полдень, минимум в полночь)
+  temperatureJitter: 3 # Случайное ежедневное отклонение температуры ±N Кельвинов (уникально каждый игровой день)
+  # === ОБЛАКА ===
+  cloudMinEvents: 0 # Минимальное количество облачных событий за игровой день
+  cloudMaxEvents: 2 # Максимальное количество облачных событий за игровой день
+  cloudMinDuration: 0.05 # Минимальная длительность облачного события (доля от дня, 0.05 = 5% дня)
+  cloudMaxDuration: 0.3 # Максимальная длительность облачного события (доля от дня, 0.3 = 30% дня)
+  cloudFadeInSeconds: 20 # Время появления облаков в секундах (плавное увеличение прозрачности 0→1)
+  cloudFadeOutSeconds: 20 # Время исчезновения облаков в секундах (плавное уменьшение прозрачности 1→0)
+  # === ОСВЕЩЕНИЕ ===
+  lightMinLevel: 0.20 # Минимальный уровень освещения (ночью), множитель яркости 0.0-1.0+
+  lightMaxLevel: 3 # Максимальный уровень освещения (днём), множитель яркости 0.0-1.0+
+  lightClipLevel: 1.25 # Порог обрезки света (предотвращает переэкспозицию)
+  lightOriginalColor: "#C8B084" # Базовый цвет освещения карты (песочно-золотистый для пустыни)
+  # === ТУМАН ===
+  fogMinAlpha: 0 # Минимальная прозрачность тумана (когда туман неактивен)
+  fogMaxAlpha: 0.35 # Максимальная прозрачность тумана (активен на рассвете/утром/днём)
+  fogColor: "#BBA57A" # Цвет тумана (песочно-бежевый для пустыни)
+  fogFadeInSeconds: 12 # Время появления тумана в секундах
+  fogFadeOutSeconds: 10 # Время рассеивания тумана в секундах
+
+- type: biome
+  id: Jungle
+  dayDurationMinutes: 10
+  dayDurationJitter: 1
+  temperatureBase: 303
+  temperatureAmplitude: 12
+  temperatureJitter: 2.5
+  cloudMinEvents: 2
+  cloudMaxEvents: 4
+  cloudMinDuration: 0.1
+  cloudMaxDuration: 0.6
+  cloudFadeInSeconds: 30
+  cloudFadeOutSeconds: 30
+  lightMinLevel: 0.25
+  lightMaxLevel: 3
+  lightClipLevel: 1.25
+  lightOriginalColor: "#6A7D55"
+  fogMinAlpha: 0
+  fogMaxAlpha: 0.40
+  fogColor: "#4E6242"
+  fogFadeInSeconds: 14
+  fogFadeOutSeconds: 12
+
+- type: biome
+  id: Arctic
+  dayDurationMinutes: 10
+  dayDurationJitter: 1
+  temperatureBase: 270
+  temperatureAmplitude: 8
+  temperatureJitter: 2
+  cloudMinEvents: 1
+  cloudMaxEvents: 3
+  cloudMinDuration: 0.2
+  cloudMaxDuration: 1.0
+  cloudFadeInSeconds: 40
+  cloudFadeOutSeconds: 40
+  lightMinLevel: 0.15
+  lightMaxLevel: 3
+  lightClipLevel: 1.25
+  lightOriginalColor: "#B5C8D6"
+  fogMinAlpha: 0
+  fogMaxAlpha: 0.30
+  fogColor: "#BFD7E4"
+  fogFadeInSeconds: 12
+  fogFadeOutSeconds: 12
+
+- type: biome
+  id: Temperate
+  dayDurationMinutes: 10
+  dayDurationJitter: 1
+  temperatureBase: 290
+  temperatureAmplitude: 10
+  temperatureJitter: 2
+  cloudMinEvents: 1
+  cloudMaxEvents: 3
+  cloudMinDuration: 0.1
+  cloudMaxDuration: 0.5
+  cloudFadeInSeconds: 25
+  cloudFadeOutSeconds: 25
+  lightMinLevel: 0.20
+  lightMaxLevel: 3
+  lightClipLevel: 1.25
+  lightOriginalColor: "#B8C0C4"
+  fogMinAlpha: 0
+  fogMaxAlpha: 0.30
+  fogColor: "#AEB6BB"
+  fogFadeInSeconds: 12
+  fogFadeOutSeconds: 10

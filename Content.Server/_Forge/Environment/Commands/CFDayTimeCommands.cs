@@ -1,29 +1,15 @@
 using Content.Server.Administration;
-using Content.Shared._Forge.DayNight;
+using Content.Shared._Forge.Environment;
+using Content.Shared._Forge.Environment.Components;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
 using Robust.Shared.IoC;
 using Robust.Shared.Localization;
-using Robust.Shared.Map;
 
-namespace Content.Server._Forge.DayNight;
+namespace Content.Server._Forge.Environment.Commands;
 
 internal static class CFDayTimeCommandHelper
 {
-    public static bool TryParseMapId(string arg, out MapId mapId)
-    {
-        mapId = default;
-        if (!int.TryParse(arg, out var id))
-            return false;
-        mapId = new MapId(id);
-        return true;
-    }
-
-    public static CompletionResult CompleteMapIds()
-    {
-        return CompletionResult.FromHintOptions(CompletionHelper.MapIds(IoCManager.Resolve<IEntityManager>()), "Map Id");
-    }
-
     public static string GetPhaseName(CFDayPhase phase)
     {
         return phase switch
@@ -39,6 +25,16 @@ internal static class CFDayTimeCommandHelper
             _ => Loc.GetString("dayphase-day"),
         };
     }
+
+    public static bool TryGetEnvironment([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out CFRoundEnvironmentComponent? controller)
+    {
+        controller = null;
+        var entManager = IoCManager.Resolve<IEntityManager>();
+        var query = entManager.EntityQueryEnumerator<CFRoundEnvironmentComponent>();
+        if (!query.MoveNext(out _, out controller))
+            return false;
+        return true;
+    }
 }
 
 [AdminCommand(AdminFlags.Host)]
@@ -50,38 +46,20 @@ public sealed class CFGetDayPhaseCommand : IConsoleCommand
 
     public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
-        if (args.Length == 1)
-            return CFDayTimeCommandHelper.CompleteMapIds();
-
         return CompletionResult.Empty;
     }
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        if (args.Length != 1)
-        {
-            shell.WriteError(Loc.GetString("command-cfgetdayphase-usage"));
-            return;
-        }
-
-        if (!CFDayTimeCommandHelper.TryParseMapId(args[0], out var mapId))
-        {
-            shell.WriteError(Loc.GetString("command-cfgetdayphase-invalid-map"));
-            return;
-        }
-
-        var entManager = IoCManager.Resolve<IEntityManager>();
-        var timeSys = entManager.System<CFDayNightTimeSystem>();
-
-        if (!timeSys.TryGetTime(mapId, out var info))
+        if (!CFDayTimeCommandHelper.TryGetEnvironment(out var controller))
         {
             shell.WriteError(Loc.GetString("command-cfgetdayphase-no-cycle"));
             return;
         }
 
         shell.WriteLine(Loc.GetString("command-cfgetdayphase-success",
-            ("phase", CFDayTimeCommandHelper.GetPhaseName(info.Phase)),
-            ("day", info.DayNumber)));
+            ("phase", CFDayTimeCommandHelper.GetPhaseName(controller.CurrentPhase)),
+            ("day", controller.CurrentDay)));
     }
 }
 
@@ -94,39 +72,21 @@ public sealed class CFGetDayTimeCommand : IConsoleCommand
 
     public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
-        if (args.Length == 1)
-            return CFDayTimeCommandHelper.CompleteMapIds();
-
         return CompletionResult.Empty;
     }
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        if (args.Length != 1)
-        {
-            shell.WriteError(Loc.GetString("command-cfgetdaytime-usage"));
-            return;
-        }
-
-        if (!CFDayTimeCommandHelper.TryParseMapId(args[0], out var mapId))
-        {
-            shell.WriteError(Loc.GetString("command-cfgetdaytime-invalid-map"));
-            return;
-        }
-
-        var entManager = IoCManager.Resolve<IEntityManager>();
-        var timeSys = entManager.System<CFDayNightTimeSystem>();
-
-        if (!timeSys.TryGetTime(mapId, out var info))
+        if (!CFDayTimeCommandHelper.TryGetEnvironment(out var controller))
         {
             shell.WriteError(Loc.GetString("command-cfgetdaytime-no-cycle"));
             return;
         }
 
-        var timeText = $"{info.Hour:D2}:{info.Minute:D2}";
+        var timeText = $"{controller.CurrentHour:D2}:{controller.CurrentMinute:D2}";
         shell.WriteLine(Loc.GetString("command-cfgetdaytime-success",
             ("time", timeText),
-            ("day", info.DayNumber)));
+            ("day", controller.CurrentDay)));
     }
 }
 
@@ -139,39 +99,21 @@ public sealed class CFGetDayInfoCommand : IConsoleCommand
 
     public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
-        if (args.Length == 1)
-            return CFDayTimeCommandHelper.CompleteMapIds();
-
         return CompletionResult.Empty;
     }
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        if (args.Length != 1)
-        {
-            shell.WriteError(Loc.GetString("command-cfgetdayinfo-usage"));
-            return;
-        }
-
-        if (!CFDayTimeCommandHelper.TryParseMapId(args[0], out var mapId))
-        {
-            shell.WriteError(Loc.GetString("command-cfgetdayinfo-invalid-map"));
-            return;
-        }
-
-        var entManager = IoCManager.Resolve<IEntityManager>();
-        var timeSys = entManager.System<CFDayNightTimeSystem>();
-
-        if (!timeSys.TryGetTime(mapId, out var info))
+        if (!CFDayTimeCommandHelper.TryGetEnvironment(out var controller))
         {
             shell.WriteError(Loc.GetString("command-cfgetdayinfo-no-cycle"));
             return;
         }
 
-        var timeText = $"{info.Hour:D2}:{info.Minute:D2}";
+        var timeText = $"{controller.CurrentHour:D2}:{controller.CurrentMinute:D2}";
         shell.WriteLine(Loc.GetString("command-cfgetdayinfo-success",
-            ("day", info.DayNumber),
-            ("phase", CFDayTimeCommandHelper.GetPhaseName(info.Phase)),
+            ("day", controller.CurrentDay),
+            ("phase", CFDayTimeCommandHelper.GetPhaseName(controller.CurrentPhase)),
             ("time", timeText)));
     }
 }

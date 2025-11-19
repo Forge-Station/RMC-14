@@ -63,7 +63,67 @@ public abstract class SharedLightCycleSystem : EntitySystem
         var waveLength = MathF.Max(1, (float) comp.Duration.TotalSeconds);
         var crest = MathF.Max(0f, comp.MaxLightLevel);
         var shift = MathF.Max(0f, comp.MinLightLevel);
-        return Math.Min(comp.ClipLight, CalculateCurve(time, waveLength, crest, shift, 6));
+        
+        // Forge: Choose between piecewise (realistic) or legacy sine-based calculation
+        if (comp.UsePiecewiseLightCycle)
+        {
+            // Piecewise function for extended daylight plateau
+            return Math.Min(comp.ClipLight, CalculatePiecewiseCurve(time, waveLength, crest, shift));
+        }
+        else
+        {
+            // Legacy sine-based calculation for backward compatibility
+            return Math.Min(comp.ClipLight, CalculateCurve(time, waveLength, crest, shift, 6));
+        }
+    }
+    
+    /// <summary>
+    /// Forge: Piecewise function for realistic day/night cycle with extended daylight hours.
+    /// Creates a plateau during daytime (08:00-18:00) for 10 game hours of full brightness,
+    /// with smooth hermite-interpolated transitions for sunrise (06:00-08:00) and sunset (18:00-20:00).
+    /// This prevents the issue where darkness falls too early (around 18:00 game time).
+    /// </summary>
+    /// <param name="time">Current time in seconds</param>
+    /// <param name="waveLength">Full cycle duration in seconds</param>
+    /// <param name="crest">Maximum light level (daytime)</param>
+    /// <param name="shift">Minimum light level (nighttime)</param>
+    /// <returns>Current light level</returns>
+    private static float CalculatePiecewiseCurve(float time, float waveLength, float crest, float shift)
+    {
+        // Normalize time to 0-1 range (0 = midnight, 0.5 = noon, 1 = midnight)
+        var normalizedTime = (time % waveLength) / waveLength;
+        
+        // Forge: Define day/night boundaries (as fraction of full 24-hour cycle)
+        const float sunriseStart = 0.25f;  // 06:00 game time
+        const float sunriseEnd = 0.33333f; // 08:00 game time  
+        const float sunsetStart = 0.75f;   // 18:00 game time
+        const float sunsetEnd = 0.83333f;  // 20:00 game time
+        
+        if (normalizedTime >= sunriseEnd && normalizedTime < sunsetStart)
+        {
+            // Forge: DAYTIME PLATEAU (08:00 - 18:00) - Full brightness for 10 game hours
+            return crest;
+        }
+        else if (normalizedTime >= sunriseStart && normalizedTime < sunriseEnd)
+        {
+            // Forge: SUNRISE (06:00 - 08:00) - Smooth transition from night to day
+            var progress = (normalizedTime - sunriseStart) / (sunriseEnd - sunriseStart);
+            // Hermite interpolation (smoothstep) for natural-looking transition
+            var smoothProgress = progress * progress * (3f - 2f * progress);
+            return shift + (crest - shift) * smoothProgress;
+        }
+        else if (normalizedTime >= sunsetStart && normalizedTime < sunsetEnd)
+        {
+            // Forge: SUNSET (18:00 - 20:00) - Smooth transition from day to night
+            var progress = (normalizedTime - sunsetStart) / (sunsetEnd - sunsetStart);
+            var smoothProgress = progress * progress * (3f - 2f * progress);
+            return crest - (crest - shift) * smoothProgress;
+        }
+        else
+        {
+            // Forge: NIGHTTIME PLATEAU (20:00 - 06:00) - Minimal brightness for 10 game hours
+            return shift;
+        }
     }
 
     /// <summary>

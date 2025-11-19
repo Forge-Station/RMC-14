@@ -1,0 +1,539 @@
+using System.Numerics;
+using Robust.Shared.Prototypes;
+using Content.Server._Forge.RoundSeed;
+using Content.Shared._Forge.Environment;
+using Content.Shared._Forge.Environment.Components;
+using Content.Shared.GameTicking;
+using Robust.Shared.Localization;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
+using Robust.Shared.Maths;
+
+namespace Content.Server._Forge.Environment.Systems;
+
+/// <summary>
+///     Global environment controller system.
+///     Manages time of day, temperature, and cloud states for the entire round.
+///     All calculations are deterministic based on round seed.
+    /// </summary>
+    public sealed class CFRoundEnvironmentSystem : EntitySystem
+    {
+        [Dependency] private readonly CFRoundSeedSystem _roundSeed = default!;
+        [Dependency] private readonly IGameTiming _timing = default!;
+        [Dependency] private readonly IPrototypeManager _proto = default!;
+
+        private EntityUid? _controllerUid;
+        private CFRoundEnvironmentComponent? _controller;
+        private BiomePrototype? _biome;
+        private int _cachedRoundSeed;
+        private bool _initialized = false;
+
+        private TimeSpan _nextUpdate;
+        private TimeSpan _lastUpdate;
+        private TimeSpan _roundStartTime;
+        private TimeSpan _cycleDuration;
+        private Vector2 _cloudDrift;
+        private float _startTimeOffset;
+        private float _dailyTemperatureJitter;
+
+        // Server-only cloud state
+        private List<CloudEvent> _todaysCloudEvents = new();
+        private CFCloudLayerPhase _cloudPhase = CFCloudLayerPhase.Inactive;
+        private int _currentCloudEventIndex = -1;
+        private bool _fogDesired = false;
+        private Vector2 _fogDrift = Vector2.Zero;
+
+        public override void Initialize()
+        {
+            base.Initialize();
+
+            SubscribeLocalEvent<CFRoundEnvironmentComponent, ComponentStartup>(OnStartup);
+            SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        }
+
+        private void OnRoundRestart(RoundRestartCleanupEvent ev)
+        {
+            _controllerUid = null;
+            _controller = null;
+            _biome = null;
+            _cachedRoundSeed = 0;
+            _initialized = false;
+            _cloudDrift = Vector2.Zero;
+            _startTimeOffset = 0f;
+            _dailyTemperatureJitter = 0f;
+            _nextUpdate = TimeSpan.Zero;
+            _lastUpdate = TimeSpan.Zero;
+            _todaysCloudEvents.Clear();
+            _cloudPhase = CFCloudLayerPhase.Inactive;
+            _currentCloudEventIndex = -1;
+        }
+
+        private void OnStartup(EntityUid uid, CFRoundEnvironmentComponent component, ref ComponentStartup args)
+        {
+            if (_initialized)
+            {
+                Log.Warning(Loc.GetString("environment-system-multiple-controllers", ("entity", ToPrettyString(uid))));
+                return;
+            }
+
+            _controllerUid = uid;
+            _controller = component;
+
+            // Load biome settings
+            if (!_proto.TryIndex(component.Biome, out _biome))
+            {
+                Log.Warning($"Unknown biome '{component.Biome}', falling back to Temperate");
+                if (!_proto.TryIndex("Temperate", out _biome))
+                {
+                    Log.Error("Fallback biome 'Temperate' not found!");
+                    return;
+                }
+            }
+
+            // Get round seed for determinism
+            var (seed, _, _) = _roundSeed.EnsureSeed();
+            _cachedRoundSeed = seed;
+
+            // Initialize deterministic RNG
+            var rng = new Random(_cachedRoundSeed);
+
+            // Deterministic start time offset (random time of day)
+            _startTimeOffset = rng.NextFloat(0f, 1f);
+
+            // Deterministic cycle duration (with small variance based on seed)
+            var durationVariance = rng.NextFloat(-_biome.DayDurationJitter, _biome.DayDurationJitter);
+            var cycleDurationMinutes = _biome.DayDurationMinutes + durationVariance;
+            _cycleDuration = TimeSpan.FromMinutes(Math.Max(5f, cycleDurationMinutes));
+
+            // Store cycle duration in component for LightCycle synchronization
+            component.CycleDurationMinutes = (float)_cycleDuration.TotalMinutes;
+
+            // Deterministic cloud drift
+            var driftAngle = rng.NextFloat(0f, MathF.Tau);
+            var driftSpeed = rng.NextFloat(0.6f, 1.2f);
+            _cloudDrift = new Vector2(MathF.Cos(driftAngle), MathF.Sin(driftAngle)) * driftSpeed;
+
+            // Initialize fog color from biome
+            component.FogColor = _biome.FogColor;
+
+            _roundStartTime = _timing.CurTime;
+            _lastUpdate = _roundStartTime;
+            _initialized = true;
+
+            Log.Info(Loc.GetString("environment-system-initialized",
+                ("biome", component.Biome),
+                ("seed", _cachedRoundSeed),
+                ("offset", _startTimeOffset.ToString("F2")),
+                ("duration", _cycleDuration.TotalMinutes.ToString("F1"))));
+        }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (!_initialized || _controller == null || _biome == null)
+            return;
+
+        // Throttle updates to once per second
+        var curTime = _timing.CurTime;
+        if (curTime < _nextUpdate)
+            return;
+
+        _nextUpdate = curTime + TimeSpan.FromSeconds(1.0);
+        var updateDelta = (float)(curTime - _lastUpdate).TotalSeconds;
+        _lastUpdate = curTime;
+
+        // Calculate current time
+        var elapsed = curTime - _roundStartTime;
+        var totalDaysRaw = elapsed / _cycleDuration;
+
+        // Apply start time offset to both day and phase so midnight aligns with day boundaries.
+        var totalDaysShifted = totalDaysRaw + _startTimeOffset;
+        var currentDay = (long)Math.Floor(totalDaysShifted) + 1;
+        var dayProgress = totalDaysShifted - Math.Floor(totalDaysShifted);
+        var normalizedTime = (float)dayProgress;
+
+        // Calculate hour and minute over a 24h day
+        const float minutesPerDay = 24f * 60f;
+        var currentMinuteOfDay = normalizedTime * minutesPerDay;
+        var hour = (int)(currentMinuteOfDay / 60) % 24;
+        var minute = (int)(currentMinuteOfDay % 60);
+
+        // Calculate phase based on time of day (8 phases)
+        var phase = GetPhase(hour, minute);
+
+        // Update cloud state (must be done before temperature calculation to ensure correct daily jitter)
+        if (currentDay != _controller.CurrentDay)
+        {
+            GenerateCloudEventsForDay(currentDay);
+        }
+
+        UpdateCloudState(normalizedTime, updateDelta);
+        UpdateFogState(currentDay, phase, updateDelta);
+
+        // Calculate temperature (sinusoidal variation, peak around midday)
+        // Must be after GenerateCloudEventsForDay to use correct _dailyTemperatureJitter
+        var seasonal = (float)Math.Sin((normalizedTime - 0.25f) * Math.Tau);
+        var temperature = _biome.TemperatureBase + _biome.TemperatureAmplitude * seasonal + _dailyTemperatureJitter;
+
+        // Write computed state to component
+        var dirty = false;
+
+        if (_controller.CurrentDay != currentDay)
+        {
+            _controller.CurrentDay = currentDay;
+            dirty = true;
+        }
+
+        if (_controller.CurrentHour != hour)
+        {
+            _controller.CurrentHour = hour;
+            dirty = true;
+        }
+
+        if (_controller.CurrentMinute != minute)
+        {
+            _controller.CurrentMinute = minute;
+            dirty = true;
+        }
+
+        if (!MathHelper.CloseTo(_controller.NormalizedTime, normalizedTime))
+        {
+            _controller.NormalizedTime = normalizedTime;
+            dirty = true;
+        }
+
+        if (_controller.CurrentPhase != phase)
+        {
+            _controller.CurrentPhase = phase;
+            dirty = true;
+        }
+
+        if (!MathHelper.CloseTo(_controller.CurrentTemperature, temperature))
+        {
+            _controller.CurrentTemperature = temperature;
+            dirty = true;
+        }
+
+        if (_controller.CloudDrift != _cloudDrift)
+        {
+            _controller.CloudDrift = _cloudDrift;
+            dirty = true;
+        }
+
+        if (dirty && _controllerUid != null)
+        {
+            Dirty(_controllerUid.Value, _controller);
+        }
+    }
+
+    /// <summary>
+    ///     Generates deterministic cloud events for the given day.
+    /// </summary>
+    private void GenerateCloudEventsForDay(long dayNumber)
+    {
+        if (_controller == null || _biome == null)
+            return;
+
+        _todaysCloudEvents.Clear();
+        _currentCloudEventIndex = -1;
+
+        // Create deterministic seed for this day
+        var daySeed = MakeSeed(_cachedRoundSeed, dayNumber);
+        var rng = new Random(daySeed);
+
+        // Determine number of events
+        var targetEventCount = rng.Next(_biome.CloudMinEvents, _biome.CloudMaxEvents + 1);
+
+        var events = new List<CloudEvent>();
+        var maxAttempts = targetEventCount * 3; // Allow multiple retries to handle overlaps
+        var attempts = 0;
+
+        for (var i = 0; i < targetEventCount && attempts < maxAttempts; attempts++)
+        {
+            var duration = (float)(rng.NextDouble() * (_biome.CloudMaxDuration - _biome.CloudMinDuration) + _biome.CloudMinDuration);
+            duration = MathHelper.Clamp(duration, _biome.CloudMinDuration, 1.0f);
+
+            float startTime, endTime;
+            if (duration >= 1.0f)
+            {
+                startTime = 0f;
+                endTime = 1.0f;
+            }
+            else
+            {
+                var maxStartTime = 1f - duration;
+                startTime = (float)rng.NextDouble() * maxStartTime;
+                endTime = startTime + duration;
+            }
+
+            // Check for overlap
+            var overlaps = false;
+            foreach (var existingEvent in events)
+            {
+                if (!(endTime <= existingEvent.StartTime || startTime >= existingEvent.EndTime))
+                {
+                    overlaps = true;
+                    break;
+                }
+            }
+
+            if (!overlaps)
+            {
+                events.Add(new CloudEvent
+                {
+                    StartTime = startTime,
+                    EndTime = endTime
+                });
+                i++; // Successfully added event
+            }
+        }
+
+        if (events.Count < targetEventCount)
+        {
+            Log.Debug(Loc.GetString("environment-system-cloud-overlap",
+                ("target", targetEventCount),
+                ("actual", events.Count),
+                ("day", dayNumber)));
+        }
+
+        // Sort by start time
+        events.Sort((a, b) => a.StartTime.CompareTo(b.StartTime));
+        _todaysCloudEvents = events;
+
+        var driftAngle = rng.NextFloat(0f, MathF.Tau);
+        var driftSpeed = rng.NextFloat(0.6f, 1.2f);
+        _cloudDrift = new Vector2(MathF.Cos(driftAngle), MathF.Sin(driftAngle)) * driftSpeed;
+
+        // Fog drift (slower than restricted range baseline)
+        var fogAngle = rng.NextFloat(0f, MathF.Tau);
+        var fogSpeed = rng.NextFloat(0.05f, 0.25f);
+        _fogDrift = new Vector2(MathF.Cos(fogAngle), MathF.Sin(fogAngle)) * fogSpeed;
+
+        // Generate daily temperature jitter
+        _dailyTemperatureJitter = (float)((rng.NextDouble() * 2 - 1) * _biome.TemperatureJitter);
+
+        // Set fog color from biome (once per day)
+        if (_controller != null && _controller.FogColor != _biome.FogColor)
+        {
+            _controller.FogColor = _biome.FogColor;
+            if (_controllerUid != null)
+                Dirty(_controllerUid.Value, _controller);
+        }
+
+        Log.Debug(Loc.GetString("environment-system-cloud-events-generated",
+            ("count", events.Count),
+            ("day", dayNumber),
+            ("jitter", _dailyTemperatureJitter.ToString("F2"))));
+    }
+
+    /// <summary>
+    ///     Updates cloud state based on scheduled events.
+    /// </summary>
+    private void UpdateCloudState(float normalizedTime, float deltaTime)
+    {
+        if (_controller == null || _biome == null)
+            return;
+
+        // Find active event
+        var activeEventIndex = -1;
+        for (var i = 0; i < _todaysCloudEvents.Count; i++)
+        {
+            var evt = _todaysCloudEvents[i];
+            if (normalizedTime >= evt.StartTime && normalizedTime < evt.EndTime)
+            {
+                activeEventIndex = i;
+                break;
+            }
+        }
+
+        var shouldBeActive = activeEventIndex != -1;
+
+        // Track event changes
+        if (activeEventIndex != _currentCloudEventIndex)
+        {
+            _currentCloudEventIndex = activeEventIndex;
+            if (shouldBeActive && _cloudPhase == CFCloudLayerPhase.FadingOut)
+            {
+                // Resume fading in when a new event starts while we were fading out
+                _cloudPhase = CFCloudLayerPhase.FadingIn;
+            }
+        }
+
+        var dirty = false;
+
+        // Update phase
+        switch (_cloudPhase)
+        {
+            case CFCloudLayerPhase.Inactive:
+                if (!MathHelper.CloseTo(_controller.CloudOpacity, 0f))
+                {
+                    _controller.CloudOpacity = 0f;
+                    dirty = true;
+                }
+
+                if (_controller.CloudsActive)
+                {
+                    _controller.CloudsActive = false;
+                    dirty = true;
+                }
+
+                if (shouldBeActive)
+                {
+                    _cloudPhase = CFCloudLayerPhase.FadingIn;
+                    _controller.CloudsActive = true;
+                    _controller.CloudOpacity = 0f;
+                    dirty = true;
+                }
+                break;
+
+            case CFCloudLayerPhase.FadingIn:
+                dirty |= UpdateFade(_controller, deltaTime, _biome.CloudFadeInSeconds, increasing: true);
+
+                if (!shouldBeActive)
+                {
+                    _cloudPhase = CFCloudLayerPhase.FadingOut;
+                    dirty = true;
+                }
+                else if (MathHelper.CloseTo(_controller.CloudOpacity, 1f) || _biome.CloudFadeInSeconds <= 0f)
+                {
+                    _controller.CloudOpacity = 1f;
+                    _cloudPhase = CFCloudLayerPhase.Active;
+                    dirty = true;
+                }
+                break;
+
+            case CFCloudLayerPhase.Active:
+                _controller.CloudOpacity = 1f;
+
+                if (!shouldBeActive)
+                {
+                    _cloudPhase = CFCloudLayerPhase.FadingOut;
+                    dirty = true;
+                }
+                break;
+
+            case CFCloudLayerPhase.FadingOut:
+                dirty |= UpdateFade(_controller, deltaTime, _biome.CloudFadeOutSeconds, increasing: false);
+
+                if (shouldBeActive)
+                {
+                    _cloudPhase = CFCloudLayerPhase.FadingIn;
+                    dirty = true;
+                }
+                else if (_biome.CloudFadeOutSeconds <= 0f || _controller.CloudOpacity <= 0f)
+                {
+                    _controller.CloudOpacity = 0f;
+                    _controller.CloudsActive = false;
+                    _cloudPhase = CFCloudLayerPhase.Inactive;
+                    dirty = true;
+                }
+                break;
+        }
+
+        if (dirty && _controllerUid != null)
+        {
+            Dirty(_controllerUid.Value, _controller);
+        }
+    }
+
+    private void UpdateFogState(long currentDay, CFDayPhase phase, float deltaTime)
+    {
+        if (_controller == null || _biome == null || _controllerUid == null)
+            return;
+
+        // Desired fog active window: Dawn -> Day (inclusive)
+        _fogDesired = phase is CFDayPhase.Dawn or CFDayPhase.Morning or CFDayPhase.Day;
+        // TODO Forge: integrate with weather system (e.g., fog after rain)
+
+        var dirty = false;
+
+        // Fog color is set once per day in GenerateCloudEventsForDay
+        if (_controller.FogDrift != _fogDrift)
+        {
+            _controller.FogDrift = _fogDrift;
+            dirty = true;
+        }
+
+        var targetAlpha = _fogDesired ? _biome.FogMaxAlpha : _biome.FogMinAlpha;
+        var fadeDuration = _fogDesired ? _biome.FogFadeInSeconds : _biome.FogFadeOutSeconds;
+
+        if (fadeDuration <= 0f)
+        {
+            dirty |= !MathHelper.CloseTo(_controller.FogOpacity, targetAlpha);
+            _controller.FogOpacity = targetAlpha;
+        }
+        else
+        {
+            // Linear interpolation to reach targetAlpha in fadeDuration seconds
+            var current = _controller.FogOpacity;
+            var speed = 1f / fadeDuration;
+            var direction = targetAlpha - current;
+            var delta = speed * deltaTime * MathF.Sign(direction);
+            var next = MathHelper.Clamp(current + delta, MathF.Min(current, targetAlpha), MathF.Max(current, targetAlpha));
+            if (!MathHelper.CloseTo(next, current))
+            {
+                _controller.FogOpacity = next;
+                dirty = true;
+            }
+        }
+
+        var activeNow = _controller.FogOpacity > 0.001f;
+        if (_controller.FogActive != activeNow)
+        {
+            _controller.FogActive = activeNow;
+            dirty = true;
+        }
+
+        if (dirty)
+            Dirty(_controllerUid.Value, _controller);
+    }
+
+    private bool UpdateFade(CFRoundEnvironmentComponent component, float deltaTime, float duration, bool increasing)
+    {
+        if (duration <= 0f)
+        {
+            component.CloudOpacity = increasing ? 1f : 0f;
+            return true;
+        }
+
+        var delta = deltaTime / duration;
+        var previous = component.CloudOpacity;
+        component.CloudOpacity = MathHelper.Clamp01(component.CloudOpacity + (increasing ? delta : -delta));
+        component.CloudsActive = true;
+        return !MathHelper.CloseTo(previous, component.CloudOpacity);
+    }
+
+    private static CFDayPhase GetPhase(int hour, int minute)
+    {
+        var totalMinutes = hour * 60 + minute;
+        if (totalMinutes < 4 * 60)
+            return CFDayPhase.DeepNight;
+        if (totalMinutes < 6 * 60)
+            return CFDayPhase.Night;
+        if (totalMinutes < 7 * 60)
+            return CFDayPhase.Dawn;
+        if (totalMinutes < 12 * 60)
+            return CFDayPhase.Morning;
+        if (totalMinutes < 17 * 60)
+            return CFDayPhase.Day;
+        if (totalMinutes < 19 * 60)
+            return CFDayPhase.Afternoon;
+        if (totalMinutes < 21 * 60)
+            return CFDayPhase.Evening;
+        if (totalMinutes < 23 * 60)
+            return CFDayPhase.LateEvening;
+        return CFDayPhase.DeepNight;
+    }
+
+    private static int MakeSeed(int roundSeed, long dayNumber)
+    {
+        unchecked
+        {
+            var s = roundSeed;
+            s = (s * 397) ^ ((int)dayNumber);
+            s = (s * 397) ^ (int)0xE7F1707E; // "ENVIRON" as hex approximation
+            return s;
+        }
+    }
+}

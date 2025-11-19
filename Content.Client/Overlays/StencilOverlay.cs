@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Client.Parallax;
 using Content.Client.Weather;
+using Content.Shared._Forge.Environment.Components;
 using Content.Shared.Salvage;
 using Content.Shared.Weather;
 using Robust.Client.GameObjects;
@@ -76,6 +77,11 @@ public sealed partial class StencilOverlay : Overlay
         if (_entManager.TryGetComponent<RestrictedRangeComponent>(mapUid, out var restrictedRangeComponent))
         {
             DrawRestrictedRange(args, restrictedRangeComponent, invMatrix);
+        }
+
+        if (_entManager.TryGetComponent<CFMapCloudComponent>(mapUid, out var cloudComponent))
+        {
+            DrawCloudLayer(args, cloudComponent, invMatrix);
         }
 
         args.WorldHandle.UseShader(null);

@@ -1,14 +1,14 @@
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
-using Content.Server._Forge.Temperature; // Forge - allow temperature controller to access map atmosphere
+using Content.Server._Forge.Environment.Systems;
 
 namespace Content.Server.Atmos.Components;
 
 /// <summary>
 ///     Component that defines the default GasMixture for a map.
 /// </summary>
-[RegisterComponent, Access(typeof(SharedAtmosphereSystem), typeof(CFTemperatureControllerSystem))] // Forge - allow temp controller writes
+[RegisterComponent, Access(typeof(SharedAtmosphereSystem), typeof(CFMapTemperatureSystem))]
 public sealed partial class MapAtmosphereComponent : SharedMapAtmosphereComponent
 {
     /// <summary>

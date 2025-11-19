@@ -15,25 +15,19 @@ round-seed-system-log-queued-next = {$by} queued seed "{$seedText}" (value {$see
 round-seed-system-log-seed-queued = Round {$roundId} seed queued: "{$seedText}" -> {$seedValue}
 round-seed-system-log-seed-generated = Round {$roundId} seed generated: {$seedValue}
 
-command-cfgetdayphase-description = Show the current day phase for a map.
-command-cfgetdayphase-help = Usage: cfgetdayphase <mapId>
-command-cfgetdayphase-usage = Usage: cfgetdayphase <mapId>
-command-cfgetdayphase-invalid-map = Invalid map id.
-command-cfgetdayphase-no-cycle = No day/night cycle is active on this map.
+command-cfgetdayphase-description = Show the current day phase.
+command-cfgetdayphase-help = Usage: cfgetdayphase
+command-cfgetdayphase-no-cycle = No day/night cycle is active.
 command-cfgetdayphase-success = Current day phase: {$phase} (day {$day})
 
-command-cfgetdaytime-description = Show the current in-world time (HH:MM) for a map.
-command-cfgetdaytime-help = Usage: cfgetdaytime <mapId>
-command-cfgetdaytime-usage = Usage: cfgetdaytime <mapId>
-command-cfgetdaytime-invalid-map = Invalid map id.
-command-cfgetdaytime-no-cycle = No day/night cycle is active on this map.
+command-cfgetdaytime-description = Show the current in-world time (HH:MM).
+command-cfgetdaytime-help = Usage: cfgetdaytime
+command-cfgetdaytime-no-cycle = No day/night cycle is active.
 command-cfgetdaytime-success = Current in-world time: {$time} (day {$day})
 
-command-cfgetdayinfo-description = Show current day, phase and time for a map.
-command-cfgetdayinfo-help = Usage: cfgetdayinfo <mapId>
-command-cfgetdayinfo-usage = Usage: cfgetdayinfo <mapId>
-command-cfgetdayinfo-invalid-map = Invalid map id.
-command-cfgetdayinfo-no-cycle = No day/night cycle is active on this map.
+command-cfgetdayinfo-description = Show current day, phase and time.
+command-cfgetdayinfo-help = Usage: cfgetdayinfo
+command-cfgetdayinfo-no-cycle = No day/night cycle is active.
 command-cfgetdayinfo-success = Day {$day}, {$phase}, {$time}
 
 dayphase-night = Night
@@ -47,8 +41,6 @@ dayphase-morning = Morning
 dayphase-afternoon = Afternoon
 
 command-cfgettemperature-description = Show the current map temperature.
-command-cfgettemperature-help = Usage: cfgettemperature <mapId>
-command-cfgettemperature-usage = Usage: cfgettemperature <mapId>
-command-cfgettemperature-invalid-map = Invalid map id.
-command-cfgettemperature-no-controller = No temperature controller on this map.
+command-cfgettemperature-help = Usage: cfgettemperature
+command-cfgettemperature-no-controller = No temperature controller found.
 command-cfgettemperature-success = Temperature: {$kelvin} K ({$celsius} C), zone {$zone}
