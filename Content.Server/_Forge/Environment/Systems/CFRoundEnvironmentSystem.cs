@@ -242,7 +242,7 @@ namespace Content.Server._Forge.Environment.Systems;
         // Determine number of events
         var targetEventCount = rng.Next(_biome.CloudMinEvents, _biome.CloudMaxEvents + 1);
 
-        var events = new List<CloudEvent>();
+        // Reuse existing list to avoid daily allocations
         var maxAttempts = targetEventCount * 3; // Allow multiple retries to handle overlaps
         var attempts = 0;
 
@@ -266,7 +266,7 @@ namespace Content.Server._Forge.Environment.Systems;
 
             // Check for overlap
             var overlaps = false;
-            foreach (var existingEvent in events)
+            foreach (var existingEvent in _todaysCloudEvents)
             {
                 if (!(endTime <= existingEvent.StartTime || startTime >= existingEvent.EndTime))
                 {
@@ -277,7 +277,7 @@ namespace Content.Server._Forge.Environment.Systems;
 
             if (!overlaps)
             {
-                events.Add(new CloudEvent
+                _todaysCloudEvents.Add(new CloudEvent
                 {
                     StartTime = startTime,
                     EndTime = endTime
@@ -286,17 +286,16 @@ namespace Content.Server._Forge.Environment.Systems;
             }
         }
 
-        if (events.Count < targetEventCount)
+        if (_todaysCloudEvents.Count < targetEventCount)
         {
             Log.Debug(Loc.GetString("environment-system-cloud-overlap",
                 ("target", targetEventCount),
-                ("actual", events.Count),
+                ("actual", _todaysCloudEvents.Count),
                 ("day", dayNumber)));
         }
 
         // Sort by start time
-        events.Sort((a, b) => a.StartTime.CompareTo(b.StartTime));
-        _todaysCloudEvents = events;
+        _todaysCloudEvents.Sort((a, b) => a.StartTime.CompareTo(b.StartTime));
 
         var driftAngle = rng.NextFloat(0f, MathF.Tau);
         var driftSpeed = rng.NextFloat(0.6f, 1.2f);
@@ -311,7 +310,7 @@ namespace Content.Server._Forge.Environment.Systems;
         _dailyTemperatureJitter = (float)((rng.NextDouble() * 2 - 1) * _biome.TemperatureJitter);
 
         Log.Debug(Loc.GetString("environment-system-cloud-events-generated",
-            ("count", events.Count),
+            ("count", _todaysCloudEvents.Count),
             ("day", dayNumber),
             ("jitter", _dailyTemperatureJitter.ToString("F2"))));
     }

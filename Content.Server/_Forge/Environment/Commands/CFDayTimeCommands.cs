@@ -28,12 +28,9 @@ internal static class CFDayTimeCommandHelper
 
     public static bool TryGetEnvironment([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out CFRoundEnvironmentComponent? controller)
     {
-        controller = null;
         var entManager = IoCManager.Resolve<IEntityManager>();
         var query = entManager.EntityQueryEnumerator<CFRoundEnvironmentComponent>();
-        if (!query.MoveNext(out _, out controller))
-            return false;
-        return true;
+        return query.MoveNext(out _, out controller);
     }
 }
 

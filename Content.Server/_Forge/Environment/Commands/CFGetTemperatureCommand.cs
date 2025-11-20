@@ -2,43 +2,36 @@ using Content.Server.Administration;
 using Content.Shared._Forge.Environment.Components;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
+using Robust.Shared.Localization;
 
 namespace Content.Server._Forge.Environment.Commands;
 
 [AdminCommand(AdminFlags.Host)]
-public sealed class CFGetTemperatureCommand : LocalizedEntityCommands
+public sealed class CFGetTemperatureCommand : IConsoleCommand
 {
-    public override string Command => "cfgettemperature";
+    public string Command => "cfgettemperature";
+    public string Description => Loc.GetString("command-cfgettemperature-description");
+    public string Help => Loc.GetString("command-cfgettemperature-help");
 
-    public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)
+    public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
     {
         return CompletionResult.Empty;
     }
 
-    public override void Execute(IConsoleShell shell, string argStr, string[] args)
+    public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        // Find map with CFMapTemperatureComponent
-        var temperatureQuery = EntityManager.EntityQueryEnumerator<CFMapTemperatureComponent>();
-        if (!temperatureQuery.MoveNext(out _, out var mapTemp))
+        if (!CFDayTimeCommandHelper.TryGetEnvironment(out var controller))
         {
-            shell.WriteError(LocalizationManager.GetString("command-cfgettemperature-no-controller"));
+            shell.WriteError(Loc.GetString("command-cfgettemperature-no-controller"));
             return;
         }
 
-        var kelvin = mapTemp.CurrentTemperature;
+        var kelvin = controller.CurrentTemperature;
         var celsius = kelvin - 273.15f;
 
-        // Get biome from global controller
-        var biome = "Unknown";
-        var controllerQuery = EntityManager.EntityQueryEnumerator<CFRoundEnvironmentComponent>();
-        if (controllerQuery.MoveNext(out _, out var controller))
-        {
-            biome = controller.Biome;
-        }
-
-        shell.WriteLine(LocalizationManager.GetString("command-cfgettemperature-success",
+        shell.WriteLine(Loc.GetString("command-cfgettemperature-success",
             ("kelvin", kelvin.ToString("0.##")),
             ("celsius", celsius.ToString("0.##")),
-            ("zone", biome)));
+            ("zone", controller.Biome)));
     }
 }

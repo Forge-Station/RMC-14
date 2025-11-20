@@ -33,13 +33,12 @@ public sealed class FogOverlay : Overlay
 
     private static readonly ResPath NoiseTexturePath = new("/Textures/Parallaxes/noise.png");
     private readonly SpriteSpecifier.Texture _noiseTexture;
-    
+
     private IRenderTexture? _blep;
-    private List<Entity<MapGridComponent>> _grids = new();
-    
+    private List<Entity<MapGridComponent>> _grids = [];
     private static readonly ProtoId<ShaderPrototype> StencilMask = "StencilMask";
     private static readonly ProtoId<ShaderPrototype> StencilDraw = "StencilDraw";
-    
+
     // Cached shader instances to avoid allocations every frame
     private readonly ShaderInstance _maskShader;
     private readonly ShaderInstance _drawShader;
@@ -47,15 +46,15 @@ public sealed class FogOverlay : Overlay
     public FogOverlay()
     {
         IoCManager.InjectDependencies(this);
-        
+
         _transform = _entManager.System<SharedTransformSystem>();
         _weather = _entManager.System<SharedWeatherSystem>();
         _parallax = _entManager.System<ParallaxSystem>();
         _mapSystem = _entManager.System<SharedMapSystem>();
         _spriteSystem = _entManager.System<SpriteSystem>();
-        
+
         _noiseTexture = new SpriteSpecifier.Texture(NoiseTexturePath);
-        
+
         // Cache shader instances to eliminate per-frame allocations
         _maskShader = _proto.Index(StencilMask).InstanceUnique();
         _drawShader = _proto.Index(StencilDraw).InstanceUnique();
@@ -64,14 +63,16 @@ public sealed class FogOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var mapUid = _mapSystem.GetMap(args.MapId);
-        if (!_entManager.TryGetComponent(mapUid, out CFMapFogComponent? fog) || 
-            !fog.FogActive || 
+        if (!_entManager.TryGetComponent(mapUid, out CFMapFogComponent? fog) ||
+            !fog.FogActive ||
             fog.FogOpacity <= 0f)
+        {
             return;
+        }
 
         var worldHandle = args.WorldHandle;
         var worldBounds = args.WorldBounds;
-        
+
         // Capture values for lambda to avoid CS1628
         var mapId = args.MapId;
         var worldAABB = args.WorldAABB;
@@ -120,11 +121,11 @@ public sealed class FogOverlay : Overlay
         // 2. Apply Stencil Mask
         worldHandle.SetTransform(Matrix3x2.Identity); // Reset to identity for screen-space mask drawing
         worldHandle.UseShader(_maskShader);
-        worldHandle.DrawTextureRect(_blep.Texture, worldBounds); 
-        
+        worldHandle.DrawTextureRect(_blep.Texture, worldBounds);
+
         // 3. Draw Fog (using StencilDraw shader to respect the mask)
         worldHandle.UseShader(_drawShader);
-        
+
         var curTime = _timing.RealTime;
         var sprite = _spriteSystem.GetFrame(_noiseTexture, curTime);
         var position = args.Viewport.Eye?.Position.Position ?? Vector2.Zero;
@@ -138,14 +139,14 @@ public sealed class FogOverlay : Overlay
         worldHandle.SetTransform(Matrix3x2.Identity);
         worldHandle.UseShader(null);
     }
-    
+
     protected override void DisposeBehavior()
     {
         base.DisposeBehavior();
-        
+
         _blep?.Dispose();
         _blep = null;
-        
+
         _maskShader?.Dispose();
         _drawShader?.Dispose();
     }

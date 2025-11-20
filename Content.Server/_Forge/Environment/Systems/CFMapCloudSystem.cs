@@ -53,7 +53,7 @@ public sealed class CFMapCloudSystem : EntitySystem
                 dirty = true;
             }
 
-            if (mapComp.CloudOpacity != controller.CloudOpacity)
+            if (!MathHelper.CloseTo(mapComp.CloudOpacity, controller.CloudOpacity))
             {
                 mapComp.CloudOpacity = controller.CloudOpacity;
                 dirty = true;

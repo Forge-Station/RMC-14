@@ -49,11 +49,4 @@ public sealed partial class CFMapDayNightComponent : Component
     /// </summary>
     [DataField]
     public bool EnableLightCycle = true;
-
-    /// <summary>
-    ///     Pending initialization flag for LightCycle (internal use by system).
-    ///     True if this map needs LightCycle setup but CFRoundEnvironmentComponent wasn't ready yet.
-    /// </summary>
-    [ViewVariables(VVAccess.ReadOnly)]
-    public bool PendingLightCycleInit = false;
 }
