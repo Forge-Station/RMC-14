@@ -49,11 +49,7 @@ public sealed partial class StencilOverlay
         }, Color.Transparent);
 
         worldHandle.SetTransform(Matrix3x2.Identity);
-        if (!_protoManager.TryIndex<ShaderPrototype>(component.MaskShaderPrototype, out var maskPrototype))
-            return;
-
-        var maskShader = maskPrototype.Instance();
-        worldHandle.UseShader(maskShader);
+        worldHandle.UseShader(_cloudMaskShader);
         worldHandle.DrawTextureRect(_blep!.Texture, worldBounds);
 
         var curTime = _timing.RealTime;
@@ -66,11 +62,7 @@ public sealed partial class StencilOverlay
         
         var sprite = _sprite.GetFrame(textureSpec, curTime);
 
-        if (!_protoManager.TryIndex<ShaderPrototype>(component.DrawShaderPrototype, out var drawPrototype))
-            return;
-
-        var drawShader = drawPrototype.Instance();
-        worldHandle.UseShader(drawShader);
+        worldHandle.UseShader(_cloudDrawShader);
         var alpha = MathHelper.Clamp(component.Opacity * component.CloudOpacity, 0f, 1f);
         var modulate = component.Tint.WithAlpha(alpha);
         _parallax.DrawParallax(worldHandle, worldAABB, sprite, curTime, eyePosition, component.CloudDrift,

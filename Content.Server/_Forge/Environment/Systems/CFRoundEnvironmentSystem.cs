@@ -113,9 +113,6 @@ namespace Content.Server._Forge.Environment.Systems;
             var driftSpeed = rng.NextFloat(0.6f, 1.2f);
             _cloudDrift = new Vector2(MathF.Cos(driftAngle), MathF.Sin(driftAngle)) * driftSpeed;
 
-            // Initialize fog color from biome
-            component.FogColor = _biome.FogColor;
-
             _roundStartTime = _timing.CurTime;
             _lastUpdate = _roundStartTime;
             _initialized = true;
@@ -313,14 +310,6 @@ namespace Content.Server._Forge.Environment.Systems;
         // Generate daily temperature jitter
         _dailyTemperatureJitter = (float)((rng.NextDouble() * 2 - 1) * _biome.TemperatureJitter);
 
-        // Set fog color from biome (once per day)
-        if (_controller != null && _controller.FogColor != _biome.FogColor)
-        {
-            _controller.FogColor = _biome.FogColor;
-            if (_controllerUid != null)
-                Dirty(_controllerUid.Value, _controller);
-        }
-
         Log.Debug(Loc.GetString("environment-system-cloud-events-generated",
             ("count", events.Count),
             ("day", dayNumber),
@@ -448,7 +437,8 @@ namespace Content.Server._Forge.Environment.Systems;
 
         var dirty = false;
 
-        // Fog color is set once per day in GenerateCloudEventsForDay
+        // Set fog color from biome
+        _controller.FogColor = _biome.FogColor;
         if (_controller.FogDrift != _fogDrift)
         {
             _controller.FogDrift = _fogDrift;
@@ -465,12 +455,9 @@ namespace Content.Server._Forge.Environment.Systems;
         }
         else
         {
-            // Linear interpolation to reach targetAlpha in fadeDuration seconds
             var current = _controller.FogOpacity;
-            var speed = 1f / fadeDuration;
-            var direction = targetAlpha - current;
-            var delta = speed * deltaTime * MathF.Sign(direction);
-            var next = MathHelper.Clamp(current + delta, MathF.Min(current, targetAlpha), MathF.Max(current, targetAlpha));
+            var delta = deltaTime / fadeDuration * (targetAlpha - current);
+            var next = MathHelper.Clamp(current + delta, 0f, 1f);
             if (!MathHelper.CloseTo(next, current))
             {
                 _controller.FogOpacity = next;

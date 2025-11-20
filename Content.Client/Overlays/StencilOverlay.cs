@@ -38,6 +38,9 @@ public sealed partial class StencilOverlay : Overlay
     private IRenderTexture? _blep;
 
     private readonly ShaderInstance _shader;
+    //Forge: Cached shader instances for cloud rendering to eliminate per-frame GPU allocations
+    private readonly ShaderInstance _cloudMaskShader;
+    private readonly ShaderInstance _cloudDrawShader;
 
     public StencilOverlay(ParallaxSystem parallax, SharedTransformSystem transform, SharedMapSystem map, SpriteSystem sprite, WeatherSystem weather)
     {
@@ -49,6 +52,19 @@ public sealed partial class StencilOverlay : Overlay
         _weather = weather;
         IoCManager.InjectDependencies(this);
         _shader = _protoManager.Index(CircleShader).InstanceUnique();
+        //Forge: Initialize cloud shaders once instead of creating new instances every frame (120/sec at 60 FPS)
+        _cloudMaskShader = _protoManager.Index(StencilMask).InstanceUnique();
+        _cloudDrawShader = _protoManager.Index(StencilDraw).InstanceUnique();
+    }
+
+    protected override void DisposeBehavior()
+    {
+        base.DisposeBehavior();
+        _blep?.Dispose();
+        _shader.Dispose();
+        //Forge: Properly dispose cloud shader instances to prevent GPU resource leaks
+        _cloudMaskShader.Dispose();
+        _cloudDrawShader.Dispose();
     }
 
     protected override void Draw(in OverlayDrawArgs args)

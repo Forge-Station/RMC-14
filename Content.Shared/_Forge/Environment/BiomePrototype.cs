@@ -3,7 +3,7 @@ using Robust.Shared.Maths;
 
 namespace Content.Shared._Forge.Environment;
 
-[Prototype("biome")]
+[Prototype("biomeForgeSettings")]
 public sealed class BiomePrototype : IPrototype
 {
     [IdDataField]

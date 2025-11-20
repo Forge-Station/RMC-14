@@ -1,4 +1,4 @@
-- type: biome
+- type: biomeForgeSettings
   id: Desert
   # === ВРЕМЯ СУТОК ===
   dayDurationMinutes: 10 # Длительность полного цикла день/ночь в минутах (24 игровых часа)
@@ -26,7 +26,7 @@
   fogFadeInSeconds: 12 # Время появления тумана в секундах
   fogFadeOutSeconds: 10 # Время рассеивания тумана в секундах
 
-- type: biome
+- type: biomeForgeSettings
   id: Jungle
   dayDurationMinutes: 10
   dayDurationJitter: 1
@@ -49,7 +49,7 @@
   fogFadeInSeconds: 14
   fogFadeOutSeconds: 12
 
-- type: biome
+- type: biomeForgeSettings
   id: Arctic
   dayDurationMinutes: 10
   dayDurationJitter: 1
@@ -72,7 +72,7 @@
   fogFadeInSeconds: 12
   fogFadeOutSeconds: 12
 
-- type: biome
+- type: biomeForgeSettings
   id: Temperate
   dayDurationMinutes: 10
   dayDurationJitter: 1

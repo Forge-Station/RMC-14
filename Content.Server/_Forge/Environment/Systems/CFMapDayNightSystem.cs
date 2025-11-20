@@ -28,7 +28,6 @@ public sealed class CFMapDayNightSystem : EntitySystem
     {
         base.Initialize();
 
-        // Ensure CFRoundEnvironmentSystem updates before us
         UpdatesAfter.Add(typeof(CFRoundEnvironmentSystem));
 
         SubscribeLocalEvent<CFMapDayNightComponent, MapInitEvent>(OnMapInit);
@@ -78,7 +77,7 @@ public sealed class CFMapDayNightSystem : EntitySystem
         var lightCycle = EnsureComp<LightCycleComponent>(mapUid);
         lightCycle.Enabled = true;
         lightCycle.InitialOffset = false;
-        lightCycle.UsePiecewiseLightCycle = true; // Forge: Use realistic light cycle with extended daylight
+        lightCycle.UsePiecewiseLightCycle = true;
 
         var mapLight = EnsureComp<MapLightComponent>(mapUid);
 

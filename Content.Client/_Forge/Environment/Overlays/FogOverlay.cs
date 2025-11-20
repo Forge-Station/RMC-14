@@ -87,9 +87,6 @@ public sealed class FogOverlay : Overlay
 
         worldHandle.RenderInRenderTarget(_blep, () =>
         {
-            // Clear to transparent
-            worldHandle.DrawRect(worldBounds, Color.Transparent);
-
             var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
             _grids.Clear();
             _mapManager.FindGridsIntersecting(mapId, worldAABB, ref _grids);
@@ -97,28 +94,7 @@ public sealed class FogOverlay : Overlay
             foreach (var grid in _grids)
             {
                 var matrix = _transform.GetWorldMatrix(grid, xformQuery);
-                // We need to draw in world space, but the handle is currently in world space?
-                // Wait, RenderInRenderTarget usually resets transform? 
-                // StencilOverlay uses Matrix3x2.Multiply(matrix, invMatrix) because it might be drawing in screen space?
-                // args.WorldHandle is in WorldSpace.
-                
-                // Let's look at StencilOverlay again. It calculates 'matty' with invMatrix.
-                // But here we are in WorldSpace overlay.
-                // If we just draw rectangles in world coordinates, they should appear correctly in the render target 
-                // IF the render target is mapped to the viewport.
-                
-                // Actually, RenderInRenderTarget resets the view matrix to Identity (Screen Space).
-                // So we need to transform our world-space grid tiles to screen space, OR set the transform to the ViewMatrix.
-                
-                // Easier approach: Use the ViewMatrix from args.
-                // But args.WorldHandle.RenderInRenderTarget might not preserve the view matrix.
-                // Let's manually transform grid coordinates to world, then world to screen?
-                // Or just set the transform to (Grid -> World -> Screen).
-                
-                // StencilOverlay passes 'invMatrix' which is likely ViewMatrix.Inverse? No, it's args.Viewport.GetWorldToLocalMatrix().
-                // So it draws in Screen Space.
-                
-                // Let's replicate StencilOverlay's matrix logic for safety.
+                // Transform grid coordinates to screen space (RenderInRenderTarget resets to Identity)
                 var matty = Matrix3x2.Multiply(matrix, invMatrix);
                 worldHandle.SetTransform(matty);
 
@@ -126,8 +102,8 @@ public sealed class FogOverlay : Overlay
 
                 foreach (var tile in _mapSystem.GetTilesIntersecting(grid.Owner, grid, worldAABB))
                 {
-                    // If weather CAN affect this tile, we do NOTHING (let it be transparent -> fog will draw).
-                    // If weather CANNOT affect this tile (blocked), we draw WHITE (mask it out).
+                    // Skip tiles where weather can affect (transparent = fog will render)
+                    // Draw white on blocked tiles (mask them out)
                     if (_weather.CanWeatherAffect(grid.Owner, grid, tile, roofComp))
                     {
                         continue;
@@ -144,37 +120,10 @@ public sealed class FogOverlay : Overlay
         // 2. Apply Stencil Mask
         worldHandle.SetTransform(Matrix3x2.Identity); // Reset to identity for screen-space mask drawing
         worldHandle.UseShader(_maskShader);
-        worldHandle.DrawTextureRect(_blep.Texture, worldBounds);
-
+        worldHandle.DrawTextureRect(_blep.Texture, worldBounds); 
+        
         // 3. Draw Fog (using StencilDraw shader to respect the mask)
         worldHandle.UseShader(_drawShader);
-        
-        // We need to draw the parallax in World Space, but we are currently in Identity (Screen Space) due to previous SetTransform?
-        // No, DrawParallax handles its own transforms usually, or expects WorldHandle to be in WorldSpace?
-        // ParallaxSystem.DrawParallax takes 'worldHandle' and 'worldAABB'.
-        // If we left the handle in Identity, DrawParallax might draw in the wrong place if it relies on the handle's transform.
-        // BUT StencilOverlay does: worldHandle.SetTransform(Matrix3x2.Identity); ... DrawParallax ...
-        // So DrawParallax likely handles the projection or expects screen space?
-        // Let's check StencilOverlay again.
-        // It passes 'worldAABB' and 'position'.
-        
-        // Wait, if I set Identity, then DrawTextureRect(..., worldBounds) draws the mask over the whole screen (if worldBounds matches viewport).
-        // args.WorldBounds is usually the camera view in world coordinates.
-        // If I am in Identity mode, I should draw 0,0 to Size.
-        // StencilOverlay uses worldBounds with Identity transform... which implies worldBounds is actually ScreenBounds? 
-        // No, args.WorldBounds is definitely world coords.
-        // If StencilOverlay sets Identity, then draws WorldBounds... that seems wrong unless WorldBounds is being used as a rect size?
-        
-        // Let's trust StencilOverlay's implementation:
-        // worldHandle.SetTransform(Matrix3x2.Identity);
-        // worldHandle.DrawTextureRect(_blep!.Texture, worldBounds); 
-        // This looks suspicious but if it works there...
-        
-        // Actually, let's look at what I can do safely.
-        // I can restore the ViewMatrix after drawing the mask.
-        // But StencilDraw shader might work in screen space.
-        
-        // Let's try to follow StencilOverlay exactly.
         
         var curTime = _timing.RealTime;
         var sprite = _spriteSystem.GetFrame(_noiseTexture, curTime);
