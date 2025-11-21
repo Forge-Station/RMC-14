@@ -57,12 +57,12 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
     private const string ClearWeatherId = "CFClear";
 
     /// <summary>
-    ///     Структура погодного события для детерминированной генерации на день.
+    ///     Weather event structure for deterministic daily generation.
     /// </summary>
     private struct CFWeatherEvent
     {
-        public float StartTime;   // Нормализованное время начала [0.0-1.0)
-        public float EndTime;     // Нормализованное время окончания [0.0-1.0)
+        public float StartTime;   // Normalized start time [0.0-1.0)
+        public float EndTime;     // Normalized end time [0.0-1.0)
         public ProtoId<CFWeatherPrototype> WeatherProtoId;
     }
 
@@ -542,8 +542,8 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
     // ===== WEATHER GENERATION =====
 
     /// <summary>
-    ///     Генерирует детерминированные погодные события для заданного дня.
-    ///     Аналогично GenerateCloudEventsForDay().
+    ///     Generates deterministic weather events for the given day.
+    ///     Similar to GenerateCloudEventsForDay().
     /// </summary>
     private void GenerateWeatherEventsForDay(long dayNumber)
     {
@@ -553,24 +553,24 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
         _todaysWeatherEvents.Clear();
         _currentWeatherEventIndex = -1;
 
-        // Если группа погоды не задана, пропускаем
+        // If weather group is not set, skip
         if (string.IsNullOrEmpty(_biome.WeatherGroup))
             return;
 
-        // Загрузить группу погоды
+        // Load weather group
         if (!_proto.TryIndex<CFWeatherGroupPrototype>(_biome.WeatherGroup, out var weatherGroup))
         {
             Log.Warning($"Unknown weather group '{_biome.WeatherGroup}'");
             return;
         }
 
-        // Оптимизация: кэшировать TotalWeight если еще не закэшировано
+        // Optimization: cache TotalWeight if not yet cached
         if (weatherGroup.TotalWeight == 0)
         {
             weatherGroup.CacheFields();
         }
 
-        // Пул для выпадения: игнорируем "ясно", чтобы оно не занимало слот события.
+        // Pool for selection: ignore "clear" so it doesn't take up an event slot.
         var weatherPool = new List<CFWeatherTypeWeight>(weatherGroup.WeatherTypes.Count);
         var filteredTotalWeight = 0;
         foreach (var wt in weatherGroup.WeatherTypes)
@@ -587,11 +587,11 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             return;
         }
 
-        // Создать детерминированный seed для этого дня (категория 0xE7F17777 = "WEATHER")
+        // Create deterministic seed for this day (category Weather)
         var daySeed = MakeSeed(_cachedRoundSeed, dayNumber, SeedCategory.Weather);
         var rng = new Random(daySeed);
 
-        // Определить количество событий
+        // Determine number of events
         var targetEventCount = rng.Next(_biome.WeatherMinEventsPerDay, _biome.WeatherMaxEventsPerDay + 1);
 
         if (targetEventCount == 0)
@@ -600,16 +600,16 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             return;
         }
 
-        // Генерация событий с попытками избежать перекрытий
+        // Generation with attempts to avoid overlaps
         var maxAttempts = targetEventCount * 3;
         var attempts = 0;
 
         for (var i = 0; i < targetEventCount && attempts < maxAttempts; attempts++)
         {
-            // Выбрать тип погоды с учетом весов
+            // Select weather type with weights
             var selectedWeatherProto = SelectWeatherWithWeights(weatherPool, filteredTotalWeight, rng);
 
-            // Определить длительность (нормализованная доля дня)
+            // Determine duration (normalized day fraction)
             var durationNormalized = rng.NextFloat(_biome.WeatherMinDuration, _biome.WeatherMaxDuration);
             durationNormalized = MathHelper.Clamp(durationNormalized, 0.01f, 1.0f);
 
@@ -626,7 +626,7 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
                 endTime = startTime + durationNormalized;
             }
 
-            // Проверка перекрытий
+            // Check for overlaps
             var overlaps = false;
             foreach (var existingEvent in _todaysWeatherEvents)
             {
@@ -649,18 +649,18 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             }
         }
 
-        // Сортировка по времени начала
+        // Sort by start time
         _todaysWeatherEvents.Sort((a, b) => a.StartTime.CompareTo(b.StartTime));
 
         Log.Debug($"Generated {_todaysWeatherEvents.Count} weather events for day {dayNumber}");
     }
 
     /// <summary>
-    ///     Выбирает погоду из группы с учетом весов (weighted random).
+    ///     Selects weather from group with weights (weighted random).
     /// </summary>
     private ProtoId<CFWeatherPrototype> SelectWeatherWithWeights(List<CFWeatherTypeWeight> weatherPool, int totalWeight, Random rng)
     {
-        // Оптимизация: используем закэшированный TotalWeight вместо Sum()
+        // Optimization: use cached TotalWeight instead of Sum()
         var randomValue = rng.Next(totalWeight);
 
         var cumulativeWeight = 0;
@@ -673,26 +673,26 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             }
         }
 
-        // Fallback (не должно произойти)
+        // Fallback (should not happen)
         return weatherPool[0].Id;
     }
 
     /// <summary>
-    ///     Обновляет состояние погоды на основе запланированных событий.
-    ///     Аналогично UpdateCloudState().
+    ///     Updates weather state based on scheduled events.
+    ///     Similar to UpdateCloudState().
     /// </summary>
     private void UpdateWeatherState(long currentDay, float normalizedTime)
     {
         if (_controller == null || _biome == null || _controllerUid == null)
             return;
 
-        // При смене дня генерируем новые события
+        // Generate new events when day changes
         if (currentDay != _controller.CurrentDay)
         {
             GenerateWeatherEventsForDay(currentDay);
         }
 
-        // Найти текущее активное событие
+        // Find current active event
         var activeEventIndex = -1;
         for (var i = 0; i < _todaysWeatherEvents.Count; i++)
         {
@@ -706,7 +706,7 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
 
         var shouldBeActive = activeEventIndex != -1;
 
-        // Смена события
+        // Event change
         if (activeEventIndex != _currentWeatherEventIndex)
         {
             _currentWeatherEventIndex = activeEventIndex;
@@ -715,13 +715,13 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             {
                 var evt = _todaysWeatherEvents[activeEventIndex];
 
-                // Загрузить CFWeatherPrototype
+                // Load CFWeatherPrototype
                 if (_proto.TryIndex(evt.WeatherProtoId, out var cfWeatherProto))
                 {
                     _currentBaseWeatherProto = cfWeatherProto.BaseWeather;
                     _currentWeatherName = Loc.GetString(cfWeatherProto.Name);
                     _currentWeatherDescription = Loc.GetString(cfWeatherProto.Description);
-                    // Оптимизация: не создаем новый список, используем readonly список из прототипа
+                    // Optimization: don't create new list, use readonly list from prototype
                     _currentWeatherEffects = cfWeatherProto.Effects;
                     _weatherActive = _currentBaseWeatherProto != null;
 
@@ -730,7 +730,7 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             }
             else
             {
-                // Погода закончилась, переходим к ясной погоде
+                // Weather ended, switch to clear weather
                 _currentBaseWeatherProto = null;
                 _currentWeatherName = _clearWeatherName;
                 _currentWeatherDescription = _clearWeatherDescription;
@@ -742,7 +742,7 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
         }
         else if (!shouldBeActive && string.IsNullOrEmpty(_currentWeatherName))
         {
-            // Новая смена дня без событий: выставляем ясную погоду для читаемости состояния
+            // New day without events: set clear weather for state readability
             _currentBaseWeatherProto = null;
             _currentWeatherName = _clearWeatherName;
             _currentWeatherDescription = _clearWeatherDescription;
@@ -750,7 +750,7 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             _weatherActive = false;
         }
 
-        // Синхронизация состояния в компонент
+        // Sync state to component
         var dirty = false;
 
         if (_controller.CurrentBaseWeatherProto != _currentBaseWeatherProto)
@@ -777,7 +777,7 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             dirty = true;
         }
 
-        // TODO: сравнение списков эффектов
+        // TODO: effect list comparison
 
         if (dirty)
             Dirty(_controllerUid.Value, _controller);

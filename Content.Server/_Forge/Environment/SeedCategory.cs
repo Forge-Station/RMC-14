@@ -1,8 +1,8 @@
 namespace Content.Server._Forge.Environment;
 
 /// <summary>
-///     Категории seed для разных подсистем окружения.
-///     Обеспечивает независимую генерацию для каждой системы.
+///     Seed categories for different environment subsystems.
+///     Ensures independent generation for each system.
 /// </summary>
 public enum SeedCategory
 {

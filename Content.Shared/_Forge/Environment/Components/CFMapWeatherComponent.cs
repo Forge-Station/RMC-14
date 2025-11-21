@@ -5,45 +5,45 @@ using Content.Shared.Weather;
 namespace Content.Shared._Forge.Environment.Components;
 
 /// <summary>
-///     Компонент карты для синхронизации погоды из глобального контроллера.
-///     Аналогичен CFMapFogComponent, CFMapCloudComponent.
+///     Map component for weather synchronization from global controller.
+///     Similar to CFMapFogComponent, CFMapCloudComponent.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class CFMapWeatherComponent : Component
 {
     /// <summary>
-    ///     Текущий активный базовый прототип погоды для визуализации.
-    ///     null = нет активной погоды.
-    ///     Используется CFMapWeatherSystem для вызова WeatherSystem.SetWeather().
+    ///     Current active base weather prototype for visualization.
+    ///     null = no active weather.
+    ///     Used by CFMapWeatherSystem to call WeatherSystem.SetWeather().
     /// </summary>
     [AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
     public ProtoId<WeatherPrototype>? CurrentBaseWeatherProto = null;
 
     /// <summary>
-    ///     Название текущей погоды (из CFWeatherPrototype.Name).
+    ///     Current weather name (from CFWeatherPrototype.Name).
     /// </summary>
     [AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
     public string CurrentWeatherName = string.Empty;
 
     /// <summary>
-    ///     Описание текущей погоды (из CFWeatherPrototype.Description).
+    ///     Current weather description (from CFWeatherPrototype.Description).
     /// </summary>
     [AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
     public string CurrentWeatherDescription = string.Empty;
 
     /// <summary>
-    ///     Активные эффекты текущей погоды (из CFWeatherPrototype.Effects).
-    ///     ЗАГЛУШКА - пока не используется.
+    ///     Current weather active effects (from CFWeatherPrototype.Effects).
+    ///     PLACEHOLDER - not yet used.
     /// </summary>
     [AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
     public List<string> CurrentWeatherEffects = new();
 
     /// <summary>
-    ///     Активна ли погода на этой карте.
+    ///     Whether weather is active on this map.
     /// </summary>
     [AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]

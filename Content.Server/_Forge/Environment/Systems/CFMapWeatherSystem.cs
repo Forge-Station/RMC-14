@@ -9,9 +9,9 @@ using Robust.Shared.Timing;
 namespace Content.Server._Forge.Environment.Systems;
 
 /// <summary>
-///     Система распространения погоды с глобального контроллера на карты.
-///     Аналогична CFMapFogSystem.
-///     Управляет базовой WeatherSystem для активации/деактивации погоды с fade in/out.
+///     Weather distribution system that propagates weather data from global controller to maps.
+///     Similar to CFMapFogSystem.
+///     Manages the base WeatherSystem for activating/deactivating weather with fade in/out.
 /// </summary>
 public sealed class CFMapWeatherSystem : EntitySystem
 {
@@ -44,24 +44,24 @@ public sealed class CFMapWeatherSystem : EntitySystem
 
         _nextUpdate = curTime + TimeSpan.FromSeconds(1.0);
 
-        // Найти глобальный контроллер
+        // Find global controller
         var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
         if (!controllerQuery.MoveNext(out var controllerUid, out var controller))
             return;
 
-        // Скопировать состояние на все карты с CFMapWeatherComponent
+        // Copy state to all maps with CFMapWeatherComponent
         var mapQuery = EntityQueryEnumerator<CFMapWeatherComponent>();
         while (mapQuery.MoveNext(out var mapUid, out var mapComp))
         {
             var dirty = false;
 
-            // Проверка смены погоды
+            // Check for weather change
             if (mapComp.CurrentBaseWeatherProto != controller.CurrentBaseWeatherProto)
             {
                 mapComp.CurrentBaseWeatherProto = controller.CurrentBaseWeatherProto;
                 dirty = true;
 
-                // Активировать/деактивировать погоду через базовую систему
+                // Activate/deactivate weather via base system
                 var mapId = Transform(mapUid).MapID;
                 if (!_mapSystem.MapExists(mapId))
                     continue;
@@ -74,17 +74,17 @@ public sealed class CFMapWeatherSystem : EntitySystem
                         continue;
                     }
 
-                    // SetWeather с endTime = null означает бесконечную погоду
-                    // (мы сами управляем временем жизни)
+                    // SetWeather with endTime = null means infinite weather
+                    // (we manage the lifetime ourselves)
                     _weather.SetWeather(mapId, proto, null);
 
-                    // Плавное появление обеспечивается базовой WeatherSystem
+                    // Smooth fade-in is handled by base WeatherSystem
                     // (StartupTime = 15 seconds)
                 }
                 else
                 {
-                    // Деактивировать погоду (плавное затухание)
-                    // SetWeather(null) запускает плавное затухание (ShutdownTime = 15 seconds)
+                    // Deactivate weather (smooth fade-out)
+                    // SetWeather(null) triggers smooth fade-out (ShutdownTime = 15 seconds)
                     _weather.SetWeather(mapId, null, null);
                 }
             }
@@ -107,7 +107,7 @@ public sealed class CFMapWeatherSystem : EntitySystem
                 dirty = true;
             }
 
-            // TODO: сравнение Effect списков
+            // TODO: Effect list comparison
             // if (mapComp.CurrentWeatherEffects != controller.CurrentWeatherEffects)
 
             if (dirty)

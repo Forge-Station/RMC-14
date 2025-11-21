@@ -39,7 +39,7 @@ public sealed class CFMapFogSystem : EntitySystem
         // Find global environment controller
         var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
         if (!controllerQuery.MoveNext(out var controllerUid, out var controller))
-            return; // No global controller, nothing to distribute
+            return;
 
         // Copy fog data to all maps with CFMapFogComponent
         var mapQuery = EntityQueryEnumerator<CFMapFogComponent>();

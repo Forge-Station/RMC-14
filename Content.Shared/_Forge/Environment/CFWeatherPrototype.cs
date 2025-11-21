@@ -4,8 +4,8 @@ using Content.Shared.Weather;
 namespace Content.Shared._Forge.Environment;
 
 /// <summary>
-///     Forge-специфичный прототип погоды с расширенной информацией.
-///     Ссылается на базовый WeatherPrototype для визуализации.
+///     Forge-specific weather prototype with extended information.
+///     References base WeatherPrototype for visualization.
 /// </summary>
 [Prototype("cfWeather")]
 public sealed class CFWeatherPrototype : IPrototype
@@ -14,28 +14,28 @@ public sealed class CFWeatherPrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     /// <summary>
-    ///     Ссылка на базовый WeatherPrototype для визуализации.
-    ///     Может быть null для "отсутствие погоды" (Clear).
+    ///     Reference to base WeatherPrototype for visualization.
+    ///     Can be null for "no weather" (Clear).
     /// </summary>
     [DataField("baseWeather")]
     public ProtoId<WeatherPrototype>? BaseWeather { get; private set; }
 
     /// <summary>
-    ///     Локализуемое название погоды
+    ///     Localizable weather name
     /// </summary>
     [DataField("name", required: true)]
     public string Name { get; private set; } = string.Empty;
 
     /// <summary>
-    ///     Локализуемое описание погоды
+    ///     Localizable weather description
     /// </summary>
     [DataField("description")]
     public string Description { get; private set; } = string.Empty;
 
     /// <summary>
-    ///     Погодные эффекты (ЗАГЛУШКА на будущее).
-    ///     Примеры: гроза во время дождя, песчаные вихри при буре.
-    ///     TODO Forge: Реализовать систему эффектов
+    ///     Weather effects (PLACEHOLDER for future use).
+    ///     Examples: thunder during rain, sand vortexes during storm.
+    ///     TODO Forge: Implement effects system
     /// </summary>
     [DataField("effects")]
     public List<string> Effects { get; private set; } = new();

@@ -39,7 +39,6 @@ public sealed class FogOverlay : Overlay
     private static readonly ProtoId<ShaderPrototype> StencilMask = "StencilMask";
     private static readonly ProtoId<ShaderPrototype> StencilDraw = "StencilDraw";
 
-    // Cached shader instances to avoid allocations every frame
     private readonly ShaderInstance _maskShader;
     private readonly ShaderInstance _drawShader;
 
@@ -55,7 +54,6 @@ public sealed class FogOverlay : Overlay
 
         _noiseTexture = new SpriteSpecifier.Texture(NoiseTexturePath);
 
-        // Cache shader instances to eliminate per-frame allocations
         _maskShader = _proto.Index(StencilMask).InstanceUnique();
         _drawShader = _proto.Index(StencilDraw).InstanceUnique();
     }
@@ -73,13 +71,11 @@ public sealed class FogOverlay : Overlay
         var worldHandle = args.WorldHandle;
         var worldBounds = args.WorldBounds;
 
-        // Capture values for lambda to avoid CS1628
         var mapId = args.MapId;
         var worldAABB = args.WorldAABB;
         var viewportSize = args.Viewport.Size;
         var invMatrix = args.Viewport.GetWorldToLocalMatrix();
 
-        // 1. Prepare Stencil Mask (Draw white rects where fog should be BLOCKED)
         if (_blep == null || _blep.Texture.Size != viewportSize)
         {
             _blep?.Dispose();
@@ -95,7 +91,6 @@ public sealed class FogOverlay : Overlay
             foreach (var grid in _grids)
             {
                 var matrix = _transform.GetWorldMatrix(grid, xformQuery);
-                // Transform grid coordinates to screen space (RenderInRenderTarget resets to Identity)
                 var matty = Matrix3x2.Multiply(matrix, invMatrix);
                 worldHandle.SetTransform(matty);
 
@@ -103,8 +98,6 @@ public sealed class FogOverlay : Overlay
 
                 foreach (var tile in _mapSystem.GetTilesIntersecting(grid.Owner, grid, worldAABB))
                 {
-                    // Skip tiles where weather can affect (transparent = fog will render)
-                    // Draw white on blocked tiles (mask them out)
                     if (_weather.CanWeatherAffect(grid.Owner, grid, tile, roofComp))
                     {
                         continue;
@@ -118,24 +111,20 @@ public sealed class FogOverlay : Overlay
             }
         }, Color.Transparent);
 
-        // 2. Apply Stencil Mask
-        worldHandle.SetTransform(Matrix3x2.Identity); // Reset to identity for screen-space mask drawing
+        worldHandle.SetTransform(Matrix3x2.Identity);
         worldHandle.UseShader(_maskShader);
         worldHandle.DrawTextureRect(_blep.Texture, worldBounds);
 
-        // 3. Draw Fog (using StencilDraw shader to respect the mask)
         worldHandle.UseShader(_drawShader);
 
         var curTime = _timing.RealTime;
         var sprite = _spriteSystem.GetFrame(_noiseTexture, curTime);
         var position = args.Viewport.Eye?.Position.Position ?? Vector2.Zero;
 
-        // Fog Color & Opacity
         var color = fog.FogColor.WithAlpha(fog.FogOpacity);
 
         _parallax.DrawParallax(worldHandle, worldAABB, sprite, curTime, position, fog.FogDrift, modulate: color);
 
-        // 4. Cleanup
         worldHandle.SetTransform(Matrix3x2.Identity);
         worldHandle.UseShader(null);
     }

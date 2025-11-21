@@ -3,8 +3,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Forge.Environment;
 
 /// <summary>
-///     Группа погодных явлений с весами вероятности.
-///     Аналог категорий в uplink_catalog.
+///     Weather event group with probability weights.
+///     Similar to uplink_catalog categories.
 /// </summary>
 [Prototype("cfWeatherGroup")]
 public sealed class CFWeatherGroupPrototype : IPrototype
@@ -13,26 +13,26 @@ public sealed class CFWeatherGroupPrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     /// <summary>
-    ///     Локализуемое название группы
+    ///     Localizable group name
     /// </summary>
     [DataField("name")]
     public string Name { get; private set; } = string.Empty;
 
     /// <summary>
-    ///     Локализуемое описание группы
+    ///     Localizable group description
     /// </summary>
     [DataField("description")]
     public string Description { get; private set; } = string.Empty;
 
     /// <summary>
-    ///     Список типов погоды с весами вероятности
+    ///     List of weather types with probability weights
     /// </summary>
     [DataField("weatherTypes", required: true)]
     public List<CFWeatherTypeWeight> WeatherTypes { get; private set; } = new();
 
     /// <summary>
-    ///     Закэшированная сумма всех весов (оптимизация).
-    ///     Вычисляется один раз при загрузке прототипа.
+    ///     Cached sum of all weights (optimization).
+    ///     Calculated once when prototype is loaded.
     /// </summary>
     public int TotalWeight { get; private set; }
 
@@ -50,13 +50,13 @@ public sealed class CFWeatherGroupPrototype : IPrototype
 public sealed partial class CFWeatherTypeWeight
 {
     /// <summary>
-    ///     ID прототипа CFWeatherPrototype
+    ///     CFWeatherPrototype ID
     /// </summary>
     [DataField("id", required: true)]
     public ProtoId<CFWeatherPrototype> Id { get; private set; }
 
     /// <summary>
-    ///     Относительный вес вероятности (чем больше, тем чаще)
+    ///     Relative probability weight (higher = more frequent)
     /// </summary>
     [DataField("weight")]
     public int Weight { get; private set; } = 1;
