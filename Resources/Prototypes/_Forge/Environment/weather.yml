@@ -1,0 +1,104 @@
+# Forge Weather Prototypes
+# Погодные явления для системы _Forge\Environment
+
+# Отсутствие погоды (специальный прототип)
+- type: cfWeather
+  id: CFClear
+  name: "cf-weather-clear-name"
+  description: "cf-weather-clear-desc"
+  baseWeather: null # Нет визуализации
+
+# Дождь
+- type: cfWeather
+  id: CFLightRain
+  name: "cf-weather-light-rain-name"
+  description: "cf-weather-light-rain-desc"
+  baseWeather: Rain
+  effects: []
+
+- type: cfWeather
+  id: CFHeavyRain
+  name: "cf-weather-heavy-rain-name"
+  description: "cf-weather-heavy-rain-desc"
+  baseWeather: Rain
+  effects: []
+
+# Гроза
+- type: cfWeather
+  id: CFThunderstorm
+  name: "cf-weather-thunderstorm-name"
+  description: "cf-weather-thunderstorm-desc"
+  baseWeather: Storm
+  effects:
+    - CFLightningEffect # ЗАГЛУШКА - будет реализовано позже
+    - CFThunderSound # ЗАГЛУШКА
+
+# Снег
+- type: cfWeather
+  id: CFSnowfallLight
+  name: "cf-weather-snowfall-light-name"
+  description: "cf-weather-snowfall-light-desc"
+  baseWeather: SnowfallLight
+  effects: []
+
+- type: cfWeather
+  id: CFSnowfallMedium
+  name: "cf-weather-snowfall-medium-name"
+  description: "cf-weather-snowfall-medium-desc"
+  baseWeather: SnowfallMedium
+  effects: []
+
+- type: cfWeather
+  id: CFSnowfallHeavy
+  name: "cf-weather-snowfall-heavy-name"
+  description: "cf-weather-snowfall-heavy-desc"
+  baseWeather: SnowfallHeavy
+  effects: []
+
+- type: cfWeather
+  id: CFBlizzard
+  name: "cf-weather-blizzard-name"
+  description: "cf-weather-blizzard-desc"
+  baseWeather: SnowfallHeavy
+  effects:
+    - CFWindEffect # ЗАГЛУШКА
+
+# Песчаная буря
+- type: cfWeather
+  id: CFSandstorm
+  name: "cf-weather-sandstorm-name"
+  description: "cf-weather-sandstorm-desc"
+  baseWeather: Sandstorm
+  effects: []
+
+- type: cfWeather
+  id: CFSandstormHeavy
+  name: "cf-weather-sandstorm-heavy-name"
+  description: "cf-weather-sandstorm-heavy-desc"
+  baseWeather: SandstormHeavy
+  effects:
+    - CFSandVortexEffect # ЗАГЛУШКА
+
+# Пыльная буря
+- type: cfWeather
+  id: CFDuststorm
+  name: "cf-weather-duststorm-name"
+  description: "cf-weather-duststorm-desc"
+  baseWeather: Sandstorm
+  effects: []
+
+# Град
+- type: cfWeather
+  id: CFHail
+  name: "cf-weather-hail-name"
+  description: "cf-weather-hail-desc"
+  baseWeather: Hail
+  effects: []
+
+# Пепел
+- type: cfWeather
+  id: CFAshfall
+  name: "cf-weather-ashfall-name"
+  description: "cf-weather-ashfall-desc"
+  baseWeather: Ashfall
+  effects: []

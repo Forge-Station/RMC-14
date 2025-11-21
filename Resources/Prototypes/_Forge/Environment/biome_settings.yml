@@ -1,30 +1,36 @@
 - type: biomeForgeSettings
   id: Desert
-  # === ВРЕМЯ СУТОК ===
-  dayDurationMinutes: 10 # Длительность полного цикла день/ночь в минутах (24 игровых часа)
-  dayDurationJitter: 1 # Случайное отклонение длительности цикла ±N минут (для разнообразия между раундами)
-  # === ТЕМПЕРАТУРА ===
-  temperatureBase: 300 # Базовая температура в Кельвинах (27°C), центральная точка синусоиды
-  temperatureAmplitude: 18 # Амплитуда колебаний температуры (пик в полдень, минимум в полночь)
-  temperatureJitter: 3 # Случайное ежедневное отклонение температуры ±N Кельвинов (уникально каждый игровой день)
-  # === ОБЛАКА ===
-  cloudMinEvents: 0 # Минимальное количество облачных событий за игровой день
-  cloudMaxEvents: 2 # Максимальное количество облачных событий за игровой день
-  cloudMinDuration: 0.05 # Минимальная длительность облачного события (доля от дня, 0.05 = 5% дня)
-  cloudMaxDuration: 0.3 # Максимальная длительность облачного события (доля от дня, 0.3 = 30% дня)
-  cloudFadeInSeconds: 20 # Время появления облаков в секундах (плавное увеличение прозрачности 0→1)
-  cloudFadeOutSeconds: 20 # Время исчезновения облаков в секундах (плавное уменьшение прозрачности 1→0)
-  # === ОСВЕЩЕНИЕ ===
-  lightMinLevel: 0.20 # Минимальный уровень освещения (ночью), множитель яркости 0.0-1.0+
-  lightMaxLevel: 3 # Максимальный уровень освещения (днём), множитель яркости 0.0-1.0+
-  lightClipLevel: 1.25 # Порог обрезки света (предотвращает переэкспозицию)
-  lightOriginalColor: "#C8B084" # Базовый цвет освещения карты (песочно-золотистый для пустыни)
-  # === ТУМАН ===
-  fogMinAlpha: 0 # Минимальная прозрачность тумана (когда туман неактивен)
-  fogMaxAlpha: 0.35 # Максимальная прозрачность тумана (активен на рассвете/утром/днём)
-  fogColor: "#BBA57A" # Цвет тумана (песочно-бежевый для пустыни)
-  fogFadeInSeconds: 12 # Время появления тумана в секундах
-  fogFadeOutSeconds: 10 # Время рассеивания тумана в секундах
+  # === Длительность суток ===
+  dayDurationMinutes: 10            # длина суток (минуты)
+  dayDurationJitter: 1              # разброс длительности суток
+  # === Температура ===
+  temperatureBase: 300              # базовая температура (K)
+  temperatureAmplitude: 18          # суточная амплитуда
+  temperatureJitter: 3              # случайное отклонение в день
+  # === Облака ===
+  cloudMinEvents: 0                 # минимум облачных событий за день
+  cloudMaxEvents: 2                 # максимум облачных событий за день
+  cloudMinDuration: 0.05            # минимальная длительность события (доля дня)
+  cloudMaxDuration: 0.3             # максимальная длительность события (доля дня)
+  cloudFadeInSeconds: 20            # время появления облаков
+  cloudFadeOutSeconds: 20           # время рассеивания облаков
+  # === Свет ===
+  lightMinLevel: 0.20               # Минимальный уровень освещения (ночью), множитель яркости 0.0-1.0+
+  lightMaxLevel: 3                  # Максимальный уровень освещения (днём), множитель яркости 0.0-1.0+
+  lightClipLevel: 1.25              # Порог обрезки света (предотвращает переэкспозицию)
+  lightOriginalColor: "#C8B084"     # Базовый цвет освещения карты (песочно-золотистый для пустыни)
+  # === Туман ===
+  fogMinAlpha: 0                    # Минимальная прозрачность тумана
+  fogMaxAlpha: 0.35                 # Максимальная прозрачность тумана
+  fogColor: "#BBA57A"               # Цвет тумана (песочно-бежевый для пустыни)
+  fogFadeInSeconds: 12              # Время появления тумана
+  fogFadeOutSeconds: 10             # Время рассеивания тумана
+  # === Погода ===
+  weatherGroup: DesertWeatherGroup  # Типы погоды в этом биоме
+  weatherMinEventsPerDay: 0         # может не быть погоды
+  weatherMaxEventsPerDay: 1         # максимум 1 событие
+  weatherMinDuration: 0.2           # 20% дня (~2 минуты при 10-минутном дне)
+  weatherMaxDuration: 0.5           # 50% дня (~5 минут)
 
 - type: biomeForgeSettings
   id: Jungle
@@ -48,6 +54,11 @@
   fogColor: "#4E6242"
   fogFadeInSeconds: 14
   fogFadeOutSeconds: 12
+  weatherGroup: JungleWeatherGroup
+  weatherMinEventsPerDay: 1
+  weatherMaxEventsPerDay: 2
+  weatherMinDuration: 0.2
+  weatherMaxDuration: 0.4
 
 - type: biomeForgeSettings
   id: Arctic
@@ -71,6 +82,11 @@
   fogColor: "#BFD7E4"
   fogFadeInSeconds: 12
   fogFadeOutSeconds: 12
+  weatherGroup: ArcticWeatherGroup
+  weatherMinEventsPerDay: 1
+  weatherMaxEventsPerDay: 2
+  weatherMinDuration: 0.5           # 50% дня (~5 минут)
+  weatherMaxDuration: 1.0           # 100% дня (~10 минут)
 
 - type: biomeForgeSettings
   id: Temperate
@@ -94,3 +110,8 @@
   fogColor: "#AEB6BB"
   fogFadeInSeconds: 12
   fogFadeOutSeconds: 10
+  weatherGroup: TemperateWeatherGroup
+  weatherMinEventsPerDay: 1
+  weatherMaxEventsPerDay: 3
+  weatherMinDuration: 0.3           # 30% дня (~3 минуты)
+  weatherMaxDuration: 1.0           # до 100% дня (~10 минут)

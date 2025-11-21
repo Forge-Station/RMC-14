@@ -1,0 +1,61 @@
+# Forge Weather Groups
+
+# Temperate climate
+- type: cfWeatherGroup
+  id: TemperateWeatherGroup
+  name: "cf-weather-group-temperate-name"
+  description: "cf-weather-group-temperate-desc"
+  weatherTypes:
+    - id: CFLightRain
+      weight: 35 # 35% - light rain
+    - id: CFHeavyRain
+      weight: 20 # 20% - heavy rain
+    - id: CFThunderstorm
+      weight: 15 # 15% - thunderstorm
+    - id: CFSnowfallLight
+      weight: 10 # 10% - light snow
+    - id: CFSnowfallMedium
+      weight: 10 # 10% - snowfall
+    - id: CFSnowfallHeavy
+      weight: 10 # 10% - heavy snowfall
+
+# Desert climate
+- type: cfWeatherGroup
+  id: DesertWeatherGroup
+  name: "cf-weather-group-desert-name"
+  description: "cf-weather-group-desert-desc"
+  weatherTypes:
+    - id: CFSandstorm
+      weight: 55 # 55% - sandstorm
+    - id: CFSandstormHeavy
+      weight: 30 # 30% - severe sandstorm
+    - id: CFDuststorm
+      weight: 15 # 15% - dust storm
+
+# Arctic climate
+- type: cfWeatherGroup
+  id: ArcticWeatherGroup
+  name: "cf-weather-group-arctic-name"
+  description: "cf-weather-group-arctic-desc"
+  weatherTypes:
+    - id: CFSnowfallLight
+      weight: 30 # 30% - light snow
+    - id: CFSnowfallMedium
+      weight: 25 # 25% - moderate snow
+    - id: CFSnowfallHeavy
+      weight: 25 # 25% - heavy snow
+    - id: CFBlizzard
+      weight: 20 # 20% - blizzard
+
+# Jungle climate
+- type: cfWeatherGroup
+  id: JungleWeatherGroup
+  name: "cf-weather-group-jungle-name"
+  description: "cf-weather-group-jungle-desc"
+  weatherTypes:
+    - id: CFLightRain
+      weight: 40 # 40% - light rain
+    - id: CFHeavyRain
+      weight: 30 # 30% - heavy rain
+    - id: CFThunderstorm
+      weight: 30 # 30% - thunderstorm

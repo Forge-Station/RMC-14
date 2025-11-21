@@ -1,6 +1,9 @@
 using System.Numerics;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Maths;
+using Content.Shared.Weather;
 
 namespace Content.Shared._Forge.Environment.Components;
 
@@ -128,4 +131,41 @@ public sealed partial class CFRoundEnvironmentComponent : Component
     [AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
     public Vector2 FogDrift = Vector2.Zero;
+
+    // ===== WEATHER STATE (read-only, networked) =====
+
+    /// <summary>
+    ///     Current active base weather prototype (for visual effects). Null = no active weather visuals.
+    /// </summary>
+    [AutoNetworkedField]
+    [ViewVariables(VVAccess.ReadOnly)]
+    public ProtoId<WeatherPrototype>? CurrentBaseWeatherProto = null;
+
+    /// <summary>
+    ///     Display name of current weather.
+    /// </summary>
+    [AutoNetworkedField]
+    [ViewVariables(VVAccess.ReadOnly)]
+    public string CurrentWeatherName = string.Empty;
+
+    /// <summary>
+    ///     Description of current weather.
+    /// </summary>
+    [AutoNetworkedField]
+    [ViewVariables(VVAccess.ReadOnly)]
+    public string CurrentWeatherDescription = string.Empty;
+
+    /// <summary>
+    ///     Weather effects (placeholder for future use).
+    /// </summary>
+    [AutoNetworkedField]
+    [ViewVariables(VVAccess.ReadOnly)]
+    public List<string> CurrentWeatherEffects = new();
+
+    /// <summary>
+    ///     Whether weather visuals/effects are currently active.
+    /// </summary>
+    [AutoNetworkedField]
+    [ViewVariables(VVAccess.ReadOnly)]
+    public bool WeatherActive = false;
 }

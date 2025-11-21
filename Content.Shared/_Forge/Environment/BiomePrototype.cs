@@ -72,4 +72,35 @@ public sealed class BiomePrototype : IPrototype
 
     [DataField("fogFadeOutSeconds")]
     public float FogFadeOutSeconds { get; private set; } = 10f;
+
+    // Weather
+    /// <summary>
+    ///     ID группы погоды для этого биома
+    /// </summary>
+    [DataField("weatherGroup")]
+    public string WeatherGroup { get; private set; } = string.Empty;
+
+    /// <summary>
+    ///     Минимальное количество погодных явлений за игровой день
+    /// </summary>
+    [DataField("weatherMinEventsPerDay")]
+    public int WeatherMinEventsPerDay { get; private set; } = 0;
+
+    /// <summary>
+    ///     Максимальное количество погодных явлений за игровой день
+    /// </summary>
+    [DataField("weatherMaxEventsPerDay")]
+    public int WeatherMaxEventsPerDay { get; private set; } = 2;
+
+    /// <summary>
+    ///     Минимальная длительность погодного явления (нормализованная доля дня 0-1)
+    /// </summary>
+    [DataField("weatherMinDuration")]
+    public float WeatherMinDuration { get; private set; } = 0.05f;
+
+    /// <summary>
+    ///     Максимальная длительность погодного явления (нормализованная доля дня 0-1)
+    /// </summary>
+    [DataField("weatherMaxDuration")]
+    public float WeatherMaxDuration { get; private set; } = 0.3f;
 }
