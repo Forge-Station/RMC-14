@@ -1,0 +1,7 @@
+- type: radioChannel
+  id: ForgeHandheld
+  name: chat-radio-handheld
+  keycode: 'ш'
+  frequency: 1330
+  color: "#d39f01"
+  longRange: true

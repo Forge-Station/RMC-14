@@ -1,0 +1,64 @@
+- type: entity
+  id: ForgeRadioHandheld
+  parent: BaseItem
+  name: handheld radio
+  description: A handy handheld radio with manual frequency control.
+  components:
+    - type: TelecomExempt
+    - type: RadioMicrophone
+      broadcastChannel: ForgeHandheld
+      toggleOnInteract: false
+      enabled: false
+    - type: RadioSpeaker
+      toggleOnInteract: false
+      enabled: true
+      channels:
+        - ForgeHandheld
+    - type: ForgeHandheldRadio
+      frequency: 1330
+    - type: ActivatableUI
+      key: enum.HandheldRadioUiKey.Key
+    - type: UserInterface
+      interfaces:
+        enum.HandheldRadioUiKey.Key:
+          type: HandheldRadioBoundUserInterface
+    - type: Speech
+      speechVerb: Robotic
+    - type: Appearance
+    - type: GenericVisualizer
+      visuals:
+        enum.RadioDeviceVisuals.Broadcasting:
+          walkietalkie-on:
+            True: { visible: true }
+            False: { visible: false }
+    - type: Sprite
+      sprite: _Forge/Entities/Objects/Devices/radio.rsi
+      layers:
+        - state: walkietalkie
+        - state: walkietalkie-on
+          map: ["enum.RadioDeviceVisuals.Broadcasting"]
+          visible: false
+    - type: Item
+      sprite: _Forge/Entities/Objects/Devices/radio.rsi
+      heldPrefix: walkietalkie
+    - type: Tag
+      tags:
+        - Radio
+    - type: ChatRepeatIgnoreSender
+
+- type: entity
+  id: ForgeRadioHandheldSecurity
+  parent: [ForgeRadioHandheld, BaseSecurityContraband]
+  name: security radio
+  description: A restricted tactical handheld radio.
+  components:
+    - type: RadioMicrophone
+      broadcastChannel: ForgeHandheld
+    - type: RadioSpeaker
+      channels:
+        - ForgeHandheld
+    - type: Sprite
+      sprite: _Forge/Entities/Objects/Devices/securityhandy.rsi
+    - type: Item
+      sprite: _Forge/Entities/Objects/Devices/securityhandy.rsi
+      heldPrefix: walkietalkie
