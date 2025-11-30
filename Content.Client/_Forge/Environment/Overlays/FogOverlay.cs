@@ -5,7 +5,6 @@ using Content.Shared.Light.Components;
 using Content.Shared.Weather;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.ResourceManagement;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -17,11 +16,11 @@ namespace Content.Client._Forge.Environment.Overlays;
 
 public sealed class FogOverlay : Overlay
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IPrototypeManager _proto = null!;
+    [Dependency] private readonly IEntityManager _entManager = null!;
+    [Dependency] private readonly IMapManager _mapManager = null!;
+    [Dependency] private readonly IClyde _clyde = null!;
+    [Dependency] private readonly IGameTiming _timing = null!;
 
     private readonly SharedTransformSystem _transform;
     private readonly SharedWeatherSystem _weather;
@@ -82,34 +81,37 @@ public sealed class FogOverlay : Overlay
             _blep = _clyde.CreateRenderTarget(viewportSize, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb));
         }
 
-        worldHandle.RenderInRenderTarget(_blep, () =>
-        {
-            var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
-            _grids.Clear();
-            _mapManager.FindGridsIntersecting(mapId, worldAABB, ref _grids);
-
-            foreach (var grid in _grids)
+        worldHandle.RenderInRenderTarget(
+            _blep,
+            () =>
             {
-                var matrix = _transform.GetWorldMatrix(grid, xformQuery);
-                var matty = Matrix3x2.Multiply(matrix, invMatrix);
-                worldHandle.SetTransform(matty);
+                var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
+                _grids.Clear();
+                _mapManager.FindGridsIntersecting(mapId, worldAABB, ref _grids);
 
-                _entManager.TryGetComponent(grid.Owner, out RoofComponent? roofComp);
-
-                foreach (var tile in _mapSystem.GetTilesIntersecting(grid.Owner, grid, worldAABB))
+                foreach (var grid in _grids)
                 {
-                    if (_weather.CanWeatherAffect(grid.Owner, grid, tile, roofComp))
+                    var matrix = _transform.GetWorldMatrix(grid, xformQuery);
+                    var matty = Matrix3x2.Multiply(matrix, invMatrix);
+                    worldHandle.SetTransform(matty);
+
+                    _entManager.TryGetComponent(grid.Owner, out RoofComponent? roofComp);
+
+                    foreach (var tile in _mapSystem.GetTilesIntersecting(grid.Owner, grid, worldAABB))
                     {
-                        continue;
+                        if (_weather.CanWeatherAffect(grid.Owner, grid, tile, roofComp))
+                        {
+                            continue;
+                        }
+
+                        var gridTile = new Box2(tile.GridIndices * grid.Comp.TileSize,
+                            (tile.GridIndices + Vector2i.One) * grid.Comp.TileSize);
+
+                        worldHandle.DrawRect(gridTile, Color.White);
                     }
-
-                    var gridTile = new Box2(tile.GridIndices * grid.Comp.TileSize,
-                        (tile.GridIndices + Vector2i.One) * grid.Comp.TileSize);
-
-                    worldHandle.DrawRect(gridTile, Color.White);
                 }
-            }
-        }, Color.Transparent);
+            },
+            Color.Transparent);
 
         worldHandle.SetTransform(Matrix3x2.Identity);
         worldHandle.UseShader(_maskShader);
@@ -136,7 +138,7 @@ public sealed class FogOverlay : Overlay
         _blep?.Dispose();
         _blep = null;
 
-        _maskShader?.Dispose();
-        _drawShader?.Dispose();
+        _maskShader.Dispose();
+        _drawShader.Dispose();
     }
 }

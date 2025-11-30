@@ -10,7 +10,7 @@ namespace Content.Server._Forge.Environment.Systems;
 /// </summary>
 public sealed class CFMapFogSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IGameTiming _timing = null!;
 
     private TimeSpan _nextUpdate;
 
@@ -38,7 +38,7 @@ public sealed class CFMapFogSystem : EntitySystem
 
         // Find global environment controller
         var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
-        if (!controllerQuery.MoveNext(out var controllerUid, out var controller))
+        if (!controllerQuery.MoveNext(out _, out var controller))
             return;
 
         // Copy fog data to all maps with CFMapFogComponent

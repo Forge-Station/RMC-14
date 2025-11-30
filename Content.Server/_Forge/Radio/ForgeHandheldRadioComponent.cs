@@ -1,22 +1,17 @@
-using System.Collections.Generic;
-
 namespace Content.Server._Forge.Radio;
 
 [RegisterComponent]
 public sealed partial class ForgeHandheldRadioComponent : Component
 {
-    [DataField("frequency")]
+    [DataField]
     public int Frequency = 1330;
 
-    [DataField("minFrequency")]
+    [DataField]
     public int MinFrequency = 1000;
 
-    [DataField("maxFrequency")]
+    [DataField]
     public int MaxFrequency = 3000;
 
-    [DataField("recentFrequencies")]
+    [DataField]
     public List<int> RecentFrequencies = new();
-
-    [DataField("powerRequired")]
-    public bool PowerRequired = false;
 }

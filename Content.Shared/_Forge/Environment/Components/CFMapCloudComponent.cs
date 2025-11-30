@@ -1,6 +1,5 @@
 using System.Numerics;
 using Robust.Shared.GameStates;
-using Robust.Shared.Maths;
 using Robust.Shared.Utility;
 
 namespace Content.Shared._Forge.Environment.Components;

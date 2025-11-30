@@ -1,4 +1,3 @@
-using System;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Forge.Radio;
@@ -10,51 +9,36 @@ public enum HandheldRadioUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class HandheldRadioBoundUIState : BoundUserInterfaceState
+public sealed class HandheldRadioBoundUIState(
+    bool micEnabled,
+    bool speakerEnabled,
+    int frequency,
+    int minFrequency,
+    int maxFrequency,
+    int[]? recentFrequencies = null) : BoundUserInterfaceState
 {
-    public bool MicEnabled { get; init; }
-    public bool SpeakerEnabled { get; init; }
-    public int Frequency { get; init; }
-    public int[] RecentFrequencies { get; init; }
-
-    public HandheldRadioBoundUIState(bool micEnabled, bool speakerEnabled, int frequency, int[]? recentFrequencies = null)
-    {
-        MicEnabled = micEnabled;
-        SpeakerEnabled = speakerEnabled;
-        Frequency = frequency;
-        RecentFrequencies = recentFrequencies ?? Array.Empty<int>();
-    }
+    public bool MicEnabled { get; init; } = micEnabled;
+    public bool SpeakerEnabled { get; init; } = speakerEnabled;
+    public int Frequency { get; init; } = frequency;
+    public int MinFrequency { get; init; } = minFrequency;
+    public int MaxFrequency { get; init; } = maxFrequency;
+    public int[] RecentFrequencies { get; init; } = recentFrequencies ?? Array.Empty<int>();
 }
 
 [Serializable, NetSerializable]
-public sealed class ToggleHandheldRadioMicMessage : BoundUserInterfaceMessage
+public sealed class ToggleHandheldRadioMicMessage(bool enabled) : BoundUserInterfaceMessage
 {
-    public bool Enabled { get; init; }
-
-    public ToggleHandheldRadioMicMessage(bool enabled)
-    {
-        Enabled = enabled;
-    }
+    public bool Enabled { get; init; } = enabled;
 }
 
 [Serializable, NetSerializable]
-public sealed class ToggleHandheldRadioSpeakerMessage : BoundUserInterfaceMessage
+public sealed class ToggleHandheldRadioSpeakerMessage(bool enabled) : BoundUserInterfaceMessage
 {
-    public bool Enabled { get; init; }
-
-    public ToggleHandheldRadioSpeakerMessage(bool enabled)
-    {
-        Enabled = enabled;
-    }
+    public bool Enabled { get; init; } = enabled;
 }
 
 [Serializable, NetSerializable]
-public sealed class SelectHandheldRadioFrequencyMessage : BoundUserInterfaceMessage
+public sealed class SelectHandheldRadioFrequencyMessage(int? frequency) : BoundUserInterfaceMessage
 {
-    public int? Frequency { get; init; }
-
-    public SelectHandheldRadioFrequencyMessage(int? frequency)
-    {
-        Frequency = frequency;
-    }
+    public int? Frequency { get; init; } = frequency;
 }

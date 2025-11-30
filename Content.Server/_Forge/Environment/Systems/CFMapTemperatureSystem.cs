@@ -12,8 +12,8 @@ namespace Content.Server._Forge.Environment.Systems;
 /// </summary>
 public sealed class CFMapTemperatureSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
+    [Dependency] private readonly IGameTiming _timing = null!;
+    [Dependency] private readonly AtmosphereSystem _atmosphere = null!;
 
     private TimeSpan _nextUpdate;
 
@@ -41,7 +41,7 @@ public sealed class CFMapTemperatureSystem : EntitySystem
 
         // Find global environment controller
         var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
-        if (!controllerQuery.MoveNext(out var controllerUid, out var controller))
+        if (!controllerQuery.MoveNext(out _, out var controller))
             return; // No global controller, nothing to distribute
 
         // Copy temperature data to all maps with CFMapTemperatureComponent
@@ -50,7 +50,7 @@ public sealed class CFMapTemperatureSystem : EntitySystem
         {
             var dirty = false;
 
-            if (mapComp.CurrentTemperature != controller.CurrentTemperature)
+            if (!MathHelper.CloseTo(mapComp.CurrentTemperature, controller.CurrentTemperature))
             {
                 mapComp.CurrentTemperature = controller.CurrentTemperature;
                 dirty = true;

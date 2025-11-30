@@ -1,5 +1,3 @@
-using System;
-
 namespace Content.Shared._Forge.RoundSeed;
 
 public abstract class CFSharedRoundSeedSystem : EntitySystem
@@ -13,7 +11,7 @@ public abstract class CFSharedRoundSeedSystem : EntitySystem
             return true;
         }
 
-        seed = default;
+        seed = 0;
         return false;
     }
 

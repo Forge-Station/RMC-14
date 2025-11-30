@@ -6,7 +6,6 @@ using Content.Shared.GameTicking;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Robust.Shared.Timing;
-using Robust.Shared.GameObjects;
 using Robust.Shared.Map.Components;
 
 namespace Content.Server._Forge.Environment.Systems;
@@ -17,10 +16,10 @@ namespace Content.Server._Forge.Environment.Systems;
 /// </summary>
 public sealed class CFMapDayNightSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly SharedLightCycleSystem _lightCycle = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private readonly IGameTiming _timing = null!;
+    [Dependency] private readonly GameTicker _ticker = null!;
+    [Dependency] private readonly SharedLightCycleSystem _lightCycle = null!;
+    [Dependency] private readonly IPrototypeManager _proto = null!;
 
     private TimeSpan _nextUpdate;
 
@@ -42,27 +41,25 @@ public sealed class CFMapDayNightSystem : EntitySystem
 
     private void OnMapInit(EntityUid owner, CFMapDayNightComponent ent, MapInitEvent args)
     {
-        if (ent.EnableLightCycle)
-        {
-            ApplyLightCycle((owner, ent));
+        if (!ent.EnableLightCycle)
+            return;
 
-            // If a controller already exists, immediately sync light cycle to current time.
-            var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
-            if (controllerQuery.MoveNext(out _, out var controller))
-            {
-                var target = GetTargetMap(owner);
-                if (target is EntityUid targetMapUid)
-                {
-                    SyncLightCycle(targetMapUid, ent, controller, _timing.CurTime);
-                }
-            }
-        }
+        ApplyLightCycle((owner, ent));
+
+        // If a controller already exists, immediately sync light cycle to current time.
+        var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
+        if (!controllerQuery.MoveNext(out _, out var controller))
+            return;
+
+        if (GetTargetMap(owner) is not { } targetMapUid)
+            return;
+
+        SyncLightCycle(targetMapUid, ent, controller, _timing.CurTime);
     }
 
     private void OnComponentRemove(EntityUid owner, CFMapDayNightComponent ent, ComponentRemove args)
     {
-        var target = GetTargetMap(owner);
-        if (target is not EntityUid mapUid)
+        if (GetTargetMap(owner) is not { } mapUid)
             return;
 
         RemComp<LightCycleComponent>(mapUid);
@@ -70,8 +67,7 @@ public sealed class CFMapDayNightSystem : EntitySystem
 
     private void ApplyLightCycle(Entity<CFMapDayNightComponent> ent)
     {
-        var target = GetTargetMap(ent.Owner);
-        if (target is not EntityUid mapUid)
+        if (GetTargetMap(ent.Owner) is not { } mapUid)
             return;
 
         var lightCycle = EnsureComp<LightCycleComponent>(mapUid);
@@ -88,14 +84,11 @@ public sealed class CFMapDayNightSystem : EntitySystem
 
         // Get duration from global controller, fallback to 10 minutes if controller not yet initialized
         var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
-        if (controllerQuery.MoveNext(out _, out var controller))
-        {
-            lightCycle.Duration = TimeSpan.FromMinutes(controller.CycleDurationMinutes);
-        }
-        else
-        {
-            lightCycle.Duration = TimeSpan.FromMinutes(10); // Fallback, will be updated when controller initializes
-        }
+        var durationMinutes = controllerQuery.MoveNext(out _, out var controller)
+            ? controller.CycleDurationMinutes
+            : 10f; // Fallback, will be updated when controller initializes
+
+        lightCycle.Duration = TimeSpan.FromMinutes(durationMinutes);
 
         Dirty(mapUid, lightCycle);
         Dirty(mapUid, mapLight);
@@ -165,7 +158,7 @@ public sealed class CFMapDayNightSystem : EntitySystem
 
         // Find global environment controller
         var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
-        if (!controllerQuery.MoveNext(out var controllerUid, out var controller))
+        if (!controllerQuery.MoveNext(out _, out var controller))
             return; // No global controller, nothing to distribute
 
         // Copy time data to all maps with CFMapDayNightComponent
@@ -186,7 +179,7 @@ public sealed class CFMapDayNightSystem : EntitySystem
                 dirty = true;
             }
 
-            if (mapComp.NormalizedTime != controller.NormalizedTime)
+            if (!MathHelper.CloseTo(mapComp.NormalizedTime, controller.NormalizedTime))
             {
                 mapComp.NormalizedTime = controller.NormalizedTime;
                 dirty = true;
@@ -210,8 +203,7 @@ public sealed class CFMapDayNightSystem : EntitySystem
             }
 
             // Update light cycle duration/offset if enabled
-            var target = GetTargetMap(mapUid);
-            if (target is EntityUid targetMapUid)
+            if (GetTargetMap(mapUid) is { } targetMapUid)
                 SyncLightCycle(targetMapUid, mapComp, controller, curTime);
         }
     }

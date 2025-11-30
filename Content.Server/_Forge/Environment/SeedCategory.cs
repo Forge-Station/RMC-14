@@ -9,5 +9,5 @@ public enum SeedCategory
     Clouds = 1,
     Weather = 2,
     Fog = 3,
-    Temperature = 4
+    Temperature = 4,
 }

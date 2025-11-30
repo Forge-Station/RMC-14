@@ -1,8 +1,8 @@
+using System.Linq;
 using Content.Shared._Forge.Environment.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Weather;
 using Robust.Server.GameObjects;
-using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -15,10 +15,10 @@ namespace Content.Server._Forge.Environment.Systems;
 /// </summary>
 public sealed class CFMapWeatherSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedWeatherSystem _weather = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] private readonly IGameTiming _timing = null!;
+    [Dependency] private readonly SharedWeatherSystem _weather = null!;
+    [Dependency] private readonly MapSystem _mapSystem = null!;
+    [Dependency] private readonly IPrototypeManager _protoManager = null!;
 
     private TimeSpan _nextUpdate;
 
@@ -46,7 +46,7 @@ public sealed class CFMapWeatherSystem : EntitySystem
 
         // Find global controller
         var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
-        if (!controllerQuery.MoveNext(out var controllerUid, out var controller))
+        if (!controllerQuery.MoveNext(out _, out var controller))
             return;
 
         // Copy state to all maps with CFMapWeatherComponent
@@ -68,7 +68,7 @@ public sealed class CFMapWeatherSystem : EntitySystem
 
                 if (controller.CurrentBaseWeatherProto != null)
                 {
-                    if (!_protoManager.TryIndex(controller.CurrentBaseWeatherProto.Value, out WeatherPrototype? proto))
+                    if (!_protoManager.TryIndex(controller.CurrentBaseWeatherProto.Value, out var proto))
                     {
                         Log.Error($"Failed to load weather prototype: {controller.CurrentBaseWeatherProto}");
                         continue;
@@ -107,11 +107,20 @@ public sealed class CFMapWeatherSystem : EntitySystem
                 dirty = true;
             }
 
-            // TODO: Effect list comparison
-            // if (mapComp.CurrentWeatherEffects != controller.CurrentWeatherEffects)
+            if (!WeatherEffectsEqual(mapComp.CurrentWeatherEffects, controller.CurrentWeatherEffects))
+            {
+                mapComp.CurrentWeatherEffects.Clear();
+                mapComp.CurrentWeatherEffects.AddRange(controller.CurrentWeatherEffects);
+                dirty = true;
+            }
 
             if (dirty)
                 Dirty(mapUid, mapComp);
         }
+    }
+
+    private static bool WeatherEffectsEqual(List<string> target, List<string> source)
+    {
+        return target.Count == source.Count && target.SequenceEqual(source);
     }
 }

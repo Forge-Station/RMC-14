@@ -10,7 +10,7 @@ namespace Content.Shared._Forge.Environment;
 public sealed class CFWeatherGroupPrototype : IPrototype
 {
     [IdDataField]
-    public string ID { get; private set; } = default!;
+    public string ID { get; private set; } = null!;
 
     /// <summary>
     ///     Localizable group name
@@ -28,7 +28,7 @@ public sealed class CFWeatherGroupPrototype : IPrototype
     ///     List of weather types with probability weights
     /// </summary>
     [DataField("weatherTypes", required: true)]
-    public List<CFWeatherTypeWeight> WeatherTypes { get; private set; } = new();
+    public List<CFWeatherTypeWeight> WeatherTypes { get; private set; } = [];
 
     /// <summary>
     ///     Cached sum of all weights (optimization).

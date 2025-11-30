@@ -1,14 +1,12 @@
+using System.Linq;
 using System.Numerics;
 using Robust.Shared.Prototypes;
 using Content.Server._Forge.RoundSeed;
-using Content.Server._Forge.Environment;
 using Content.Shared._Forge.Environment;
 using Content.Shared._Forge.Environment.Components;
 using Content.Shared.GameTicking;
-using Robust.Shared.Localization;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Robust.Shared.Maths;
 
 namespace Content.Server._Forge.Environment.Systems;
 
@@ -19,15 +17,15 @@ namespace Content.Server._Forge.Environment.Systems;
 /// </summary>
 public sealed class CFRoundEnvironmentSystem : EntitySystem
 {
-    [Dependency] private readonly CFRoundSeedSystem _roundSeed = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private readonly CFRoundSeedSystem _roundSeed = null!;
+    [Dependency] private readonly IGameTiming _timing = null!;
+    [Dependency] private readonly IPrototypeManager _proto = null!;
 
     private EntityUid? _controllerUid;
     private CFRoundEnvironmentComponent? _controller;
     private BiomePrototype? _biome;
     private int _cachedRoundSeed;
-    private bool _initialized = false;
+    private bool _initialized;
 
     private TimeSpan _nextUpdate;
     private TimeSpan _lastUpdate;
@@ -38,20 +36,20 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
     private float _dailyTemperatureJitter;
 
     // Server-only cloud state
-    private List<CloudEvent> _todaysCloudEvents = new();
+    private readonly List<CloudEvent> _todaysCloudEvents = new();
     private CFCloudLayerPhase _cloudPhase = CFCloudLayerPhase.Inactive;
     private int _currentCloudEventIndex = -1;
-    private bool _fogDesired = false;
+    private bool _fogDesired;
     private Vector2 _fogDrift = Vector2.Zero;
 
     // Server-only weather state
-    private List<CFWeatherEvent> _todaysWeatherEvents = new();
+    private readonly List<CFWeatherEvent> _todaysWeatherEvents = new();
     private int _currentWeatherEventIndex = -1;
-    private ProtoId<Content.Shared.Weather.WeatherPrototype>? _currentBaseWeatherProto = null;
+    private ProtoId<Content.Shared.Weather.WeatherPrototype>? _currentBaseWeatherProto;
     private string _currentWeatherName = string.Empty;
     private string _currentWeatherDescription = string.Empty;
     private IReadOnlyList<string> _currentWeatherEffects = Array.Empty<string>();
-    private bool _weatherActive = false;
+    private bool _weatherActive;
     private string _clearWeatherName = string.Empty;
     private string _clearWeatherDescription = string.Empty;
     private const string ClearWeatherId = "CFClear";
@@ -209,7 +207,7 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
         }
 
         UpdateCloudState(normalizedTime, updateDelta);
-        UpdateFogState(currentDay, phase, updateDelta);
+        UpdateFogState(phase, updateDelta);
         UpdateWeatherState(currentDay, normalizedTime);
 
         // Calculate temperature (sinusoidal variation, peak around midday)
@@ -474,7 +472,7 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
         }
     }
 
-    private void UpdateFogState(long currentDay, CFDayPhase phase, float deltaTime)
+    private void UpdateFogState(CFDayPhase phase, float deltaTime)
     {
         if (_controller == null || _biome == null || _controllerUid == null)
             return;
@@ -563,6 +561,8 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             Log.Warning($"Unknown weather group '{_biome.WeatherGroup}'");
             return;
         }
+
+        Log.Debug($"Using weather group '{_biome.WeatherGroup}' ({Loc.GetString(weatherGroup.Name)}) - {Loc.GetString(weatherGroup.Description)}");
 
         // Optimization: cache TotalWeight if not yet cached
         if (weatherGroup.TotalWeight == 0)
@@ -777,10 +777,20 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
             dirty = true;
         }
 
-        // TODO: effect list comparison
+        if (!WeatherEffectsEqual(_currentWeatherEffects, _controller.CurrentWeatherEffects))
+        {
+            _controller.CurrentWeatherEffects.Clear();
+            _controller.CurrentWeatherEffects.AddRange(_currentWeatherEffects);
+            dirty = true;
+        }
 
         if (dirty)
             Dirty(_controllerUid.Value, _controller);
+    }
+
+    private static bool WeatherEffectsEqual(IReadOnlyList<string> desired, List<string> current)
+    {
+        return desired.Count == current.Count && desired.SequenceEqual(current);
     }
 
     private static CFDayPhase GetPhase(int hour, int minute)
@@ -805,7 +815,7 @@ public sealed class CFRoundEnvironmentSystem : EntitySystem
         return CFDayPhase.DeepNight;
     }
 
-    private static int MakeSeed(int roundSeed, long dayNumber, SeedCategory category = SeedCategory.Clouds)
+    private static int MakeSeed(int roundSeed, long dayNumber, SeedCategory category)
     {
         unchecked
         {

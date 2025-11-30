@@ -1,5 +1,4 @@
 using Robust.Shared.Prototypes;
-using Robust.Shared.Maths;
 
 namespace Content.Shared._Forge.Environment;
 
@@ -7,7 +6,7 @@ namespace Content.Shared._Forge.Environment;
 public sealed class BiomePrototype : IPrototype
 {
     [IdDataField]
-    public string ID { get; private set; } = default!;
+    public string ID { get; private set; } = null!;
 
     [DataField("dayDurationMinutes")]
     public float DayDurationMinutes { get; private set; }
@@ -59,7 +58,7 @@ public sealed class BiomePrototype : IPrototype
 
     // Fog
     [DataField("fogMinAlpha")]
-    public float FogMinAlpha { get; private set; } = 0f;
+    public float FogMinAlpha { get; private set; }
 
     [DataField("fogMaxAlpha")]
     public float FogMaxAlpha { get; private set; } = 0.35f;
@@ -84,7 +83,7 @@ public sealed class BiomePrototype : IPrototype
     ///     Minimum number of weather events per game day
     /// </summary>
     [DataField("weatherMinEventsPerDay")]
-    public int WeatherMinEventsPerDay { get; private set; } = 0;
+    public int WeatherMinEventsPerDay { get; private set; }
 
     /// <summary>
     ///     Maximum number of weather events per game day

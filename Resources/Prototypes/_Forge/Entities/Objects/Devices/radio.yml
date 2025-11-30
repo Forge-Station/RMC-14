@@ -52,11 +52,6 @@
   name: security radio
   description: A restricted tactical handheld radio.
   components:
-    - type: RadioMicrophone
-      broadcastChannel: ForgeHandheld
-    - type: RadioSpeaker
-      channels:
-        - ForgeHandheld
     - type: Sprite
       sprite: _Forge/Entities/Objects/Devices/securityhandy.rsi
     - type: Item

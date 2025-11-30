@@ -1,18 +1,13 @@
 using Content.Shared._Forge.Radio;
 using JetBrains.Annotations;
-using Robust.Client.GameObjects;
 
 namespace Content.Client._Forge.Radio.UI;
 
 [UsedImplicitly]
-public sealed class HandheldRadioBoundUserInterface : BoundUserInterface
+public sealed class HandheldRadioBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
     [ViewVariables]
     private HandheldRadioMenu? _menu;
-
-    public HandheldRadioBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
-    {
-    }
 
     protected override void Open()
     {
@@ -22,15 +17,9 @@ public sealed class HandheldRadioBoundUserInterface : BoundUserInterface
 
         _menu.OnMicPressed += enabled => SendMessage(new ToggleHandheldRadioMicMessage(enabled));
         _menu.OnSpeakerPressed += enabled => SendMessage(new ToggleHandheldRadioSpeakerMessage(enabled));
-        _menu.OnFrequencyChanged += frequency =>
-        {
-            if (int.TryParse(frequency.Trim(), out var intFreq) && intFreq > 0)
-                SendMessage(new SelectHandheldRadioFrequencyMessage(intFreq));
-            else
-                SendMessage(new SelectHandheldRadioFrequencyMessage(null)); // Query current value
-        };
+        _menu.OnFrequencyChanged += SendFrequencyIfValid;
 
-        _menu.OnClose += Close;
+        _menu.OnClose += OnMenuClose;
         _menu.OpenCentered();
     }
 
@@ -50,5 +39,19 @@ public sealed class HandheldRadioBoundUserInterface : BoundUserInterface
             return;
 
         _menu?.Update(msg);
+    }
+
+    private void OnMenuClose()
+    {
+        if (_menu != null)
+            SendFrequencyIfValid(_menu.LastFrequency);
+
+        Close();
+    }
+
+    private void SendFrequencyIfValid(string frequency)
+    {
+        if (int.TryParse(frequency.Trim(), out var intFreq) && intFreq > 0)
+            SendMessage(new SelectHandheldRadioFrequencyMessage(intFreq));
     }
 }

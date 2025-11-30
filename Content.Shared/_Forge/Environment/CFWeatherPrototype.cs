@@ -11,7 +11,7 @@ namespace Content.Shared._Forge.Environment;
 public sealed class CFWeatherPrototype : IPrototype
 {
     [IdDataField]
-    public string ID { get; private set; } = default!;
+    public string ID { get; private set; } = null!;
 
     /// <summary>
     ///     Reference to base WeatherPrototype for visualization.

@@ -4,7 +4,6 @@ using Content.Shared._Forge.RoundSeed;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Robust.Server.GameStates;
-using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
 using System.Buffers.Binary;
@@ -15,9 +14,9 @@ namespace Content.Server._Forge.RoundSeed;
 
 public sealed class CFRoundSeedSystem : CFSharedRoundSeedSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogs = default!;
-    [Dependency] private readonly PvsOverrideSystem _pvsOverride = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly IAdminLogManager _adminLogs = null!;
+    [Dependency] private readonly PvsOverrideSystem _pvsOverride = null!;
+    [Dependency] private readonly IRobustRandom _random = null!;
 
     private EntityUid? _seedEntity;
     private string? _queuedSeedText;
@@ -83,7 +82,9 @@ public sealed class CFRoundSeedSystem : CFSharedRoundSeedSystem
             ? Loc.GetString("round-seed-system-actor-server")
             : by;
 
-        _adminLogs.Add(LogType.ForgeRoundSeed, LogImpact.Medium,
+        _adminLogs.Add(
+            LogType.ForgeRoundSeed,
+            LogImpact.Medium,
             $"{Loc.GetString("round-seed-system-log-queued-next", ("by", who), ("seedText", seedText), ("seedValue", seedValue))}");
     }
 
@@ -91,12 +92,16 @@ public sealed class CFRoundSeedSystem : CFSharedRoundSeedSystem
     {
         if (queued)
         {
-            _adminLogs.Add(LogType.ForgeRoundSeed, LogImpact.Low,
+            _adminLogs.Add(
+                LogType.ForgeRoundSeed,
+                LogImpact.Low,
                 $"{Loc.GetString("round-seed-system-log-seed-queued", ("roundId", roundId), ("seedText", sourceText ?? seed.ToString()), ("seedValue", seed))}");
         }
         else
         {
-            _adminLogs.Add(LogType.ForgeRoundSeed, LogImpact.Low,
+            _adminLogs.Add(
+                LogType.ForgeRoundSeed,
+                LogImpact.Low,
                 $"{Loc.GetString("round-seed-system-log-seed-generated", ("roundId", roundId), ("seedValue", seed))}");
         }
     }

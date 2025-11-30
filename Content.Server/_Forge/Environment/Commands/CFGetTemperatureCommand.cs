@@ -1,8 +1,6 @@
 using Content.Server.Administration;
-using Content.Shared._Forge.Environment.Components;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
-using Robust.Shared.Localization;
 
 namespace Content.Server._Forge.Environment.Commands;
 

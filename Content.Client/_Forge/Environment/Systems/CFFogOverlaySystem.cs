@@ -5,7 +5,7 @@ namespace Content.Client._Forge.Environment.Systems;
 
 public sealed class CFFogOverlaySystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
+    [Dependency] private readonly IOverlayManager _overlayManager = null!;
 
     private FogOverlay? _overlay;
 

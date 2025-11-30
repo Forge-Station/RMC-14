@@ -10,7 +10,7 @@ namespace Content.Server._Forge.Environment.Systems;
 /// </summary>
 public sealed class CFMapCloudSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IGameTiming _timing = null!;
 
     private TimeSpan _nextUpdate;
 
@@ -36,7 +36,7 @@ public sealed class CFMapCloudSystem : EntitySystem
         _nextUpdate = curTime + TimeSpan.FromSeconds(1.0);
 
         var controllerQuery = EntityQueryEnumerator<CFRoundEnvironmentComponent>();
-        if (!controllerQuery.MoveNext(out var controllerUid, out var controller))
+        if (!controllerQuery.MoveNext(out _, out var controller))
             return;
 
         var mapQuery = EntityQueryEnumerator<CFMapCloudComponent>();

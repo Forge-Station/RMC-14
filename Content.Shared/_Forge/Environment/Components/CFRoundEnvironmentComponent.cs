@@ -1,8 +1,6 @@
 using System.Numerics;
 using Robust.Shared.GameStates;
-using Robust.Shared.Serialization;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Maths;
 using Content.Shared.Weather;
 
 namespace Content.Shared._Forge.Environment.Components;
@@ -160,7 +158,7 @@ public sealed partial class CFRoundEnvironmentComponent : Component
     /// </summary>
     [AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
-    public List<string> CurrentWeatherEffects = new();
+    public List<string> CurrentWeatherEffects = [];
 
     /// <summary>
     ///     Whether weather visuals/effects are currently active.
