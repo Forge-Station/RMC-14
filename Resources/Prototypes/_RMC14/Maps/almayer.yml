@@ -15,6 +15,10 @@
       components:
       - type: StationNameSetup
         mapNameTemplate: 'UNS Almayer'
+      - type: CFStationAdditionalMap
+        mapPaths:
+        - /Maps/_RMC14/lv624.yml
+        - /Maps/_RMC14/prison.yml
       - type: StationJobs
         availableJobs:
           #Command
