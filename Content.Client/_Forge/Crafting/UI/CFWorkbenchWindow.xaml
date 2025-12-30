@@ -1,0 +1,76 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               MinSize="780 585"
+               SetSize="910 650">
+    <BoxContainer Orientation="Vertical" Margin="5" VerticalExpand="True" HorizontalExpand="True">
+        <BoxContainer Orientation="Horizontal" Margin="0 0 0 5">
+            <Button Name="TabCraft" Text="{Loc cf-tab-craft}" MinWidth="100" ToggleMode="True" Pressed="True" />
+            <Button Name="TabDisassemble" Text="{Loc cf-tab-disassemble}" MinWidth="100" ToggleMode="True" Margin="5 0 0 0" />
+        </BoxContainer>
+
+        <BoxContainer Orientation="Horizontal" Margin="0 0 0 5">
+            <LineEdit Name="SearchBar" PlaceHolder="{Loc cf-search-placeholder}" HorizontalExpand="True" Margin="0 0 5 0" />
+            <OptionButton Name="CategoryFilter" MinWidth="150" />
+        </BoxContainer>
+
+        <BoxContainer Orientation="Horizontal" Margin="0 0 0 5" SeparationOverride="10">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Text="{Loc cf-storage-header}" StyleClasses="LabelSubText" HorizontalExpand="True" />
+                    <Button Name="InsertStorageButton" Text="{Loc cf-insert-held}" MinWidth="80" />
+                </BoxContainer>
+                <ScrollContainer VerticalExpand="True" MinHeight="90">
+                    <BoxContainer Name="StorageList" Orientation="Vertical" />
+                </ScrollContainer>
+            </BoxContainer>
+
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Text="{Loc cf-recipebook-header}" StyleClasses="LabelSubText" HorizontalExpand="True" />
+                    <Button Name="InsertRecipeButton" Text="{Loc cf-insert-held}" MinWidth="80" />
+                </BoxContainer>
+                <ScrollContainer VerticalExpand="True" MinHeight="90">
+                    <BoxContainer Name="RecipeBookList" Orientation="Vertical" />
+                </ScrollContainer>
+            </BoxContainer>
+        </BoxContainer>
+
+        <PanelContainer StyleClasses="LowDivider" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal">
+                <ScrollContainer Name="RecipeScroll" HorizontalExpand="True" VerticalExpand="True" MinWidth="250" SizeFlagsStretchRatio="0.5">
+                    <BoxContainer Name="RecipeList" Orientation="Vertical" />
+                </ScrollContainer>
+
+                <PanelContainer StyleClasses="LowDivider" MinWidth="2" SetWidth="2" />
+
+                <ScrollContainer Name="RecipeDetailsScroll" Margin="10 5 5 5" VerticalExpand="True" HorizontalExpand="True" MinWidth="360" SizeFlagsStretchRatio="1"
+                                 VScrollEnabled="True" HScrollEnabled="True" ReserveScrollbarSpace="True">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                        <BoxContainer Orientation="Horizontal" Margin="0 0 0 10">
+                            <TextureRect Name="ItemView" MinSize="64 64" Stretch="KeepAspectCentered" />
+                            <BoxContainer Orientation="Vertical" Margin="10 0 0 0" VerticalAlignment="Center" HorizontalExpand="True">
+                                <Label Name="ItemName" StyleClasses="LabelHeading" />
+                                <RichTextLabel Name="ItemDescription" MaxWidth="470" />
+                                <RichTextLabel Name="AccessWarning" Visible="False" Margin="0 4 0 0" />
+                                <RichTextLabel Name="BlueprintUses" Visible="False" Margin="0 2 0 0" />
+                            </BoxContainer>
+                        </BoxContainer>
+
+                        <Label Text="{Loc cf-requirements-header}" StyleClasses="LabelSubText" Margin="0 0 0 5" />
+                        <BoxContainer Name="RequirementsList" Orientation="Vertical" />
+
+                        <Label Name="ToolsLabel" Text="{Loc cf-tools-header}" StyleClasses="LabelSubText" Margin="0 10 0 5" Visible="False" />
+                        <BoxContainer Name="ToolsList" Orientation="Horizontal" Visible="False" />
+
+                        <Label Name="ConditionsLabel" Text="{Loc cf-conditions-header}" StyleClasses="LabelSubText" Margin="0 10 0 5" Visible="False" />
+                        <BoxContainer Name="ConditionsList" Orientation="Vertical" Visible="False" />
+
+                        <BoxContainer Orientation="Horizontal" Margin="0 10 0 0">
+                            <Button Name="CraftButton" Text="{Loc cf-craft-button}" HorizontalExpand="True" Disabled="True" StyleClasses="OpenBoth" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </ScrollContainer>
+            </BoxContainer>
+        </PanelContainer>
+    </BoxContainer>
+</DefaultWindow>

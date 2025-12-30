@@ -53,7 +53,7 @@
   description: A restricted tactical handheld radio.
   components:
     - type: Sprite
-      sprite: _Forge/Entities/Objects/Devices/securityhandy.rsi
+      sprite: Objects/Devices/securityhandy.rsi
     - type: Item
-      sprite: _Forge/Entities/Objects/Devices/securityhandy.rsi
+      sprite: Objects/Devices/securityhandy.rsi
       heldPrefix: walkietalkie

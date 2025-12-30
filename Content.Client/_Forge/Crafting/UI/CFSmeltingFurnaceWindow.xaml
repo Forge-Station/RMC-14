@@ -1,0 +1,73 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               Title="{Loc cf-furnace-title}"
+               MinSize="780 585"
+               SetSize="910 650">
+    <BoxContainer Orientation="Horizontal" Margin="5" VerticalExpand="True" HorizontalExpand="True" SeparationOverride="8">
+
+        <BoxContainer Orientation="Vertical" MinWidth="200" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" Margin="0 0 0 5">
+                <Label Text="{Loc cf-furnace-input-header}" StyleClasses="LabelSubText" HorizontalExpand="True" />
+                <Button Name="InsertInputButton" Text="{Loc cf-insert-held}" MinWidth="70" />
+            </BoxContainer>
+            <PanelContainer StyleClasses="LowDivider" VerticalExpand="True">
+                <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="InputList" Orientation="Vertical" Margin="4" />
+                </ScrollContainer>
+            </PanelContainer>
+        </BoxContainer>
+
+        <PanelContainer StyleClasses="LowDivider" MinWidth="2" SetWidth="2" />
+
+        <BoxContainer Orientation="Vertical" MinWidth="200" HorizontalExpand="True" VerticalExpand="True">
+            <Label Text="{Loc cf-furnace-status-header}" StyleClasses="LabelSubText" Margin="0 0 0 5" />
+            <PanelContainer StyleClasses="LowDivider" MinHeight="80">
+                <BoxContainer Orientation="Vertical" Margin="8">
+                    <BoxContainer Orientation="Horizontal" Margin="0 0 0 4">
+                        <Label Text="{Loc cf-furnace-temperature}" MinWidth="80" />
+                        <Label Name="TemperatureLabel" Text="293 K" HorizontalExpand="True" HorizontalAlignment="Right" />
+                    </BoxContainer>
+                    <ProgressBar Name="TemperatureBar" MinHeight="16" MaxValue="1" Value="0" />
+                    <BoxContainer Orientation="Horizontal" Margin="0 8 0 0">
+                        <Button Name="ToggleButton" Text="{Loc cf-furnace-ignite}" HorizontalExpand="True" MinHeight="30" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+
+            <Label Text="{Loc cf-furnace-fuel-header}" StyleClasses="LabelSubText" Margin="0 10 0 5" />
+            <PanelContainer StyleClasses="LowDivider" VerticalExpand="True" MaxHeight="120">
+                <BoxContainer Orientation="Vertical" Margin="4">
+                    <BoxContainer Orientation="Horizontal" Margin="0 0 0 4">
+                        <Label Name="FuelStatusLabel" Text="{Loc cf-furnace-fuel-empty}" HorizontalExpand="True" />
+                        <Button Name="InsertFuelButton" Text="+" MinWidth="28" MinHeight="24" />
+                    </BoxContainer>
+                    <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
+                        <BoxContainer Name="FuelList" Orientation="Vertical" />
+                    </ScrollContainer>
+                </BoxContainer>
+            </PanelContainer>
+
+            <BoxContainer Orientation="Horizontal" Margin="0 10 0 5">
+                <Label Text="{Loc cf-furnace-crucible-header}" StyleClasses="LabelSubText" HorizontalExpand="True" />
+                <Label Name="CrucibleCapacityLabel" Text="0/100" StyleClasses="LabelSubText" />
+            </BoxContainer>
+            <PanelContainer StyleClasses="LowDivider" VerticalExpand="True">
+                <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="CrucibleList" Orientation="Vertical" Margin="4" />
+                </ScrollContainer>
+            </PanelContainer>
+        </BoxContainer>
+
+        <PanelContainer StyleClasses="LowDivider" MinWidth="2" SetWidth="2" />
+
+        <BoxContainer Orientation="Vertical" MinWidth="200" HorizontalExpand="True" VerticalExpand="True">
+            <Label Text="{Loc cf-furnace-recipes-header}" StyleClasses="LabelSubText" Margin="0 0 0 5" />
+            <PanelContainer StyleClasses="LowDivider" VerticalExpand="True">
+                <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="RecipeList" Orientation="Vertical" Margin="4" />
+                </ScrollContainer>
+            </PanelContainer>
+        </BoxContainer>
+
+    </BoxContainer>
+</DefaultWindow>
