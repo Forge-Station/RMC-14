@@ -63,7 +63,19 @@ public abstract class SharedLightCycleSystem : EntitySystem
         var waveLength = MathF.Max(1, (float) comp.Duration.TotalSeconds);
         var crest = MathF.Max(0f, comp.MaxLightLevel);
         var shift = MathF.Max(0f, comp.MinLightLevel);
-        return Math.Min(comp.ClipLight, CalculateCurve(time, waveLength, crest, shift, 6));
+        
+        // Forge: Choose between piecewise (realistic) or legacy sine-based calculation
+        if (comp.UsePiecewiseLightCycle)
+        {
+            // Forge: Advanced 8-stage schedule
+            // We boost the "shift" (MinLevel) for the moonlight phase calculation to ensure it's not too dark
+            return Math.Min(comp.ClipLight, CalculateAdvancedSchedule(time, waveLength, crest, shift));
+        }
+        else
+        {
+            // Legacy sine-based calculation for backward compatibility
+            return Math.Min(comp.ClipLight, CalculateCurve(time, waveLength, crest, shift, 6));
+        }
     }
 
     /// <summary>
@@ -77,29 +89,189 @@ public abstract class SharedLightCycleSystem : EntitySystem
     {
         var waveLength = MathF.Max(1f, (float) comp.Duration.TotalSeconds);
 
-        var red = MathF.Min(comp.ClipLevel.R,
-            CalculateCurve(time,
-                waveLength,
-                MathF.Max(0f, comp.MaxLevel.R),
-                MathF.Max(0f, comp.MinLevel.R),
-                4f));
+        // Forge: If using piecewise light cycle, use the same logic for colors to ensure they match the brightness plateau
+        if (comp.UsePiecewiseLightCycle)
+        {
+            // Forge: Advanced 8-stage schedule for Color
+            // We calculate a scalar interpolation factor (0 to 1) for each channel or mix colors directly.
+            // To keep it robust, we will interpolate the R, G, B values using the schedule.
+            
+            // Define Key Colors based on component settings
+            // Forge: In the legacy system, the Blue channel peaked at midnight (MaxLevel).
+            // We replicate this but tone it down (0.6x) to avoid excessive brightness/blueness.
+            var moonColor = new Color(
+                comp.MinLevel.R,
+                comp.MinLevel.G,
+                comp.MaxLevel.B * 0.6f, // Reduced from full MaxLevel to 60%
+                comp.MinLevel.A);
 
-        var green = MathF.Min(comp.ClipLevel.G,
-            CalculateCurve(time,
-                waveLength,
-                MathF.Max(0f, comp.MaxLevel.G),
-                MathF.Max(0f, comp.MinLevel.G),
-                10f));
+            var darkColor = Color.Black; // Total darkness
+            var dayColor = comp.MaxLevel;
+            
+            // Warm color for Dawn/Sunset (Reddish). 
+            // We derive it from DayColor but reduce Green and Blue.
+            var warmColor = new Color(
+                dayColor.R, 
+                dayColor.G * 0.6f, 
+                dayColor.B * 0.3f, 
+                dayColor.A);
 
-        var blue = MathF.Min(comp.ClipLevel.B,
-            CalculateCurve(time,
-                waveLength / 2f,
-                MathF.Max(0f, comp.MaxLevel.B),
-                MathF.Max(0f, comp.MinLevel.B),
-                2,
-                waveLength / 4f));
+            // Calculate interpolation for the current time
+            // We need a custom version of CalculateAdvancedSchedule that returns a Color
+            return CalculateAdvancedColorSchedule(time, waveLength, moonColor, darkColor, warmColor, dayColor);
+        }
+        else
+        {
+            // Legacy behavior
+            var red = MathF.Min(comp.ClipLevel.R,
+                CalculateCurve(time,
+                    waveLength,
+                    MathF.Max(0f, comp.MaxLevel.R),
+                    MathF.Max(0f, comp.MinLevel.R),
+                    4f));
 
-        return new Color(red, green, blue);
+            var green = MathF.Min(comp.ClipLevel.G,
+                CalculateCurve(time,
+                    waveLength,
+                    MathF.Max(0f, comp.MaxLevel.G),
+                    MathF.Max(0f, comp.MinLevel.G),
+                    10f));
+
+            var blue = MathF.Min(comp.ClipLevel.B,
+                CalculateCurve(time,
+                    waveLength / 2f,
+                    MathF.Max(0f, comp.MaxLevel.B),
+                    MathF.Max(0f, comp.MinLevel.B),
+                    2,
+                    waveLength / 4f));
+
+            return new Color(red, green, blue);
+        }
+    }
+
+    /// <summary>
+    /// Forge: Calculates the light level based on the specific 8-stage schedule.
+    /// </summary>
+    private static float CalculateAdvancedSchedule(float time, float waveLength, float maxLevel, float minLevel)
+    {
+        var normalizedTime = (time % waveLength) / waveLength;
+        var hour = normalizedTime * 24f;
+
+        // Define Levels
+        // Forge: Boost moonlight level relative to minLevel to ensure it's visible.
+        // Adjusted to 1.5x (was 2.0x) to prevent night from being too bright.
+        float moonLevel = Math.Min(maxLevel * 0.5f, minLevel * 1.5f);
+        float darkLevel = 0f; // Total darkness
+        float dawnLevel = minLevel + (maxLevel - minLevel) * 0.5f; // 50% brightness for morning start
+        float dayLevel = maxLevel;
+
+        // Schedule:
+        // 1. 00:00 - 02:00: Moonlight (Plateau)
+        // 2. 02:00 - 04:00: Darkening (Moon -> Dark)
+        // 3. 04:00 - 08:00: Dawn (Dark -> DawnLevel)
+        // 4. 08:00 - 10:00: Morning (DawnLevel -> Day)
+        // 5. 10:00 - 18:00: Day (Plateau)
+        // 6. 18:00 - 21:00: Sunset Start (Day -> DawnLevel)
+        // 7. 21:00 - 23:00: Sunset End (DawnLevel -> Moon)
+        // 8. 23:00 - 00:00: Moonlight (Plateau)
+
+        if (hour < 2f) // 00-02
+        {
+            return moonLevel;
+        }
+        else if (hour < 4f) // 02-04
+        {
+            return Interpolate(hour, 2f, 4f, moonLevel, darkLevel);
+        }
+        else if (hour < 8f) // 04-08
+        {
+            return Interpolate(hour, 4f, 8f, darkLevel, dawnLevel);
+        }
+        else if (hour < 10f) // 08-10
+        {
+            return Interpolate(hour, 8f, 10f, dawnLevel, dayLevel);
+        }
+        else if (hour < 18f) // 10-18
+        {
+            return dayLevel;
+        }
+        else if (hour < 21f) // 18-21
+        {
+            return Interpolate(hour, 18f, 21f, dayLevel, dawnLevel); // Using DawnLevel as Sunset mid-point
+        }
+        else if (hour < 23f) // 21-23
+        {
+            return Interpolate(hour, 21f, 23f, dawnLevel, moonLevel);
+        }
+        else // 23-24
+        {
+            return moonLevel;
+        }
+    }
+
+    /// <summary>
+    /// Forge: Calculates the color based on the specific 8-stage schedule.
+    /// </summary>
+    private static Color CalculateAdvancedColorSchedule(float time, float waveLength, Color moonColor, Color darkColor, Color warmColor, Color dayColor)
+    {
+        var normalizedTime = (time % waveLength) / waveLength;
+        var hour = normalizedTime * 24f;
+
+        // Schedule matches the Light Level schedule but interpolates Colors
+        if (hour < 2f) // 00-02
+        {
+            return moonColor;
+        }
+        else if (hour < 4f) // 02-04
+        {
+            return InterpolateColor(hour, 2f, 4f, moonColor, darkColor);
+        }
+        else if (hour < 8f) // 04-08
+        {
+            return InterpolateColor(hour, 4f, 8f, darkColor, warmColor);
+        }
+        else if (hour < 10f) // 08-10
+        {
+            return InterpolateColor(hour, 8f, 10f, warmColor, dayColor);
+        }
+        else if (hour < 18f) // 10-18
+        {
+            return dayColor;
+        }
+        else if (hour < 21f) // 18-21
+        {
+            return InterpolateColor(hour, 18f, 21f, dayColor, warmColor);
+        }
+        else if (hour < 23f) // 21-23
+        {
+            return InterpolateColor(hour, 21f, 23f, warmColor, moonColor);
+        }
+        else // 23-24
+        {
+            return moonColor;
+        }
+    }
+
+    private static float Interpolate(float current, float start, float end, float startVal, float endVal)
+    {
+        var progress = (current - start) / (end - start);
+        // Hermite interpolation (smoothstep)
+        var smoothProgress = progress * progress * (3f - 2f * progress);
+        return startVal + (endVal - startVal) * smoothProgress;
+    }
+
+    private static Color InterpolateColor(float current, float start, float end, Color startCol, Color endCol)
+    {
+        var progress = (current - start) / (end - start);
+        // Hermite interpolation (smoothstep)
+        var smoothProgress = progress * progress * (3f - 2f * progress);
+        
+        return new Color(
+            startCol.R + (endCol.R - startCol.R) * smoothProgress,
+            startCol.G + (endCol.G - startCol.G) * smoothProgress,
+            startCol.B + (endCol.B - startCol.B) * smoothProgress,
+            startCol.A + (endCol.A - startCol.A) * smoothProgress
+        );
     }
 
     /// <summary>

@@ -53,4 +53,12 @@ public sealed partial class LightCycleComponent : Component
 
     [DataField, AutoNetworkedField]
     public Color MaxLevel = new Color(2f, 2f, 5f);
+
+    /// <summary>
+    /// Forge: Use piecewise function instead of sine for light cycle calculation.
+    /// When true, creates a realistic day/night cycle with extended daylight plateau (08:00-18:00).
+    /// When false, uses traditional sine-based calculation (legacy/vanilla behavior).
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool UsePiecewiseLightCycle = false;
 }

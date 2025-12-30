@@ -1,0 +1,14 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                StyleClasses="PanelBackgroundBaseDark"
+                Margin="2">
+    <Button Name="CardButton" StyleClasses="ButtonSquare">
+        <BoxContainer Orientation="Horizontal" Margin="5">
+            <TextureRect Name="ItemIcon" MinSize="32 32" Stretch="KeepAspectCentered" />
+            <BoxContainer Orientation="Vertical" Margin="5 0 0 0" VerticalAlignment="Center">
+                <Label Name="ItemNameLabel" />
+                <Label Name="CategoryLabel" StyleClasses="LabelSubText" />
+            </BoxContainer>
+        </BoxContainer>
+    </Button>
+</PanelContainer>

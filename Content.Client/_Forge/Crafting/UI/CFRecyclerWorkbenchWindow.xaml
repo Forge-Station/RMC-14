@@ -1,0 +1,47 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               Title="{Loc cf-recycler-workbench-title}"
+               MinSize="780 585"
+               SetSize="910 650">
+    <BoxContainer Orientation="Horizontal" Margin="5" VerticalExpand="True" HorizontalExpand="True" SeparationOverride="10">
+
+        <BoxContainer Orientation="Vertical" MinWidth="200" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" Margin="0 0 0 5">
+                <Label Text="{Loc cf-recycler-input-header}" StyleClasses="LabelSubText" HorizontalExpand="True" />
+                <Button Name="InsertButton" Text="{Loc cf-insert-held}" MinWidth="80" />
+            </BoxContainer>
+            <PanelContainer StyleClasses="LowDivider" VerticalExpand="True">
+                <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="InputList" Orientation="Vertical" Margin="4" />
+                </ScrollContainer>
+            </PanelContainer>
+        </BoxContainer>
+
+        <PanelContainer StyleClasses="LowDivider" MinWidth="2" SetWidth="2" />
+
+        <BoxContainer Orientation="Vertical" MinWidth="200" HorizontalExpand="True" VerticalExpand="True">
+            <Label Text="{Loc cf-recycler-estimated-header}" StyleClasses="LabelSubText" Margin="0 0 0 5" />
+            <PanelContainer StyleClasses="LowDivider" VerticalExpand="True">
+                <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="EstimatedList" Orientation="Vertical" Margin="4" />
+                </ScrollContainer>
+            </PanelContainer>
+            <Button Name="DisassembleButton" Text="{Loc cf-recycler-disassemble}" MinHeight="40" Margin="0 10 0 0" />
+        </BoxContainer>
+
+        <PanelContainer StyleClasses="LowDivider" MinWidth="2" SetWidth="2" />
+
+        <BoxContainer Orientation="Vertical" MinWidth="200" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" Margin="0 0 0 5">
+                <Label Text="{Loc cf-recycler-output-header}" StyleClasses="LabelSubText" HorizontalExpand="True" />
+                <Button Name="ExtractAllButton" Text="{Loc cf-recycler-extract-all}" MinWidth="80" />
+            </BoxContainer>
+            <PanelContainer StyleClasses="LowDivider" VerticalExpand="True">
+                <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="OutputList" Orientation="Vertical" Margin="4" />
+                </ScrollContainer>
+            </PanelContainer>
+        </BoxContainer>
+
+    </BoxContainer>
+</DefaultWindow>

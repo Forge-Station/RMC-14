@@ -1,0 +1,117 @@
+- type: biomeForgeSettings
+  id: Desert
+  # === Длительность суток ===
+  dayDurationMinutes: 10            # длина суток (минуты)
+  dayDurationJitter: 1              # разброс длительности суток
+  # === Температура ===
+  temperatureBase: 300              # базовая температура (K)
+  temperatureAmplitude: 18          # суточная амплитуда
+  temperatureJitter: 3              # случайное отклонение в день
+  # === Облака ===
+  cloudMinEvents: 0                 # минимум облачных событий за день
+  cloudMaxEvents: 2                 # максимум облачных событий за день
+  cloudMinDuration: 0.05            # минимальная длительность события (доля дня)
+  cloudMaxDuration: 0.3             # максимальная длительность события (доля дня)
+  cloudFadeInSeconds: 20            # время появления облаков
+  cloudFadeOutSeconds: 20           # время рассеивания облаков
+  # === Свет ===
+  lightMinLevel: 0.20               # Минимальный уровень освещения (ночью), множитель яркости 0.0-1.0+
+  lightMaxLevel: 3                  # Максимальный уровень освещения (днём), множитель яркости 0.0-1.0+
+  lightClipLevel: 1.25              # Порог обрезки света (предотвращает переэкспозицию)
+  lightOriginalColor: "#C8B084"     # Базовый цвет освещения карты (песочно-золотистый для пустыни)
+  # === Туман ===
+  fogMinAlpha: 0                    # Минимальная прозрачность тумана
+  fogMaxAlpha: 0.35                 # Максимальная прозрачность тумана
+  fogColor: "#BBA57A"               # Цвет тумана (песочно-бежевый для пустыни)
+  fogFadeInSeconds: 12              # Время появления тумана
+  fogFadeOutSeconds: 10             # Время рассеивания тумана
+  # === Погода ===
+  weatherGroup: DesertWeatherGroup  # Типы погоды в этом биоме
+  weatherMinEventsPerDay: 0         # может не быть погоды
+  weatherMaxEventsPerDay: 1         # максимум 1 событие
+  weatherMinDuration: 0.2           # 20% дня (~2 минуты при 10-минутном дне)
+  weatherMaxDuration: 0.5           # 50% дня (~5 минут)
+
+- type: biomeForgeSettings
+  id: Jungle
+  dayDurationMinutes: 10
+  dayDurationJitter: 1
+  temperatureBase: 303
+  temperatureAmplitude: 12
+  temperatureJitter: 2.5
+  cloudMinEvents: 2
+  cloudMaxEvents: 4
+  cloudMinDuration: 0.1
+  cloudMaxDuration: 0.6
+  cloudFadeInSeconds: 30
+  cloudFadeOutSeconds: 30
+  lightMinLevel: 0.25
+  lightMaxLevel: 3
+  lightClipLevel: 1.25
+  lightOriginalColor: "#6A7D55"
+  fogMinAlpha: 0
+  fogMaxAlpha: 0.40
+  fogColor: "#4E6242"
+  fogFadeInSeconds: 14
+  fogFadeOutSeconds: 12
+  weatherGroup: JungleWeatherGroup
+  weatherMinEventsPerDay: 1
+  weatherMaxEventsPerDay: 2
+  weatherMinDuration: 0.2
+  weatherMaxDuration: 0.4
+
+- type: biomeForgeSettings
+  id: Arctic
+  dayDurationMinutes: 10
+  dayDurationJitter: 1
+  temperatureBase: 270
+  temperatureAmplitude: 8
+  temperatureJitter: 2
+  cloudMinEvents: 1
+  cloudMaxEvents: 3
+  cloudMinDuration: 0.2
+  cloudMaxDuration: 1.0
+  cloudFadeInSeconds: 40
+  cloudFadeOutSeconds: 40
+  lightMinLevel: 0.15
+  lightMaxLevel: 3
+  lightClipLevel: 1.25
+  lightOriginalColor: "#B5C8D6"
+  fogMinAlpha: 0
+  fogMaxAlpha: 0.30
+  fogColor: "#BFD7E4"
+  fogFadeInSeconds: 12
+  fogFadeOutSeconds: 12
+  weatherGroup: ArcticWeatherGroup
+  weatherMinEventsPerDay: 1
+  weatherMaxEventsPerDay: 2
+  weatherMinDuration: 0.5           # 50% дня (~5 минут)
+  weatherMaxDuration: 1.0           # 100% дня (~10 минут)
+
+- type: biomeForgeSettings
+  id: Temperate
+  dayDurationMinutes: 10
+  dayDurationJitter: 1
+  temperatureBase: 290
+  temperatureAmplitude: 10
+  temperatureJitter: 2
+  cloudMinEvents: 1
+  cloudMaxEvents: 3
+  cloudMinDuration: 0.1
+  cloudMaxDuration: 0.5
+  cloudFadeInSeconds: 25
+  cloudFadeOutSeconds: 25
+  lightMinLevel: 0.20
+  lightMaxLevel: 3
+  lightClipLevel: 1.25
+  lightOriginalColor: "#B8C0C4"
+  fogMinAlpha: 0
+  fogMaxAlpha: 0.30
+  fogColor: "#AEB6BB"
+  fogFadeInSeconds: 12
+  fogFadeOutSeconds: 10
+  weatherGroup: TemperateWeatherGroup
+  weatherMinEventsPerDay: 1
+  weatherMaxEventsPerDay: 3
+  weatherMinDuration: 0.3           # 30% дня (~3 минуты)
+  weatherMaxDuration: 1.0           # до 100% дня (~10 минут)
