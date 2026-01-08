@@ -1,0 +1,47 @@
+- type: gameMap
+  id: ZMappingTest
+  mapName: ZMappingTest
+  mapsBelow:
+  - /Maps/_Forge/Empty.yml
+  - /Maps/_Forge/Empty.yml
+  mapPath: /Maps/_Forge/Empty.yml
+  mapsAbove:
+  - /Maps/_Forge/Empty.yml
+  - /Maps/_Forge/Empty.yml
+  zLevelsComponentOverrides:
+  - type: MapAtmosphere
+    space: False
+    mixture:
+      volume: 2500
+      immutable: True
+      temperature: 293.15
+      moles:
+      - 21.8124
+      - 81.1594
+  - type: Parallax
+    parallax: CESky
+  - type: SunShadowCycle
+    offset: 100
+    duration: 300
+  - type: LightCycle
+    offset: 100
+    duration: 300
+    originalColor: "#75e3ff"
+  - type: SunShadow
+  - type: MapLight
+    ambientLightColor: "#75e3ff"
+  minPlayers: 0
+  stations:
+    Dev:
+      stationProto: StandardStationArena
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: "Dev"
+      - type: StationJobs
+        availableJobs:
+          Passenger: [ -1, -1 ]
+
+- type: entity
+  id: CEZLevelEye
+  save: false
+  categories: [ HideSpawnMenu ]

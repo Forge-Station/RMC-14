@@ -250,7 +250,7 @@ namespace Content.Shared.FixedPoint
 
         public static FixedPoint4 Dist(FixedPoint4 a, FixedPoint4 b)
         {
-            return FixedPoint4.Abs(a - b);
+            return Abs(a - b);
         }
 
         public static FixedPoint4 Clamp(FixedPoint4 number, FixedPoint4 min, FixedPoint4 max)

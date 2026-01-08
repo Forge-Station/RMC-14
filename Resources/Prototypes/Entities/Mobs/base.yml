@@ -45,6 +45,8 @@
   - type: MovementSpeedModifier
   - type: RequireProjectileTarget
     active: False
+  #CrystallEdge
+  - type: CEZPhysics
 
 - type: entity
   save: false

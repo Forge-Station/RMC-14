@@ -7,6 +7,6 @@ public sealed class ActivateVisorAttemptEvent : CancellableEntityEventArgs
 
     public ActivateVisorAttemptEvent(EntityUid user)
     {
-        this.User = user;
+        User = user;
     }
 }

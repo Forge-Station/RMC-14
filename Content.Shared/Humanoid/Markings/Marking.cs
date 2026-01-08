@@ -125,7 +125,7 @@ namespace Content.Shared.Humanoid.Markings
         new public string ToString()
         {
             // reserved character
-            string sanitizedName = this.MarkingId.Replace('@', '_');
+            string sanitizedName = MarkingId.Replace('@', '_');
             List<string> colorStringList = new();
             foreach (Color color in _markingColors)
                 colorStringList.Add(color.ToHex());

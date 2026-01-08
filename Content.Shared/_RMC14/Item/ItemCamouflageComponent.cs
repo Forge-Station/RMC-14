@@ -17,7 +17,7 @@ public sealed partial class ItemCamouflageComponent : Component
     public Dictionary<string, Dictionary<CamouflageType, string>>? Layers;
 
     [DataField, AutoNetworkedField]
-    public Dictionary<CamouflageType, Robust.Shared.Maths.Color>? Colors;
+    public Dictionary<CamouflageType, Color>? Colors;
 }
 
 [Serializable, NetSerializable]

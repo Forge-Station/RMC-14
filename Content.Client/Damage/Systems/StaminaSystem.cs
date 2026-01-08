@@ -4,4 +4,5 @@ namespace Content.Client.Damage.Systems;
 
 public sealed partial class StaminaSystem : SharedStaminaSystem
 {
+    public const string StaminaAnimationKey = "stamina"; //CrystallEdge public
 }

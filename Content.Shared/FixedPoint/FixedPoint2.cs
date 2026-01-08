@@ -199,9 +199,9 @@ namespace Content.Shared.FixedPoint
         }
 
         // Implicit operators ftw
-        public static implicit operator FixedPoint2(float n) => FixedPoint2.New(n);
-        public static implicit operator FixedPoint2(double n) => FixedPoint2.New(n);
-        public static implicit operator FixedPoint2(int n) => FixedPoint2.New(n);
+        public static implicit operator FixedPoint2(float n) => New(n);
+        public static implicit operator FixedPoint2(double n) => New(n);
+        public static implicit operator FixedPoint2(int n) => New(n);
 
         public static explicit operator float(FixedPoint2 n) => n.Float();
         public static explicit operator double(FixedPoint2 n) => n.Double();
@@ -244,7 +244,7 @@ namespace Content.Shared.FixedPoint
 
         public static FixedPoint2 Dist(FixedPoint2 a, FixedPoint2 b)
         {
-            return FixedPoint2.Abs(a - b);
+            return Abs(a - b);
         }
 
         public static FixedPoint2 Clamp(FixedPoint2 number, FixedPoint2 min, FixedPoint2 max)
