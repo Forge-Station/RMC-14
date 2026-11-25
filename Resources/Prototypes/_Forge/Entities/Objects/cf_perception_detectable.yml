@@ -1,0 +1,11 @@
+# Perception-based detectable objects mixin
+# Add this as a parent to any entity that should be invisible beyond Perception-based detection range
+# Detection range = Perception value in tiles (PER 1 = 1 tile, PER 10 = 10 tiles)
+# Only affects players with CFSpecialComponent - others see these entities normally
+
+- type: entity
+  abstract: true
+  id: CFPerceptionDetectableMixin
+  description: Makes entity invisible beyond perception-based detection range.
+  components:
+  - type: CFPerceptionDetectable

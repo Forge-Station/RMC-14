@@ -1,0 +1,22 @@
+# CF Skins Kits for Light Crafting
+
+# Base abstract skins kit
+- type: entity
+  abstract: true
+  id: CFSkinsKitBase
+  name: crafting kit
+  description: A kit used for light crafting recipes.
+  parent: BaseItem
+  components:
+    - type: Sprite
+      sprite: Objects/Misc/bureaucracy.rsi  # Placeholder
+      state: nano_paper
+    - type: CFSkinsKit
+    - type: CFCraftable
+
+# Example test kit
+- type: entity
+  parent: CFSkinsKitBase
+  id: CFSkinsKitTest
+  name: test crafting kit
+  description: A test kit for light crafting.

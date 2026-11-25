@@ -1,0 +1,68 @@
+# =============================================================================
+# Fallout Stack Prototypes
+# =============================================================================
+# Stack definitions for Fallout materials and ingots.
+# These are required for the Stack component to work properly.
+# =============================================================================
+
+- type: stack
+  id: FalloutAurum
+  name: stack-fallout-aurum
+  icon: { sprite: /Textures/Objects/Materials/ingots.rsi, state: gold }
+  spawn: FalloutIngotAurum1
+  maxCount: 30
+
+# -----------------------------------------------------------------------------
+# Metal Shavings Stacks
+# -----------------------------------------------------------------------------
+- type: stack
+  id: CFShavingsGold
+  name: stack-cf-shavings-gold
+  icon: { sprite: /Textures/Objects/Materials/ore.rsi, state: gold }
+  spawn: CFShavingsGold
+  maxCount: 30
+
+- type: stack
+  id: CFShavingsIron
+  name: stack-cf-shavings-iron
+  icon: { sprite: /Textures/Objects/Materials/ore.rsi, state: iron }
+  spawn: CFShavingsIron
+  maxCount: 30
+
+- type: stack
+  id: CFShavingsCopper
+  name: stack-cf-shavings-copper
+  icon: { sprite: /Textures/Objects/Materials/ore.rsi, state: gold }
+  spawn: CFShavingsCopper
+  maxCount: 30
+
+- type: stack
+  id: CFShavingsAluminum
+  name: stack-cf-shavings-aluminum
+  icon: { sprite: /Textures/Objects/Materials/ore.rsi, state: silver }
+  spawn: CFShavingsAluminum
+  maxCount: 30
+
+- type: stack
+  id: CFShavingsMixed
+  name: stack-cf-shavings-mixed
+  icon: { sprite: /Textures/Objects/Materials/ore.rsi, state: iron }
+  spawn: CFShavingsMixed
+  maxCount: 30
+
+# -----------------------------------------------------------------------------
+# Fuel Stacks
+# -----------------------------------------------------------------------------
+- type: stack
+  id: CFFuelWoodStack
+  name: stack-cf-fuel-wood
+  icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: wood }
+  spawn: CFFuelWoodStackable1
+  maxCount: 30
+
+- type: stack
+  id: CFFuelCoalStack
+  name: stack-cf-fuel-coal
+  icon: { sprite: /Textures/Objects/Materials/ore.rsi, state: coal }
+  spawn: CFFuelCoalStackable1
+  maxCount: 30

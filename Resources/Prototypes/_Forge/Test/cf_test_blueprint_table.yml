@@ -1,0 +1,429 @@
+# ============================================================================
+# CF BLUEPRINT TABLE SYSTEM - ТЕСТОВЫЙ ФАЙЛ ПРОТОТИПОВ
+# ============================================================================
+# Этот файл содержит все необходимые прототипы для полного тестирования
+# системы Blueprint Table (стол для работы с чертежами).
+# Операции: Restore, Copy, Study, Repair
+# ============================================================================
+
+# ============================================================================
+# СЕКЦИЯ 1: ТЕСТОВЫЙ BLUEPRINT TABLE
+# ============================================================================
+# Ускоренная версия стола для быстрого тестирования.
+
+# Тестовый стол с быстрыми операциями и высоким шансом изучения
+- type: entity
+  parent: CFBlueprintTable
+  id: CFTestBlueprintTable
+  name: test blueprint table
+  description: Тестовый стол для работы с чертежами. Ускоренные операции, высокий шанс изучения.
+  components:
+  - type: CFBlueprintTable
+    studyBaseChance: 0.9
+    restoreOperation: CFTestBlueprintRestore
+    copyOperation: CFTestBlueprintCopy
+    studyOperation: CFTestBlueprintStudy
+    repairOperation: CFTestBlueprintRepair
+
+# Тестовый стол с гарантированным успехом изучения (100%)
+- type: entity
+  parent: CFBlueprintTable
+  id: CFTestBlueprintTableGuaranteed
+  name: test blueprint table (guaranteed study)
+  description: Тестовый стол с 100% шансом изучения для проверки Study операции.
+  components:
+  - type: CFBlueprintTable
+    studyBaseChance: 1.0
+    restoreOperation: CFTestBlueprintRestore
+    copyOperation: CFTestBlueprintCopy
+    studyOperation: CFTestBlueprintStudy
+    repairOperation: CFTestBlueprintRepair
+
+# Тестовый стол с нулевым шансом изучения (для негативных тестов)
+- type: entity
+  parent: CFBlueprintTable
+  id: CFTestBlueprintTableNoStudy
+  name: test blueprint table (no study chance)
+  description: Тестовый стол с 0% шансом изучения для проверки провала Study.
+  components:
+  - type: CFBlueprintTable
+    studyBaseChance: 0.0
+    restoreOperation: CFTestBlueprintRestore
+    copyOperation: CFTestBlueprintCopy
+    studyOperation: CFTestBlueprintStudy
+    repairOperation: CFTestBlueprintRepair
+
+# ============================================================================
+# СЕКЦИЯ 2: ТЕСТОВЫЕ ОПЕРАЦИИ BLUEPRINT TABLE (ускоренные)
+# ============================================================================
+# Быстрые операции для тестирования (время 1 секунда вместо стандартных).
+
+- type: CFBlueprintOperation
+  id: CFTestBlueprintRestore
+  time: 1
+  requirements:
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+
+- type: CFBlueprintOperation
+  id: CFTestBlueprintCopy
+  time: 1
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: Paper
+      count: 1
+      allowDerived: true
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+
+- type: CFBlueprintOperation
+  id: CFTestBlueprintStudy
+  time: 2
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: Paper
+      count: 2
+      allowDerived: true
+    - !type:CFToolRequirement
+      toolProtoId: Multitool
+      allowDerived: true
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+
+- type: CFBlueprintOperation
+  id: CFTestBlueprintRepair
+  time: 1
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: Paper
+      count: 1
+      allowDerived: true
+    - !type:CFStackResource
+      stack: Plastic
+      count: 1
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+
+# ============================================================================
+# СЕКЦИЯ 3: ТЕСТОВЫЕ ИСТОЧНИКИ ДЛЯ ИЗУЧЕНИЯ (Study Sources)
+# ============================================================================
+# Предметы с CFBlueprintStudySourceComponent для тестирования операции Study.
+
+# Источник для изучения: базовый предмет
+- type: entity
+  parent: BaseItem
+  id: CFTestStudySourceBasic
+  name: test study source (basic)
+  description: Тестовый предмет для изучения. Даёт один чертёж.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: id_mod
+  - type: Item
+    size: Small
+  - type: CFBlueprintStudySource
+    studyBlueprints:
+    - CFTestBlueprintStackSteel
+
+# Источник для изучения: несколько возможных чертежей
+- type: entity
+  parent: BaseItem
+  id: CFTestStudySourceMultiple
+  name: test study source (multiple blueprints)
+  description: Тестовый предмет для изучения. Случайно даёт один из нескольких чертежей.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: command
+  - type: Item
+    size: Small
+  - type: CFBlueprintStudySource
+    studyBlueprints:
+    - CFTestBlueprintStackSteel
+    - CFTestBlueprintToolWelder
+    - CFTestBlueprintMultiStack
+
+# Источник для изучения: редкий чертёж
+- type: entity
+  parent: BaseItem
+  id: CFTestStudySourceRare
+  name: test study source (rare blueprint)
+  description: Тестовый предмет для изучения редкого чертежа.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: supply
+  - type: Item
+    size: Small
+  - type: CFBlueprintStudySource
+    studyBlueprints:
+    - CFTestBlueprintComplex
+
+# Источник для изучения: оружейный чертёж
+- type: entity
+  parent: BaseItem
+  id: CFTestStudySourceWeapon
+  name: test study source (weapon)
+  description: Тестовый предмет для изучения оружейного чертежа.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: service
+  - type: Item
+    size: Small
+  - type: CFBlueprintStudySource
+    studyBlueprints:
+    - CFTestBlueprintMeleeCombatKnife
+
+# ============================================================================
+# СЕКЦИЯ 4: ТЕСТОВЫЕ ЧЕРТЕЖИ ДЛЯ ОПЕРАЦИЙ СТОЛА
+# ============================================================================
+# Чертежи с разными Generation и Uses для тестирования всех операций.
+
+# Чертёж: Generation 0 (оригинал), полные uses
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen0Full
+  name: blueprint - gen 0 full uses
+  description: Оригинальный чертёж (Gen 0) с полными использованиями (12/12).
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 0
+    maxUses: 12
+
+# Чертёж: Generation 0, частично использован (6/12)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen0Partial
+  name: blueprint - gen 0 partial uses
+  description: Оригинальный чертёж (Gen 0) с частичными использованиями (6/12). Можно Restore.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 0
+    maxUses: 12
+    usesRemaining: 6
+
+# Чертёж: Generation 0, выцветший (0/12)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen0Faded
+  name: blueprint - gen 0 faded
+  description: Оригинальный чертёж (Gen 0), выцветший (0/12). Можно Repair.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 0
+    maxUses: 12
+    usesRemaining: 0
+
+# Чертёж: Generation 1 (копия первого уровня)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen1Full
+  name: blueprint - gen 1 full uses
+  description: Копия первого уровня (Gen 1) с полными использованиями (6/6).
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 1
+    maxUses: 6
+
+# Чертёж: Generation 1, частично использован
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen1Partial
+  name: blueprint - gen 1 partial uses
+  description: Копия первого уровня (Gen 1) с частичными использованиями (3/6). Можно Restore.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 1
+    maxUses: 6
+    usesRemaining: 3
+
+# Чертёж: Generation 1, выцветший
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen1Faded
+  name: blueprint - gen 1 faded
+  description: Копия первого уровня (Gen 1), выцветшая (0/6). Можно Repair.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 1
+    maxUses: 6
+    usesRemaining: 0
+
+# Чертёж: Generation 2 (копия второго уровня)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen2Full
+  name: blueprint - gen 2 full uses
+  description: Копия второго уровня (Gen 2) с полными использованиями (3/3).
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 2
+    maxUses: 3
+
+# Чертёж: Generation 2, частично использован
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen2Partial
+  name: blueprint - gen 2 partial uses
+  description: Копия второго уровня (Gen 2) с частичными использованиями (1/3). Можно Restore.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 2
+    maxUses: 3
+    usesRemaining: 1
+
+# Чертёж: Generation 2, выцветший
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen2Faded
+  name: blueprint - gen 2 faded
+  description: Копия второго уровня (Gen 2), выцветшая (0/3). Можно Repair.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 2
+    maxUses: 3
+    usesRemaining: 0
+
+# Чертёж: Generation 3 (финальная копия, нельзя Copy/Restore/Repair)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen3
+  name: blueprint - gen 3 (final)
+  description: Финальная копия (Gen 3) с 1 использованием. Нельзя копировать/восстанавливать/ремонтировать.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 3
+    maxUses: 1
+
+# Чертёж: Generation 3, выцветший
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGen3Faded
+  name: blueprint - gen 3 faded (final)
+  description: Финальная копия (Gen 3), выцветшая. Нельзя восстановить - только для музея.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    generation: 3
+    maxUses: 1
+    usesRemaining: 0
+
+# Чертёж: бесконечные использования (InfiniteUses)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintInfinite
+  name: blueprint - infinite uses
+  description: Чертёж с бесконечными использованиями. Нельзя Restore/Copy/Repair.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    infiniteUses: true
+
+# Чертёж: заблокирован в верстаке
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintLocked
+  name: blueprint - locked in workbench
+  description: Чертёж, заблокированный в верстаке. Для тестирования флага LockedInWorkbench.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+    lockedInWorkbench: true
+
+# ============================================================================
+# СЕКЦИЯ 5: СПАВНЕР ТЕСТОВОГО НАБОРА ДЛЯ BLUEPRINT TABLE
+# ============================================================================
+# Спавнит все необходимые предметы для тестирования.
+
+- type: entity
+  id: CFTestBlueprintTableSpawner
+  name: CF Test Blueprint Table Spawner
+  description: Спавнит все тестовые предметы для Blueprint Table.
+  suffix: TEST SPAWNER
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: red
+  - type: EntityTableSpawner
+    table: !type:AllSelector
+      children:
+        # Столы
+        - id: CFTestBlueprintTable
+        - id: CFTestBlueprintTableGuaranteed
+        - id: CFTestBlueprintTableNoStudy
+        # Источники для изучения
+        - id: CFTestStudySourceBasic
+        - id: CFTestStudySourceBasic
+        - id: CFTestStudySourceMultiple
+        - id: CFTestStudySourceRare
+        - id: CFTestStudySourceWeapon
+        # Чертежи Gen 0
+        - id: CFTestBlueprintGen0Full
+        - id: CFTestBlueprintGen0Partial
+        - id: CFTestBlueprintGen0Faded
+        # Чертежи Gen 1
+        - id: CFTestBlueprintGen1Full
+        - id: CFTestBlueprintGen1Partial
+        - id: CFTestBlueprintGen1Faded
+        # Чертежи Gen 2
+        - id: CFTestBlueprintGen2Full
+        - id: CFTestBlueprintGen2Partial
+        - id: CFTestBlueprintGen2Faded
+        # Чертежи Gen 3
+        - id: CFTestBlueprintGen3
+        - id: CFTestBlueprintGen3Faded
+        # Специальные чертежи
+        - id: CFTestBlueprintInfinite
+        # Инструменты
+        - id: Pen
+        - id: Pen
+        - id: Pen
+        - id: Multitool
+        # Расходники
+        - id: Paper
+        - id: Paper
+        - id: Paper
+        - id: Paper
+        - id: Paper
+        - id: Paper
+        - id: Paper
+        - id: Paper
+        - id: SheetPlastic1
+        - id: SheetPlastic1
+        - id: SheetPlastic1
+        # Предмет для негативного теста
+        - id: CFTestItemNoStudy
+
+# ============================================================================
+# СЕКЦИЯ 6: ДОПОЛНИТЕЛЬНЫЕ СУЩНОСТИ ДЛЯ НЕГАТИВНЫХ ТЕСТОВ
+# ============================================================================
+
+# Предмет без CFBlueprintStudySourceComponent (не должен изучаться)
+- type: entity
+  parent: BaseItem
+  id: CFTestItemNoStudy
+  name: test item (no study)
+  description: Обычный предмет без возможности изучения. Для негативных тестов Study.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: id_mod
+  - type: Item
+    size: Small

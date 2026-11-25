@@ -1,0 +1,6 @@
+- type: entity
+  parent: StatusEffectBase
+  id: CFStatusEffectTemporaryBlindness
+  name: temporary blindness
+  components:
+  - type: CFTemporaryBlindnessStatusEffect

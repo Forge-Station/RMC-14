@@ -1,0 +1,17 @@
+# S.P.E.C.I.A.L. Character Stats System - Action Prototypes
+
+- type: entity
+  id: CFActionOpenSpecial
+  name: cf-special-action-name
+  description: cf-special-action-desc
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkConsciousness: true
+    # TODO: Create proper icon.png in _Forge/Interface/special.rsi
+    # Using placeholder icon until custom icon is created
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: ai_core
+  - type: InstantAction
+    event: !type:CFOpenSpecialActionEvent

@@ -1,0 +1,114 @@
+# CF Crafting Blueprints
+
+# Base abstract blueprint
+- type: entity
+  abstract: true
+  id: CFBlueprintBase
+  name: blueprint
+  description: A technical drawing that unlocks a crafting recipe.
+  parent: BaseItem
+  components:
+    - type: Sprite
+      sprite: Objects/Misc/bureaucracy.rsi  # Placeholder - replace with blueprint sprite
+      state: nano_paper
+    - type: Tag
+      tags:
+        - CFBlueprint
+
+# Example test blueprint
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintTestItem
+  name: test item blueprint
+  description: A blueprint for crafting a test item.
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeTestItem
+
+# Example weapon blueprint for test recipe
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintWeaponExample
+  name: weapon example blueprint
+  description: A blueprint for crafting a simple test weapon.
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeWeaponExample
+
+# Блюпринт для демо с allowDerived=true (родители принимаются)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintParentKnifeDemo
+  name: parent match knife blueprint
+  description: A blueprint that unlocks the parent-matching knife demo recipe.
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeParentKnifeDemo
+
+# Блюпринт для демо с точным матчем (наследники не считаются, allowDerived=false)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintExactKnifeDemo
+  name: exact match knife blueprint
+  description: A blueprint that unlocks the exact-match knife demo recipe.
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeExactKnifeDemo
+
+# Блюпринт для демо многоуровневого наследования (принимает детей и внуков, allowDerived=true)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintMultiKnifeDemo
+  name: multi-level match knife blueprint
+  description: A blueprint that unlocks the multi-level parent match demo recipe.
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeMultiKnifeDemo
+
+# Блюпринт для демо с несколькими родителями (allowDerived=true)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintMultiParentKnifeDemo
+  name: multi-parent match knife blueprint
+  description: A blueprint that unlocks the multi-parent match demo recipe.
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeMultiParentKnifeDemo
+
+# Блюпринт для демо с несколькими родителями на реальных базах (пример как у RMCBaseWeaponSniperRifle)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintMultiParentRifleDemo
+  name: multi-parent match rifle blueprint
+  description: A blueprint that unlocks the multi-parent rifle demo recipe.
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeMultiParentRifleDemo
+
+# Блюпринты для тестов CFSolutionResource
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintSolutionAnyEthanol
+  name: solvent tester blueprint
+  description: A blueprint for crafting a solvent tester (no purity requirement).
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeSolutionAnyEthanol
+
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintSolutionEthanol50
+  name: concentrated tester blueprint
+  description: A blueprint for crafting a concentrated tester (50% purity required).
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeSolutionEthanol50
+
+- type: entity
+  parent: CFBlueprintBase
+  id: CFBlueprintSolutionEthanol80
+  name: pure tester blueprint
+  description: A blueprint for crafting a pure tester (80% purity required).
+  components:
+    - type: CFBlueprint
+      blueprint: CFRecipeSolutionEthanol80

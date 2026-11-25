@@ -1,0 +1,2536 @@
+# ============================================================================
+# CF CRAFTING SYSTEM - ТЕСТОВЫЙ ФАЙЛ ПРОТОТИПОВ
+# ============================================================================
+# Этот файл содержит все необходимые прототипы для полного тестирования
+# системы крафтинга Forge. Каждый прототип сопровождён комментариями
+# на русском языке, описывающими его назначение и что им проверять.
+# ============================================================================
+
+# ============================================================================
+# СЕКЦИЯ 1: КАТЕГОРИИ РЕЦЕПТОВ (CFRecipeCategory)
+# ============================================================================
+# Категории используются для группировки рецептов в UI верстака.
+# Тестировать: отображение категорий в интерфейсе, сортировку по приоритету.
+
+# Категория для тестовых базовых рецептов
+- type: CFRecipeCategory
+  id: CFCatTestBasic
+  name: cf-cat-test-basic
+  priority: 200
+
+# Категория для тестов с инструментами
+- type: CFRecipeCategory
+  id: CFCatTestTools
+  name: cf-cat-test-tools
+  priority: 190
+
+# Категория для тестов с условиями (Conditions)
+- type: CFRecipeCategory
+  id: CFCatTestConditions
+  name: cf-cat-test-conditions
+  priority: 180
+
+# Категория для тестов материалов (CFMaterialResource)
+- type: CFRecipeCategory
+  id: CFCatTestMaterials
+  name: cf-cat-test-materials
+  priority: 170
+
+# Категория для тестов растворов (CFSolutionResource)
+- type: CFRecipeCategory
+  id: CFCatTestSolutions
+  name: cf-cat-test-solutions
+  priority: 160
+
+# ============================================================================
+# СЕКЦИЯ 2: ТЕСТОВЫЕ СУЩНОСТИ - РЕЗУЛЬТАТЫ КРАФТА
+# ============================================================================
+# Простые предметы, которые создаются в результате крафта.
+# Используются для визуальной проверки успешности крафта.
+
+# Базовый результат для простых тестов
+- type: entity
+  parent: BaseItem
+  id: CFTestResultBasic
+  name: test craft result (basic)
+  description: Базовый результат крафта для проверки простейших рецептов.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper
+  - type: Item
+    size: Small
+
+# Результат для тестов со стеками материалов
+- type: entity
+  parent: BaseItem
+  id: CFTestResultStack
+  name: test craft result (stack)
+  description: Результат крафта для проверки CFStackResource.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: envelope_closed
+  - type: Item
+    size: Small
+
+# Результат для тестов с материалами (PhysicalComposition)
+- type: entity
+  parent: BaseItem
+  id: CFTestResultMaterial
+  name: test craft result (material)
+  description: Результат крафта для проверки CFMaterialResource.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: nano_paper
+  - type: Item
+    size: Small
+
+# Результат для тестов с инструментами
+- type: entity
+  parent: BaseItem
+  id: CFTestResultTool
+  name: test craft result (tool)
+  description: Результат крафта для проверки CFToolRequirement.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: newspaper
+  - type: Item
+    size: Small
+
+# Результат для тестов с несколькими инструментами
+- type: entity
+  parent: BaseItem
+  id: CFTestResultMultiTool
+  name: test craft result (multi-tool)
+  description: Результат крафта для проверки нескольких CFToolRequirement.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: pamphlet
+  - type: Item
+    size: Small
+
+# Результат для тестов с условиями защиты глаз
+- type: entity
+  parent: BaseItem
+  id: CFTestResultEyeProtection
+  name: test craft result (eye protection)
+  description: Результат крафта для проверки CFWelderEyeProtectionCondition.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: scrap
+  - type: Item
+    size: Small
+
+# Результат для тестов с растворами
+- type: entity
+  parent: BaseItem
+  id: CFTestResultSolution
+  name: test craft result (solution)
+  description: Результат крафта для проверки CFSolutionResource.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper_receipt
+  - type: Item
+    size: Small
+
+# Результат для тестов множественного выхода
+- type: entity
+  parent: BaseItem
+  id: CFTestResultMultiple
+  name: test craft result (multiple output)
+  description: Результат крафта для проверки resultCount > 1.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper_plane
+  - type: Item
+    size: Small
+
+# Результат для тестов с ProtoIdResource и allowDerived
+- type: entity
+  parent: BaseItem
+  id: CFTestResultDerived
+  name: test craft result (derived)
+  description: Результат крафта для проверки allowDerived в CFProtoIdResource.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper
+  - type: Item
+    size: Small
+
+# Результат для тестов разборки
+- type: entity
+  parent: BaseItem
+  id: CFTestResultDisassemble
+  name: test craft result (disassemble)
+  description: Результат крафта для проверки disassembleChance.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper_stamp-ok
+  - type: Item
+    size: Small
+  - type: CFCraftable  # Позволяет разбирать этот предмет
+
+# ============================================================================
+# СЕКЦИЯ 3: ТЕСТОВЫЕ СУЩНОСТИ - ВХОДНЫЕ МАТЕРИАЛЫ ДЛЯ CFProtoIdResource
+# ============================================================================
+# Предметы для проверки CFProtoIdResource с разными настройками allowDerived.
+
+# Базовый тестовый компонент (родитель для иерархии наследования)
+- type: entity
+  parent: BaseItem
+  id: CFTestComponentBase
+  name: test component (base)
+  description: Базовый компонент для тестов иерархии наследования.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: id_mod
+  - type: Item
+    size: Small
+
+# Компонент-наследник первого уровня
+- type: entity
+  parent: CFTestComponentBase
+  id: CFTestComponentChild
+  name: test component (child)
+  description: Компонент-наследник для тестов allowDerived=true.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: command
+
+# Компонент-внук (второй уровень наследования)
+- type: entity
+  parent: CFTestComponentChild
+  id: CFTestComponentGrandchild
+  name: test component (grandchild)
+  description: Компонент второго уровня для тестов глубокого наследования.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: service
+
+# Уникальный компонент без наследования (для тестов exact match)
+- type: entity
+  parent: BaseItem
+  id: CFTestComponentExact
+  name: test component (exact only)
+  description: Уникальный компонент, который не должен совпадать при allowDerived.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: supply
+  - type: Item
+    size: Small
+
+# ============================================================================
+# СЕКЦИЯ 4: ТЕСТОВЫЕ КОНТЕЙНЕРЫ С РАСТВОРАМИ (для CFSolutionResource)
+# ============================================================================
+# Контейнеры с разными концентрациями реагентов для тестирования Purity.
+
+# Контейнер с чистой водой (100% вода)
+- type: entity
+  parent: DrinkGlass
+  id: CFTestSolutionPureWater
+  name: test beaker (pure water)
+  description: Стакан с чистой водой для тестов CFSolutionResource.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents:
+        - ReagentId: Water
+          Quantity: 50
+
+# Контейнер со смесью воды и этанола (50/50)
+- type: entity
+  parent: DrinkGlass
+  id: CFTestSolutionMixed50
+  name: test beaker (50% ethanol)
+  description: Стакан со смесью воды и этанола 50/50 для тестов Purity=0.5.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents:
+        - ReagentId: Water
+          Quantity: 25
+        - ReagentId: Ethanol
+          Quantity: 25
+
+# Контейнер с высокой концентрацией этанола (80%)
+- type: entity
+  parent: DrinkGlass
+  id: CFTestSolutionHighPurity
+  name: test beaker (80% ethanol)
+  description: Стакан с 80% этанола для тестов высокой Purity.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents:
+        - ReagentId: Water
+          Quantity: 10
+        - ReagentId: Ethanol
+          Quantity: 40
+
+# Контейнер с чистым этанолом (100%)
+- type: entity
+  parent: DrinkGlass
+  id: CFTestSolutionPureEthanol
+  name: test beaker (pure ethanol)
+  description: Стакан с чистым этанолом для тестов Purity=1.0.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents:
+        - ReagentId: Ethanol
+          Quantity: 50
+
+# Контейнер с низкой концентрацией (30% этанол)
+- type: entity
+  parent: DrinkGlass
+  id: CFTestSolutionLowPurity
+  name: test beaker (30% ethanol)
+  description: Стакан с 30% этанола - должен проваливать Purity>=0.5.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 50
+        reagents:
+        - ReagentId: Water
+          Quantity: 35
+        - ReagentId: Ethanol
+          Quantity: 15
+
+# ============================================================================
+# СЕКЦИЯ 5: ЧЕРТЕЖИ (CFBlueprint)
+# ============================================================================
+# Чертежи разблокируют рецепты. Положить в слот рецептов верстака.
+
+# ---------- Базовые тесты ----------
+
+# Чертёж: простой рецепт со стеками стали
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintStackSteel
+  name: blueprint - steel stack test
+  description: "Тест CFStackResource. Требует 5 единиц стали (stackType: Steel)."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeStackSteel
+
+# Чертёж: рецепт с материалом (PhysicalComposition)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMaterialSteel
+  name: blueprint - steel material test
+  description: Тест CFMaterialResource. Требует 300 единиц материала Steel.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMaterialSteel
+
+# Чертёж: рецепт с несколькими типами стеков
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMultiStack
+  name: blueprint - multi-stack test
+  description: Тест нескольких CFStackResource. Сталь + Стекло.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMultiStack
+
+# ---------- Тесты ограничений использований чертежей (maxUses/usesRemaining) ----------
+
+# Чертёж: одноразовый (maxUses=1)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintUsesOne
+  name: blueprint - uses (max=1)
+  description: Тест ограничений использований чертежа. Должен выцвести после 1 крафта.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeBlueprintUsesOne
+    maxUses: 1
+
+# Чертёж: частично использованный (maxUses=12 по умолчанию, usesRemaining=6)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintUsesPartial
+  name: blueprint - uses (6/12)
+  description: Тест usesRemaining в прототипе. Должен стартовать как 6/12 и выцвести после 6 крафтов.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeBlueprintUsesPartial
+    usesRemaining: 6
+
+# Чертёж: выцветший сразу (maxUses=0)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintUsesZero
+  name: blueprint - uses (0/0)
+  description: Тест maxUses=0. Должен быть выцветшим и не давать крафт.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeBlueprintUsesZero
+    maxUses: 0
+
+# ---------- Тесты инструментов ----------
+
+# Чертёж: рецепт с одним инструментом (сварка)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintToolWelder
+  name: blueprint - welder tool test
+  description: Тест CFToolRequirement. Требует сварочный аппарат (не расходуется).
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeToolWelder
+
+# Чертёж: рецепт с несколькими инструментами
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMultiTool
+  name: blueprint - multi-tool test
+  description: Тест нескольких CFToolRequirement. Сварка + Отвёртка + Лом.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMultiTool
+
+# Чертёж: инструмент + ресурсы
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintToolPlusResources
+  name: blueprint - tool + resources test
+  description: Комбинированный тест. Инструмент + стеки материалов.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeToolPlusResources
+
+# ---------- Тесты условий (Conditions) ----------
+
+# Чертёж: условие защиты глаз
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintEyeProtection
+  name: blueprint - eye protection condition test
+  description: Тест CFWelderEyeProtectionCondition. Без защиты - временная слепота.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeEyeProtection
+
+# ---------- Тесты CFProtoIdResource ----------
+
+# Чертёж: точное совпадение protoId (allowDerived=false)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintProtoIdExact
+  name: blueprint - protoId exact test
+  description: Тест CFProtoIdResource без allowDerived. Только точный ID.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeProtoIdExact
+
+# Чертёж: совпадение с наследниками (allowDerived=true)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintProtoIdDerived
+  name: blueprint - protoId derived test
+  description: Тест CFProtoIdResource с allowDerived=true. Принимает наследников.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeProtoIdDerived
+
+# Чертёж: несколько CFProtoIdResource
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMultiProtoId
+  name: blueprint - multi protoId test
+  description: Тест нескольких CFProtoIdResource с разными настройками.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMultiProtoId
+
+# ---------- Тесты CFSolutionResource ----------
+
+# Чертёж: раствор без требования чистоты
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintSolutionAny
+  name: blueprint - solution any purity test
+  description: Тест CFSolutionResource без Purity. Любая концентрация.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeSolutionAny
+
+# Чертёж: раствор с 50% чистоты
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintSolution50
+  name: blueprint - solution 50% purity test
+  description: Тест CFSolutionResource с Purity=0.5. Минимум 50% концентрации.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeSolution50
+
+# Чертёж: раствор с 80% чистоты
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintSolution80
+  name: blueprint - solution 80% purity test
+  description: Тест CFSolutionResource с Purity=0.8. Минимум 80% концентрации.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeSolution80
+
+# ---------- Тесты множественного выхода и разборки ----------
+
+# Чертёж: множественный выход
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMultipleOutput
+  name: blueprint - multiple output test
+  description: Тест resultCount > 1. Создаёт 3 предмета за раз.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMultipleOutput
+
+# Чертёж: тест разборки
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintDisassemble
+  name: blueprint - disassemble test
+  description: Тест disassembleChance. Результат можно разобрать.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeDisassemble
+
+# ---------- Тесты ограничения по должности и департаменту ----------
+
+# Чертёж: рецепт только для инженеров
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintJobEngineer
+  name: blueprint - engineer job test
+  description: Тест availableJobs. Только для CMChiefEngineer и CMOrdnanceTech.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeJobEngineer
+
+# Чертёж: рецепт только для медиков
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintJobMedical
+  name: blueprint - medical job test
+  description: Тест availableJobs. Только для CMDoctor и CMResearcher.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeJobMedical
+
+# Чертёж: рецепт для инженерного департамента
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintFactionEngineering
+  name: blueprint - engineering faction test
+  description: Тест availableFaction. Только для департамента CMEngineering.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeFactionEngineering
+
+# Чертёж: рецепт для нескольких департаментов
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMultiFaction
+  name: blueprint - multi faction test
+  description: Тест availableFaction. Для CMEngineering ИЛИ Command.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMultiFaction
+
+# Чертёж: комбинация Job + Faction
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintJobPlusFaction
+  name: blueprint - job + faction test
+  description: Тест комбинации availableJobs И availableFaction.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeJobPlusFaction
+
+# Чертёж: рецепт для конкретного верстака
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintWorkbenchSpecific
+  name: blueprint - workbench specific test
+  description: Тест requiredWorkbench. Только на CFTestWorkbenchWeaponOnly.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeWorkbenchSpecific
+
+# ---------- Комплексные тесты ----------
+
+# Чертёж: комплексный рецепт со всеми типами требований
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintComplex
+  name: blueprint - complex recipe test
+  description: Комплексный тест. Стеки + Материалы + Инструменты + Условия.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeComplex
+
+# ---------- Тестовые станции (контентные рецепты на реальных предметах) ----------
+# Эти чертежи предназначены для специализированных верстаков из Секции 7 (requiredWorkbench).
+
+# [Патроны] Боеприпасы: коробка .35 auto (MagazineBoxPistol)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintAmmoPistolBox
+  name: "blueprint - ammo: pistol box"
+  description: "Крафт боеприпасов. Результат: MagazineBoxPistol. Только для CFTestWorkbenchAmmo."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeAmmoPistolBox
+
+# [Патроны] Боеприпасы: коробка .20 rifle (MagazineBoxRifle)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintAmmoRifleBox
+  name: "blueprint - ammo: rifle box"
+  description: "Крафт боеприпасов. Результат: MagazineBoxRifle. Только для CFTestWorkbenchAmmo."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeAmmoRifleBox
+
+# [Патроны] Боеприпасы: коробка дроби .50 (BoxLethalshot)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintAmmoShotgunBox
+  name: "blueprint - ammo: shotgun box"
+  description: "Крафт боеприпасов. Результат: BoxLethalshot. Только для CFTestWorkbenchAmmo."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeAmmoShotgunBox
+
+# [Броня] Броня: базовый бронежилет (ClothingOuterArmorBasic)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintArmorBasic
+  name: "blueprint - armor: basic"
+  description: "Крафт лёгкой брони. Результат: ClothingOuterArmorBasic. Только для CFTestWorkbenchArmor."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeArmorBasic
+
+# [Броня] Броня: облегчённый бронежилет (ClothingOuterArmorBasicSlim)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintArmorBasicSlim
+  name: "blueprint - armor: basic slim"
+  description: "Крафт лёгкой брони. Результат: ClothingOuterArmorBasicSlim. Только для CFTestWorkbenchArmor."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeArmorBasicSlim
+
+# [Броня] Броня: пуленепробиваемый жилет (ClothingOuterArmorBulletproof)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintArmorBulletproof
+  name: "blueprint - armor: bulletproof"
+  description: "Крафт брони. Результат: ClothingOuterArmorBulletproof. Только для CFTestWorkbenchArmor."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeArmorBulletproof
+
+# [Огнестрел] Пистолет Mk58 (WeaponPistolMk58)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGunPistolMk58
+  name: "blueprint - firearm: pistol mk58"
+  description: "Крафт огнестрельного оружия. Результат: WeaponPistolMk58. Только для CFTestWorkbenchFirearms."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeGunPistolMk58
+
+# [Огнестрел] Винтовка AK (WeaponRifleAk)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGunRifleAk
+  name: "blueprint - firearm: rifle AK"
+  description: "Крафт огнестрельного оружия. Результат: WeaponRifleAk. Только для CFTestWorkbenchFirearms."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeGunRifleAk
+
+# [Огнестрел] Дробовик Kammerer (WeaponShotgunKammerer)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintGunShotgunKammerer
+  name: "blueprint - firearm: shotgun kammerer"
+  description: "Крафт огнестрельного оружия. Результат: WeaponShotgunKammerer. Только для CFTestWorkbenchFirearms."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeGunShotgunKammerer
+
+# [Ближний бой] Боевой нож (CombatKnife)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMeleeCombatKnife
+  name: "blueprint - melee: combat knife"
+  description: "Крафт оружия ближнего боя. Результат: CombatKnife. Только для CFTestWorkbenchMelee."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMeleeCombatKnife
+
+# [Ближний бой] Кукри (KukriKnife)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMeleeKukriKnife
+  name: "blueprint - melee: kukri"
+  description: "Крафт оружия ближнего боя. Результат: KukriKnife. Только для CFTestWorkbenchMelee."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMeleeKukriKnife
+
+# [Ближний бой] Нож выживания (SurvivalKnife)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMeleeSurvivalKnife
+  name: "blueprint - melee: survival knife"
+  description: "Крафт оружия ближнего боя. Результат: SurvivalKnife. Только для CFTestWorkbenchMelee."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMeleeSurvivalKnife
+
+# [Мастерская] Рабочие ботинки (ClothingShoesBootsWork)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintClothingBootsWork
+  name: "blueprint - clothing: work boots"
+  description: "Крафт одежды. Результат: ClothingShoesBootsWork. Только для CFTestWorkbenchWorkshop."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeClothingBootsWork
+
+# [Мастерская] Зимние ботинки (ClothingShoesBootsWinter)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintClothingBootsWinter
+  name: "blueprint - clothing: winter boots"
+  description: "Крафт одежды. Результат: ClothingShoesBootsWinter. Только для CFTestWorkbenchWorkshop."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeClothingBootsWinter
+
+# [Мастерская] Кожаные перчатки (ClothingHandsGlovesLeather)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintClothingGlovesLeather
+  name: "blueprint - clothing: leather gloves"
+  description: "Крафт одежды. Результат: ClothingHandsGlovesLeather. Только для CFTestWorkbenchWorkshop."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeClothingGlovesLeather
+
+# [Химия] Таблетка бикаридина (PillBicaridine)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintChemPillBicaridine
+  name: "blueprint - chem: pill bicaridine"
+  description: "Крафт лекарств. Результат: PillBicaridine. Только для CFTestWorkbenchChemistry."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeChemPillBicaridine
+
+# [Химия] Таблетка дермалина (PillDermaline)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintChemPillDermaline
+  name: "blueprint - chem: pill dermaline"
+  description: "Крафт лекарств. Результат: PillDermaline. Только для CFTestWorkbenchChemistry."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeChemPillDermaline
+
+# [Химия] Таблетка хироналина (PillHyronalin)
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintChemPillHyronalin
+  name: "blueprint - chem: pill hyronalin"
+  description: "Крафт лекарств. Результат: PillHyronalin. Только для CFTestWorkbenchChemistry."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeChemPillHyronalin
+
+# ---------- Тесты whitelist-веток рецептов (recipeWhitelist/workbenchWhitelist) ----------
+
+# Чертежи для теста recipeWhitelist:
+# рецепт становится доступным, если в книге рецептов есть чертёж, который:
+# 1) проходит RecipeWhitelist у рецепта
+# 2) и при этом у самого чертежа CFBlueprint.blueprint == ID этого рецепта
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintWhitelistKey
+  name: "blueprint - whitelist key"
+  description: "Тест recipeWhitelist. Этот чертёж проходит whitelist-тег и открывает рецепт CFTestRecipeWhitelistUnlockedA."
+  components:
+  - type: Tag
+    tags:
+      - CFBlueprint
+      - CFTestBlueprintWhitelistKey
+  - type: CFBlueprint
+    blueprint: CFTestRecipeWhitelistUnlockedA
+
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintWhitelistKeyB
+  name: "blueprint - whitelist key (B)"
+  description: "Тест recipeWhitelist. Этот чертёж проходит whitelist-тег и открывает рецепт CFTestRecipeWhitelistUnlockedB."
+  components:
+  - type: Tag
+    tags:
+      - CFBlueprint
+      - CFTestBlueprintWhitelistKey
+  - type: CFBlueprint
+    blueprint: CFTestRecipeWhitelistUnlockedB
+
+# Чертёж для теста workbenchWhitelist: рецепт доступен только на верстаке с нужным whitelist-тегом.
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintWorkbenchWhitelist
+  name: "blueprint - workbench whitelist test"
+  description: "Тест workbenchWhitelist. Рецепт доступен только на верстаке CFTestWorkbenchWhitelistBench (по тегу)."
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeWorkbenchWhitelist
+
+# ============================================================================
+# СЕКЦИЯ 6: РЕЦЕПТЫ КРАФТИНГА (CFCraftingRecipe)
+# ============================================================================
+# Основные рецепты для тестирования всех возможностей системы.
+
+# ---------- ТЕСТЫ CFStackResource ----------
+# Проверяют потребление стеков материалов по stackType.
+
+# Тест 1: Простой рецепт со стеками стали
+# ТЕСТИРОВАТЬ: положить SheetSteel в верстак, проверить подсчёт доступного количества.
+# ОЖИДАНИЕ: требует 5 единиц стали, потребляет из стека.
+- type: CFCraftingRecipe
+  id: CFTestRecipeStackSteel
+  recipeItem: CFTestBlueprintStackSteel
+  category: CFCatTestBasic
+  priority: 100
+  craftTime: 2
+  disassembleChance: 1.0
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 5
+  result: CFTestResultStack
+  resultCount: 1
+
+# Тест 2: Несколько типов стеков
+# ТЕСТИРОВАТЬ: положить SheetSteel и SheetGlass, проверить оба счётчика.
+# ОЖИДАНИЕ: требует 3 стали И 2 стекла одновременно.
+- type: CFCraftingRecipe
+  id: CFTestRecipeMultiStack
+  recipeItem: CFTestBlueprintMultiStack
+  category: CFCatTestBasic
+  priority: 99
+  craftTime: 3
+  disassembleChance: 0.8
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 3
+    - !type:CFStackResource
+      stack: Glass
+      count: 2
+  result: CFTestResultStack
+  resultCount: 1
+
+# ---------- ТЕСТЫ ОГРАНИЧЕНИЙ ИСПОЛЬЗОВАНИЙ ЧЕРТЕЖЕЙ ----------
+# Проверяют maxUses/usesRemaining, списание использований, статус "Выцветший" и блокировку крафта при 0.
+
+# Тест: одноразовый чертёж (maxUses=1)
+- type: CFCraftingRecipe
+  id: CFTestRecipeBlueprintUsesOne
+  recipeItem: CFTestBlueprintUsesOne
+  category: CFCatTestBasic
+  priority: 10
+  craftTime: 1
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 1
+  result: CFTestResultBasic
+  resultCount: 1
+
+# Тест: частично использованный чертёж (maxUses=12 по умолчанию, usesRemaining=6)
+- type: CFCraftingRecipe
+  id: CFTestRecipeBlueprintUsesPartial
+  recipeItem: CFTestBlueprintUsesPartial
+  category: CFCatTestBasic
+  priority: 9
+  craftTime: 1
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 1
+  result: CFTestResultBasic
+  resultCount: 1
+
+# Тест: выцветший чертёж (maxUses=0) - крафт должен быть недоступен всегда.
+- type: CFCraftingRecipe
+  id: CFTestRecipeBlueprintUsesZero
+  recipeItem: CFTestBlueprintUsesZero
+  category: CFCatTestBasic
+  priority: 8
+  craftTime: 1
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 1
+  result: CFTestResultBasic
+  resultCount: 1
+
+# ---------- ТЕСТЫ CFMaterialResource ----------
+# Проверяют потребление по PhysicalComposition (материалам).
+
+# Тест 3: Потребление по материалу Steel
+# ТЕСТИРОВАТЬ: положить SheetSteel (100 Steel за единицу) - нужно 3 листа для 300.
+# ОЖИДАНИЕ: считает общее количество материала из всех предметов с PhysicalComposition.
+- type: CFCraftingRecipe
+  id: CFTestRecipeMaterialSteel
+  recipeItem: CFTestBlueprintMaterialSteel
+  category: CFCatTestMaterials
+  priority: 100
+  craftTime: 3
+  disassembleChance: 0.5
+  requirements:
+    - !type:CFMaterialResource
+      material: Steel
+      amount: 300
+  result: CFTestResultMaterial
+  resultCount: 1
+
+# ---------- ТЕСТЫ CFToolRequirement ----------
+# Проверяют требования инструментов (не расходуются).
+
+# Тест 4: Один инструмент (сварка)
+# ТЕСТИРОВАТЬ: положить Welder или любого наследника (WelderIndustrial и т.д.).
+# ОЖИДАНИЕ: инструмент остаётся после крафта, allowDerived=true по умолчанию.
+- type: CFCraftingRecipe
+  id: CFTestRecipeToolWelder
+  recipeItem: CFTestBlueprintToolWelder
+  category: CFCatTestTools
+  priority: 100
+  craftTime: 2
+  requirements:
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+  result: CFTestResultTool
+  resultCount: 1
+
+# Тест 5: Несколько инструментов
+# ТЕСТИРОВАТЬ: положить Welder, Screwdriver и Crowbar одновременно.
+# ОЖИДАНИЕ: все три должны быть в хранилище, ни один не расходуется.
+- type: CFCraftingRecipe
+  id: CFTestRecipeMultiTool
+  recipeItem: CFTestBlueprintMultiTool
+  category: CFCatTestTools
+  priority: 99
+  craftTime: 4
+  requirements:
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+    - !type:CFToolRequirement
+      toolProtoId: Screwdriver
+    - !type:CFToolRequirement
+      toolProtoId: Crowbar
+  result: CFTestResultMultiTool
+  resultCount: 1
+
+# Тест 6: Инструмент + расходуемые ресурсы
+# ТЕСТИРОВАТЬ: положить Welder + 5 единиц стали.
+# ОЖИДАНИЕ: сталь расходуется, сварка остаётся.
+- type: CFCraftingRecipe
+  id: CFTestRecipeToolPlusResources
+  recipeItem: CFTestBlueprintToolPlusResources
+  category: CFCatTestTools
+  priority: 98
+  craftTime: 3
+  requirements:
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+    - !type:CFStackResource
+      stack: Steel
+      count: 5
+  result: CFTestResultTool
+  resultCount: 1
+
+# ---------- ТЕСТЫ CFWelderEyeProtectionCondition ----------
+# Проверяют условия (Conditions) - не блокируют крафт, но дают негативный эффект.
+
+# Тест 7: Условие защиты глаз от сварки
+# ТЕСТИРОВАТЬ:
+#   1) Без защитной маски - крафт пройдёт, но персонаж получит временную слепоту.
+#   2) С ClothingHeadHatWelding - крафт без побочных эффектов.
+# ОЖИДАНИЕ: попап о повреждении глаз, статус-эффект слепоты.
+- type: CFCraftingRecipe
+  id: CFTestRecipeEyeProtection
+  recipeItem: CFTestBlueprintEyeProtection
+  category: CFCatTestConditions
+  priority: 100
+  craftTime: 3
+  requirements:
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+    - !type:CFStackResource
+      stack: Steel
+      count: 2
+  conditions:
+    - !type:CFWelderEyeProtectionCondition
+      statusEffectTime: 10  # 10 секунд слепоты без защиты
+  result: CFTestResultEyeProtection
+  resultCount: 1
+
+# ---------- ТЕСТЫ CFProtoIdResource ----------
+# Проверяют требование конкретных прототипов сущностей.
+
+# Тест 8: Точное совпадение protoId
+# ТЕСТИРОВАТЬ: только CFTestComponentExact должен подходить.
+# ОЖИДАНИЕ: CFTestComponentBase, Child, Grandchild НЕ подходят.
+- type: CFCraftingRecipe
+  id: CFTestRecipeProtoIdExact
+  recipeItem: CFTestBlueprintProtoIdExact
+  category: CFCatTestBasic
+  priority: 95
+  craftTime: 2
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: CFTestComponentExact
+      count: 1
+      allowDerived: false  # Только точное совпадение
+  result: CFTestResultBasic
+  resultCount: 1
+
+# Тест 9: Совпадение с наследниками (allowDerived=true)
+# ТЕСТИРОВАТЬ: CFTestComponentBase, CFTestComponentChild, CFTestComponentGrandchild.
+# ОЖИДАНИЕ: все три подходят, т.к. Child и Grandchild наследуют от Base.
+- type: CFCraftingRecipe
+  id: CFTestRecipeProtoIdDerived
+  recipeItem: CFTestBlueprintProtoIdDerived
+  category: CFCatTestBasic
+  priority: 94
+  craftTime: 2
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: CFTestComponentBase
+      count: 1
+      allowDerived: true  # Принимает наследников
+  result: CFTestResultDerived
+  resultCount: 1
+
+# Тест 10: Несколько CFProtoIdResource с разными настройками
+# ТЕСТИРОВАТЬ: нужен CFTestComponentBase (или наследник) + CFTestComponentExact.
+# ОЖИДАНИЕ: комбинация точного и производного совпадения.
+- type: CFCraftingRecipe
+  id: CFTestRecipeMultiProtoId
+  recipeItem: CFTestBlueprintMultiProtoId
+  category: CFCatTestBasic
+  priority: 93
+  craftTime: 3
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: CFTestComponentBase
+      count: 1
+      allowDerived: true
+    - !type:CFProtoIdResource
+      protoId: CFTestComponentExact
+      count: 1
+      allowDerived: false
+  result: CFTestResultDerived
+  resultCount: 1
+
+# ---------- ТЕСТЫ CFSolutionResource ----------
+# Проверяют потребление реагентов из растворов с учётом чистоты.
+
+# Тест 11: Раствор без требования чистоты
+# ТЕСТИРОВАТЬ: любой контейнер с водой (CFTestSolutionPureWater, Mixed50, etc.).
+# ОЖИДАНИЕ: 20u воды из любого раствора, концентрация не важна.
+- type: CFCraftingRecipe
+  id: CFTestRecipeSolutionAny
+  recipeItem: CFTestBlueprintSolutionAny
+  category: CFCatTestSolutions
+  priority: 100
+  craftTime: 2
+  requirements:
+    - !type:CFSolutionResource
+      reagent: Water
+      amount: 20
+      # purity не указан = любая концентрация
+  result: CFTestResultSolution
+  resultCount: 1
+
+# Тест 12: Раствор с минимум 50% чистоты
+# ТЕСТИРОВАТЬ:
+#   - CFTestSolutionMixed50 (50% этанол) - должен подходить
+#   - CFTestSolutionLowPurity (30% этанол) - НЕ должен подходить
+#   - CFTestSolutionHighPurity (80% этанол) - должен подходить
+# ОЖИДАНИЕ: только растворы с концентрацией этанола >= 50% засчитываются.
+- type: CFCraftingRecipe
+  id: CFTestRecipeSolution50
+  recipeItem: CFTestBlueprintSolution50
+  category: CFCatTestSolutions
+  priority: 99
+  craftTime: 2
+  requirements:
+    - !type:CFSolutionResource
+      reagent: Ethanol
+      amount: 15
+      purity: 0.5  # Минимум 50% концентрации
+  result: CFTestResultSolution
+  resultCount: 1
+
+# Тест 13: Раствор с минимум 80% чистоты
+# ТЕСТИРОВАТЬ:
+#   - CFTestSolutionHighPurity (80% этанол) - должен подходить
+#   - CFTestSolutionPureEthanol (100% этанол) - должен подходить
+#   - CFTestSolutionMixed50 (50% этанол) - НЕ должен подходить
+# ОЖИДАНИЕ: только растворы с высокой концентрацией этанола.
+- type: CFCraftingRecipe
+  id: CFTestRecipeSolution80
+  recipeItem: CFTestBlueprintSolution80
+  category: CFCatTestSolutions
+  priority: 98
+  craftTime: 3
+  requirements:
+    - !type:CFSolutionResource
+      reagent: Ethanol
+      amount: 20
+      purity: 0.8  # Минимум 80% концентрации
+  result: CFTestResultSolution
+  resultCount: 1
+
+# ---------- ТЕСТЫ МНОЖЕСТВЕННОГО ВЫХОДА И РАЗБОРКИ ----------
+
+# Тест 14: Множественный выход (resultCount > 1)
+# ТЕСТИРОВАТЬ: создаёт 3 предмета за один крафт.
+# ОЖИДАНИЕ: спавнится 3 экземпляра CFTestResultMultiple.
+- type: CFCraftingRecipe
+  id: CFTestRecipeMultipleOutput
+  recipeItem: CFTestBlueprintMultipleOutput
+  category: CFCatTestBasic
+  priority: 90
+  craftTime: 4
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 3
+  result: CFTestResultMultiple
+  resultCount: 3  # Создаёт 3 предмета
+
+# Тест 15: Тест разборки
+# ТЕСТИРОВАТЬ: скрафтить CFTestResultDisassemble, затем разобрать его в UI.
+# ОЖИДАНИЕ: при разборке вернётся часть ресурсов (70% шанс на каждый).
+- type: CFCraftingRecipe
+  id: CFTestRecipeDisassemble
+  recipeItem: CFTestBlueprintDisassemble
+  category: CFCatTestBasic
+  priority: 89
+  craftTime: 2
+  disassembleChance: 0.7  # 70% шанс возврата каждого ингредиента
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 5
+    - !type:CFStackResource
+      stack: Glass
+      count: 3
+  result: CFTestResultDisassemble
+  resultCount: 1
+
+# ---------- ТЕСТЫ ОГРАНИЧЕНИЯ ПО ДОЛЖНОСТИ И ДЕПАРТАМЕНТУ ----------
+# Проверяют availableJobs и availableFaction.
+
+# Тест 16: Рецепт только для инженеров (availableJobs)
+# ТЕСТИРОВАТЬ:
+#   1) Играть за CMChiefEngineer или CMOrdnanceTech - рецепт должен быть доступен
+#   2) Играть за другую должность (например, CMDoctor) - рецепт НЕ должен быть виден/доступен
+# ОЖИДАНИЕ: рецепт отображается только для указанных должностей.
+- type: CFCraftingRecipe
+  id: CFTestRecipeJobEngineer
+  recipeItem: CFTestBlueprintJobEngineer
+  category: CFCatTestBasic
+  priority: 85
+  craftTime: 2
+  availableJobs:
+    - CMChiefEngineer    # Главный инженер
+    - CMOrdnanceTech     # Техник по вооружению
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 2
+  result: CFTestResultTool
+  resultCount: 1
+
+# Тест 17: Рецепт только для медиков (availableJobs)
+# ТЕСТИРОВАТЬ:
+#   1) Играть за CMDoctor или CMResearcher - рецепт должен быть доступен
+#   2) Играть за инженера - рецепт НЕ должен быть виден
+# ОЖИДАНИЕ: профессиональная специализация рецептов.
+- type: CFCraftingRecipe
+  id: CFTestRecipeJobMedical
+  recipeItem: CFTestBlueprintJobMedical
+  category: CFCatTestBasic
+  priority: 84
+  craftTime: 2
+  availableJobs:
+    - CMDoctor       # Доктор
+    - CMResearcher   # Исследователь
+  requirements:
+    - !type:CFStackResource
+      stack: Glass
+      count: 2
+  result: CFTestResultSolution
+  resultCount: 1
+
+# Тест 18: Рецепт для департамента Engineering (availableFaction)
+# ТЕСТИРОВАТЬ:
+#   1) Играть за любую должность из департамента CMEngineering - рецепт доступен
+#   2) Играть за должность из другого департамента - рецепт недоступен
+# ОЖИДАНИЕ: фильтрация по департаменту/фракции.
+- type: CFCraftingRecipe
+  id: CFTestRecipeFactionEngineering
+  recipeItem: CFTestBlueprintFactionEngineering
+  category: CFCatTestBasic
+  priority: 83
+  craftTime: 3
+  availableFaction:
+    - CMEngineering  # Инженерный департамент
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 3
+    - !type:CFToolRequirement
+      toolProtoId: Wrench
+  result: CFTestResultTool
+  resultCount: 1
+
+# Тест 19: Рецепт для нескольких департаментов
+# ТЕСТИРОВАТЬ:
+#   1) Играть за Engineering ИЛИ Command - рецепт доступен
+#   2) Играть за Civilian - рецепт недоступен
+# ОЖИДАНИЕ: несколько допустимых фракций.
+- type: CFCraftingRecipe
+  id: CFTestRecipeMultiFaction
+  recipeItem: CFTestBlueprintMultiFaction
+  category: CFCatTestBasic
+  priority: 82
+  craftTime: 2
+  availableFaction:
+    - CMEngineering  # Инженерный департамент
+    - Command        # Командование
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 1
+  result: CFTestResultBasic
+  resultCount: 1
+
+# Тест 20: Комбинация Job + Faction
+# ТЕСТИРОВАТЬ: должен подходить под ОБА условия (И job, И faction).
+# ОЖИДАНИЕ: двойная проверка - и должность, и департамент должны совпадать.
+- type: CFCraftingRecipe
+  id: CFTestRecipeJobPlusFaction
+  recipeItem: CFTestBlueprintJobPlusFaction
+  category: CFCatTestBasic
+  priority: 81
+  craftTime: 2
+  availableJobs:
+    - CMChiefEngineer
+  availableFaction:
+    - CMEngineering
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 1
+  result: CFTestResultBasic
+  resultCount: 1
+
+# Тест 21: Рецепт привязан к конкретному верстаку (requiredWorkbench)
+# ТЕСТИРОВАТЬ:
+#   1) Открыть CFTestWorkbenchWeaponOnly - рецепт виден
+#   2) Открыть CFTestWorkbench (обычный) - рецепт НЕ виден
+# ОЖИДАНИЕ: рецепт работает только на специализированном верстаке.
+- type: CFCraftingRecipe
+  id: CFTestRecipeWorkbenchSpecific
+  recipeItem: CFTestBlueprintWorkbenchSpecific
+  category: CFCatTestBasic
+  priority: 80
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchWeaponOnly  # Только на этом верстаке!
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 2
+  result: CFTestResultTool
+  resultCount: 1
+
+# ---------- КОМПЛЕКСНЫЕ ТЕСТЫ ----------
+
+# Тест 22: Комплексный рецепт со всеми типами требований
+# ТЕСТИРОВАТЬ: сложная комбинация всех систем.
+# ОЖИДАНИЕ: требует стеки + материалы + инструменты + раствор, проверяет защиту глаз.
+- type: CFCraftingRecipe
+  id: CFTestRecipeComplex
+  recipeItem: CFTestBlueprintComplex
+  category: CFCatTestBasic
+  priority: 50
+  craftTime: 8
+  disassembleChance: 0.5
+  requirements:
+    # Стеки
+    - !type:CFStackResource
+      stack: Steel
+      count: 10
+    - !type:CFStackResource
+      stack: Glass
+      count: 5
+    # Инструменты
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+    - !type:CFToolRequirement
+      toolProtoId: Screwdriver
+    # Раствор
+    - !type:CFSolutionResource
+      reagent: Water
+      amount: 10
+  conditions:
+    # Условие защиты глаз
+    - !type:CFWelderEyeProtectionCondition
+      statusEffectTime: 10
+  result: CFTestResultBasic
+  resultCount: 1
+
+# ---------- ТЕСТОВЫЕ СТАНЦИИ (requiredWorkbench + реальные предметы) ----------
+# Эти рецепты крафтят существующие предметы из основной игры и привязаны к специализированным верстакам.
+
+# [Патроны] Коробка патронов .35 auto (MagazineBoxPistol)
+- type: CFCraftingRecipe
+  id: CFTestRecipeAmmoPistolBox
+  recipeItem: CFTestBlueprintAmmoPistolBox
+  category: CFCatWeapons
+  priority: 30
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchAmmo
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 1
+    - !type:CFStackResource
+      stack: Plastic
+      count: 1
+  result: MagazineBoxPistol
+  resultCount: 1
+
+# [Патроны] Коробка патронов .20 rifle (MagazineBoxRifle)
+- type: CFCraftingRecipe
+  id: CFTestRecipeAmmoRifleBox
+  recipeItem: CFTestBlueprintAmmoRifleBox
+  category: CFCatWeapons
+  priority: 29
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchAmmo
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 2
+    - !type:CFStackResource
+      stack: Plastic
+      count: 1
+  result: MagazineBoxRifle
+  resultCount: 1
+
+# [Патроны] Коробка дроби .50 pellet (BoxLethalshot)
+- type: CFCraftingRecipe
+  id: CFTestRecipeAmmoShotgunBox
+  recipeItem: CFTestBlueprintAmmoShotgunBox
+  category: CFCatWeapons
+  priority: 28
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchAmmo
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 1
+    - !type:CFStackResource
+      stack: Plastic
+      count: 1
+  result: BoxLethalshot
+  resultCount: 1
+
+# [Броня] Базовый бронежилет (ClothingOuterArmorBasic)
+- type: CFCraftingRecipe
+  id: CFTestRecipeArmorBasic
+  recipeItem: CFTestBlueprintArmorBasic
+  category: CFCatArmor
+  priority: 30
+  craftTime: 3
+  requiredWorkbench: CFTestWorkbenchArmor
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 4
+    - !type:CFStackResource
+      stack: Cloth
+      count: 3
+  result: ClothingOuterArmorBasic
+  resultCount: 1
+
+# [Броня] Облегчённый бронежилет (ClothingOuterArmorBasicSlim)
+- type: CFCraftingRecipe
+  id: CFTestRecipeArmorBasicSlim
+  recipeItem: CFTestBlueprintArmorBasicSlim
+  category: CFCatArmor
+  priority: 29
+  craftTime: 3
+  requiredWorkbench: CFTestWorkbenchArmor
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 3
+    - !type:CFStackResource
+      stack: Cloth
+      count: 4
+  result: ClothingOuterArmorBasicSlim
+  resultCount: 1
+
+# [Броня] Пуленепробиваемый жилет (ClothingOuterArmorBulletproof)
+- type: CFCraftingRecipe
+  id: CFTestRecipeArmorBulletproof
+  recipeItem: CFTestBlueprintArmorBulletproof
+  category: CFCatArmor
+  priority: 28
+  craftTime: 4
+  requiredWorkbench: CFTestWorkbenchArmor
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 5
+    - !type:CFStackResource
+      stack: Cloth
+      count: 5
+    - !type:CFStackResource
+      stack: Plastic
+      count: 2
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+  result: ClothingOuterArmorBulletproof
+  resultCount: 1
+
+# [Огнестрел] Пистолет Mk58 (WeaponPistolMk58)
+- type: CFCraftingRecipe
+  id: CFTestRecipeGunPistolMk58
+  recipeItem: CFTestBlueprintGunPistolMk58
+  category: CFCatWeapons
+  priority: 20
+  craftTime: 4
+  requiredWorkbench: CFTestWorkbenchFirearms
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 4
+    - !type:CFStackResource
+      stack: Plastic
+      count: 2
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+    - !type:CFToolRequirement
+      toolProtoId: Screwdriver
+  result: WeaponPistolMk58
+  resultCount: 1
+
+# [Огнестрел] Винтовка AK (WeaponRifleAk)
+- type: CFCraftingRecipe
+  id: CFTestRecipeGunRifleAk
+  recipeItem: CFTestBlueprintGunRifleAk
+  category: CFCatWeapons
+  priority: 19
+  craftTime: 5
+  requiredWorkbench: CFTestWorkbenchFirearms
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 6
+    - !type:CFStackResource
+      stack: Plastic
+      count: 3
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+    - !type:CFToolRequirement
+      toolProtoId: Screwdriver
+  result: WeaponRifleAk
+  resultCount: 1
+
+# [Огнестрел] Дробовик Kammerer (WeaponShotgunKammerer)
+- type: CFCraftingRecipe
+  id: CFTestRecipeGunShotgunKammerer
+  recipeItem: CFTestBlueprintGunShotgunKammerer
+  category: CFCatWeapons
+  priority: 18
+  craftTime: 5
+  requiredWorkbench: CFTestWorkbenchFirearms
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 5
+    - !type:CFStackResource
+      stack: Plastic
+      count: 3
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+    - !type:CFToolRequirement
+      toolProtoId: Screwdriver
+  result: WeaponShotgunKammerer
+  resultCount: 1
+
+# [Ближний бой] Боевой нож (CombatKnife)
+- type: CFCraftingRecipe
+  id: CFTestRecipeMeleeCombatKnife
+  recipeItem: CFTestBlueprintMeleeCombatKnife
+  category: CFCatWeapons
+  priority: 15
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchMelee
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 2
+  result: CombatKnife
+  resultCount: 1
+
+# [Ближний бой] Кукри (KukriKnife)
+- type: CFCraftingRecipe
+  id: CFTestRecipeMeleeKukriKnife
+  recipeItem: CFTestBlueprintMeleeKukriKnife
+  category: CFCatWeapons
+  priority: 14
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchMelee
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 3
+  result: KukriKnife
+  resultCount: 1
+
+# [Ближний бой] Нож выживания (SurvivalKnife)
+- type: CFCraftingRecipe
+  id: CFTestRecipeMeleeSurvivalKnife
+  recipeItem: CFTestBlueprintMeleeSurvivalKnife
+  category: CFCatWeapons
+  priority: 13
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchMelee
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 3
+    - !type:CFStackResource
+      stack: Cloth
+      count: 1
+  result: SurvivalKnife
+  resultCount: 1
+
+# [Мастерская] Рабочие ботинки (ClothingShoesBootsWork)
+- type: CFCraftingRecipe
+  id: CFTestRecipeClothingBootsWork
+  recipeItem: CFTestBlueprintClothingBootsWork
+  category: CFCatMisc
+  priority: 30
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchWorkshop
+  requirements:
+    - !type:CFStackResource
+      stack: Cloth
+      count: 3
+    - !type:CFStackResource
+      stack: Plastic
+      count: 1
+  result: ClothingShoesBootsWork
+  resultCount: 1
+
+# [Мастерская] Зимние ботинки (ClothingShoesBootsWinter)
+- type: CFCraftingRecipe
+  id: CFTestRecipeClothingBootsWinter
+  recipeItem: CFTestBlueprintClothingBootsWinter
+  category: CFCatMisc
+  priority: 29
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchWorkshop
+  requirements:
+    - !type:CFStackResource
+      stack: Cloth
+      count: 4
+    - !type:CFStackResource
+      stack: Plastic
+      count: 1
+  result: ClothingShoesBootsWinter
+  resultCount: 1
+
+# [Мастерская] Кожаные перчатки (ClothingHandsGlovesLeather)
+- type: CFCraftingRecipe
+  id: CFTestRecipeClothingGlovesLeather
+  recipeItem: CFTestBlueprintClothingGlovesLeather
+  category: CFCatMisc
+  priority: 28
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchWorkshop
+  requirements:
+    - !type:CFStackResource
+      stack: Cloth
+      count: 2
+  result: ClothingHandsGlovesLeather
+  resultCount: 1
+
+# [Химия] Таблетка бикаридина (PillBicaridine)
+- type: CFCraftingRecipe
+  id: CFTestRecipeChemPillBicaridine
+  recipeItem: CFTestBlueprintChemPillBicaridine
+  category: CFCatMedical
+  priority: 30
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchChemistry
+  requirements:
+    - !type:CFSolutionResource
+      reagent: Bicaridine
+      amount: 10
+  result: PillBicaridine
+  resultCount: 1
+
+# [Химия] Таблетка дермалина (PillDermaline)
+- type: CFCraftingRecipe
+  id: CFTestRecipeChemPillDermaline
+  recipeItem: CFTestBlueprintChemPillDermaline
+  category: CFCatMedical
+  priority: 29
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchChemistry
+  requirements:
+    - !type:CFSolutionResource
+      reagent: Dermaline
+      amount: 10
+  result: PillDermaline
+  resultCount: 1
+
+# [Химия] Таблетка хироналина (PillHyronalin)
+- type: CFCraftingRecipe
+  id: CFTestRecipeChemPillHyronalin
+  recipeItem: CFTestBlueprintChemPillHyronalin
+  category: CFCatMedical
+  priority: 28
+  craftTime: 2
+  requiredWorkbench: CFTestWorkbenchChemistry
+  requirements:
+    - !type:CFSolutionResource
+      reagent: Hyronalin
+      amount: 10
+  result: PillHyronalin
+  resultCount: 1
+
+# ---------- Тесты whitelist-веток (recipeWhitelist/workbenchWhitelist) ----------
+# Эти рецепты нужны, чтобы покрыть альтернативные ветки доступа:
+# - recipeWhitelist вместо recipeItem
+# - workbenchWhitelist вместо requiredWorkbench
+
+# recipeWhitelist: рецепты открываются наличием сущности в книге рецептов,
+# удовлетворяющей whitelist (в тесте это CFTestBlueprintWhitelistKey с тегом CFTestBlueprintWhitelistKey).
+- type: CFCraftingRecipe
+  id: CFTestRecipeWhitelistUnlockedA
+  recipeWhitelist:
+    tags:
+      - CFTestBlueprintWhitelistKey
+  category: CFCatTestBasic
+  priority: 1000
+  craftTime: 1
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 1
+  result: CFTestResultBasic
+  resultCount: 1
+
+- type: CFCraftingRecipe
+  id: CFTestRecipeWhitelistUnlockedB
+  recipeWhitelist:
+    tags:
+      - CFTestBlueprintWhitelistKey
+  category: CFCatTestBasic
+  priority: 999
+  craftTime: 1
+  requirements:
+    - !type:CFStackResource
+      stack: Glass
+      count: 1
+  result: CFTestResultMaterial
+  resultCount: 1
+
+# workbenchWhitelist: рецепт доступен только на верстаке, удовлетворяющем whitelist
+# (в тесте это CFTestWorkbenchWhitelistBench с тегом CFTestWorkbenchWhitelist).
+- type: CFCraftingRecipe
+  id: CFTestRecipeWorkbenchWhitelist
+  recipeItem: CFTestBlueprintWorkbenchWhitelist
+  workbenchWhitelist:
+    tags:
+      - CFTestWorkbenchWhitelist
+  category: CFCatTestBasic
+  priority: 998
+  craftTime: 1
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 1
+  result: CFTestResultBasic
+  resultCount: 1
+
+# ============================================================================
+# СЕКЦИЯ 7: ТЕСТОВЫЕ ВЕРСТАКИ
+# ============================================================================
+# Верстаки для тестирования всех рецептов.
+
+# Универсальный тестовый верстак (принимает все рецепты без requiredWorkbench)
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFTestWorkbench
+  name: test workbench (general)
+  description: Универсальный тестовый верстак для проверки всех функций системы крафтинга.
+  suffix: TEST CRAFTING
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    state: generic
+
+# Специализированный верстак для оружия (для теста requiredWorkbench)
+# Рецепт CFTestRecipeWorkbenchSpecific работает ТОЛЬКО на этом верстаке.
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFTestWorkbenchWeaponOnly
+  name: test workbench (weapon only)
+  description: Специализированный верстак. Только для рецептов с requiredWorkbench = CFTestWorkbenchWeaponOnly.
+  suffix: TEST WEAPON ONLY
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    state: bomb
+
+# Тестовый верстак для проверки workbenchWhitelist (ограничение по EntityWhitelist)
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFTestWorkbenchWhitelistBench
+  name: test workbench (whitelist)
+  description: Тестовый верстак. Рецепты с workbenchWhitelist по тегу CFTestWorkbenchWhitelist доступны только здесь.
+  suffix: TEST WHITELIST
+  components:
+  - type: Tag
+    tags:
+      - CFWorkbench
+      - CFTestWorkbenchWhitelist
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    state: secure
+
+# --- Тестовые крафт-станции (по типам контента) ---
+# Эти верстаки используются для проверки requiredWorkbench и подборки реальных предметов из основной игры.
+
+# Станция: Патроны (боеприпасы)
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFTestWorkbenchAmmo
+  name: test workbench (ammo)
+  description: Тестовая станция для крафта боеприпасов (ammo boxes, shells).
+  suffix: TEST AMMO
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    state: armory
+  - type: CFWorkbench
+    builtinBlueprints:
+      - CFTestBlueprintAmmoPistolBox
+      - CFTestBlueprintAmmoRifleBox
+      - CFTestBlueprintAmmoShotgunBox
+
+# Станция: Броня (лёгкая броня)
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFTestWorkbenchArmor
+  name: test workbench (armor)
+  description: Тестовая станция для крафта лёгкой брони (бронежилеты/броня).
+  suffix: TEST ARMOR
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    state: secure
+  - type: CFWorkbench
+    builtinBlueprints:
+      - CFTestBlueprintArmorBasic
+      - CFTestBlueprintArmorBasicSlim
+      - CFTestBlueprintArmorBulletproof
+
+# Станция: Огнестрельное оружие
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFTestWorkbenchFirearms
+  name: test workbench (firearms)
+  description: Тестовая станция для крафта огнестрельного оружия (пистолеты/винтовки/дробовики).
+  suffix: TEST FIREARMS
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    state: shotgun
+  - type: CFWorkbench
+    builtinBlueprints:
+      - CFTestBlueprintGunPistolMk58
+      - CFTestBlueprintGunRifleAk
+      - CFTestBlueprintGunShotgunKammerer
+
+# Станция: Оружие ближнего боя
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFTestWorkbenchMelee
+  name: test workbench (melee)
+  description: Тестовая станция для крафта оружия ближнего боя (ножи и т.п.).
+  suffix: TEST MELEE
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    state: cabinet
+  - type: CFWorkbench
+    builtinBlueprints:
+      - CFTestBlueprintMeleeCombatKnife
+      - CFTestBlueprintMeleeKukriKnife
+      - CFTestBlueprintMeleeSurvivalKnife
+
+# Станция: Мастерская (одежда/экипировка)
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFTestWorkbenchWorkshop
+  name: test workbench (workshop)
+  description: Тестовая станция для крафта одежды и экипировки (ботинки, перчатки и т.д.).
+  suffix: TEST WORKSHOP
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    state: eng
+  - type: CFWorkbench
+    builtinBlueprints:
+      - CFTestBlueprintClothingBootsWork
+      - CFTestBlueprintClothingBootsWinter
+      - CFTestBlueprintClothingGlovesLeather
+
+# Станция: Химическая станция (медицина)
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFTestWorkbenchChemistry
+  name: test workbench (chemistry)
+  description: Тестовая станция для крафта лекарств (таблетки/мед предметы).
+  suffix: TEST CHEM
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    state: med_secure
+  - type: CFWorkbench
+    builtinBlueprints:
+      - CFTestBlueprintChemPillBicaridine
+      - CFTestBlueprintChemPillDermaline
+      - CFTestBlueprintChemPillHyronalin
+
+# ============================================================================
+# СЕКЦИЯ 8: РЕЦЕПТЫ "ЛЁГКОГО" КРАФТИНГА (CFLightCraftingRecipe)
+# ============================================================================
+# Крафт через InteractUsing (использование предмета на другом предмете).
+# ВАЖНО: Оба предмета должны иметь компонент CFCraftable для работы!
+
+# ---------- ТЕСТОВЫЕ СУЩНОСТИ ДЛЯ LIGHT CRAFTING ----------
+# Предметы с компонентом CFCraftable, необходимым для лёгкого крафтинга.
+
+# Тестовый металлический стержень с CFCraftable
+- type: entity
+  parent: PartRodMetal1
+  id: CFTestLightRod
+  name: test craftable rod
+  suffix: Light Craft Test
+  description: Металлический стержень с компонентом CFCraftable для тестов лёгкого крафтинга.
+  components:
+  - type: CFCraftable
+
+# Тестовый стальной лист с CFCraftable
+- type: entity
+  parent: SheetSteel1
+  id: CFTestLightSteel
+  name: test craftable steel
+  suffix: Light Craft Test
+  description: Стальной лист с компонентом CFCraftable для тестов лёгкого крафтинга.
+  components:
+  - type: CFCraftable
+
+# Тестовый стеклянный лист с CFCraftable
+- type: entity
+  parent: SheetGlass1
+  id: CFTestLightGlass
+  name: test craftable glass
+  suffix: Light Craft Test
+  description: Стеклянный лист с компонентом CFCraftable для тестов лёгкого крафтинга.
+  components:
+  - type: CFCraftable
+
+# Тестовый стек стали (10 шт.) с CFCraftable
+- type: entity
+  parent: SheetSteel10
+  id: CFTestLightSteelStack
+  name: test craftable steel stack
+  suffix: Light Craft Test, 10
+  description: Стек стали (10 шт.) с компонентом CFCraftable для тестов потребления из стека.
+  components:
+  - type: CFCraftable
+
+# Тестовый стек стекла (10 шт.) с CFCraftable
+- type: entity
+  parent: SheetGlass10
+  id: CFTestLightGlassStack
+  name: test craftable glass stack
+  suffix: Light Craft Test, 10
+  description: Стек стекла (10 шт.) с компонентом CFCraftable для тестов потребления из стека.
+  components:
+  - type: CFCraftable
+
+# Тестовый инструмент-ключ с CFCraftable (для тестов keepFirst)
+- type: entity
+  parent: Wrench
+  id: CFTestLightWrench
+  name: test craftable wrench
+  suffix: Light Craft Test
+  description: Гаечный ключ с компонентом CFCraftable. Используется как инструмент в лёгком крафте.
+  components:
+  - type: CFCraftable
+
+# Тестовая отвёртка с CFCraftable
+- type: entity
+  parent: Screwdriver
+  id: CFTestLightScrewdriver
+  name: test craftable screwdriver
+  suffix: Light Craft Test
+  description: Отвёртка с компонентом CFCraftable для тестов лёгкого крафтинга.
+  components:
+  - type: CFCraftable
+
+# Базовый тестовый предмет A для иерархии (родитель)
+- type: entity
+  parent: BaseItem
+  id: CFTestLightItemA
+  name: test light item A (base)
+  description: Базовый предмет A для тестов наследования в лёгком крафте.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: id_mod
+  - type: Item
+    size: Small
+  - type: CFCraftable
+
+# Наследник A для тестов exactFirst/exactSecond
+- type: entity
+  parent: CFTestLightItemA
+  id: CFTestLightItemAChild
+  name: test light item A (child)
+  description: Наследник предмета A для тестов exact=false.
+  components:
+  - type: Sprite
+    state: command
+
+# Базовый тестовый предмет B
+- type: entity
+  parent: BaseItem
+  id: CFTestLightItemB
+  name: test light item B
+  description: Предмет B для комбинации с предметом A.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: supply
+  - type: Item
+    size: Small
+  - type: CFCraftable
+
+# Предмет с тегом для тестов Tag matching
+- type: entity
+  parent: BaseItem
+  id: CFTestLightTaggedMetal
+  name: test tagged metal item
+  description: Предмет с тегом Metal для тестов firstIsTag/secondIsTag.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi
+    state: steel
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - Metal
+    - CFTestTag
+  - type: CFCraftable
+
+# Предмет с тегом Sheet для тестов Tag matching
+- type: entity
+  parent: BaseItem
+  id: CFTestLightTaggedSheet
+  name: test tagged sheet item
+  description: Предмет с тегом Sheet для тестов firstIsTag/secondIsTag.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/glass.rsi
+    state: glass
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - Sheet
+    - CFTestTag
+  - type: CFCraftable
+
+# ---------- РЕЦЕПТЫ ЛЁГКОГО КРАФТИНГА ----------
+
+# Тест Light 1: Простое соединение двух предметов (exact=true)
+# ТЕСТИРОВАТЬ: взять CFTestLightRod в руку, использовать на CFTestLightSteel.
+# ОЖИДАНИЕ: оба предмета расходуются, появляется CFTestResultBasic.
+# ПРОВЕРКА: только эти конкретные ID работают, наследники - нет.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeSimple
+  step:
+    firstIngredient: CFTestLightRod
+    secondIngredient: CFTestLightSteel
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: false   # Стержень расходуется
+    keepSecond: false  # Сталь расходуется
+    exactFirst: true   # Только CFTestLightRod
+    exactSecond: true  # Только CFTestLightSteel
+    time: 2
+  results:
+    - CFTestResultBasic
+
+# Тест Light 2: Сохранение первого предмета (инструмент)
+# ТЕСТИРОВАТЬ: взять CFTestLightWrench в руку, использовать на CFTestLightRod.
+# ОЖИДАНИЕ: ключ остаётся в руке, стержень исчезает, появляется результат.
+# ПРОВЕРКА: keepFirst=true сохраняет инструмент.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeKeepFirst
+  step:
+    firstIngredient: CFTestLightWrench
+    secondIngredient: CFTestLightRod
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: true    # Ключ сохраняется!
+    keepSecond: false  # Стержень расходуется
+    exactFirst: true
+    exactSecond: true
+    time: 1.5
+  results:
+    - CFTestResultTool
+
+# Тест Light 3: Сохранение второго предмета
+# ТЕСТИРОВАТЬ: взять CFTestLightRod в руку, использовать на CFTestLightWrench.
+# ОЖИДАНИЕ: стержень исчезает, ключ остаётся на месте.
+# ПРОВЕРКА: keepSecond=true работает корректно.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeKeepSecond
+  step:
+    firstIngredient: CFTestLightRod
+    secondIngredient: CFTestLightWrench
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: false   # Стержень расходуется
+    keepSecond: true   # Ключ сохраняется!
+    exactFirst: true
+    exactSecond: true
+    time: 1.5
+  results:
+    - CFTestResultTool
+
+# Тест Light 4: Потребление из стека (amountFirst/amountSecond > 1)
+# ТЕСТИРОВАТЬ: взять CFTestLightSteelStack (10 шт.) в руку, использовать на CFTestLightGlassStack (10 шт.).
+# ОЖИДАНИЕ: из стали вычитается 3, из стекла вычитается 2, появляется результат.
+# ПРОВЕРКА: частичное потребление стеков работает.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeStackConsume
+  step:
+    firstIngredient: CFTestLightSteelStack
+    secondIngredient: CFTestLightGlassStack
+    amountFirst: 3     # Потребляет 3 стали
+    amountSecond: 2    # Потребляет 2 стекла
+    keepFirst: false
+    keepSecond: false
+    exactFirst: false  # Принимает наследников SheetSteel10
+    exactSecond: false # Принимает наследников SheetGlass10
+    time: 3
+  results:
+    - CFTestResultStack
+
+# Тест Light 5: Наследование (exact=false)
+# ТЕСТИРОВАТЬ:
+#   1) CFTestLightItemA на CFTestLightItemB - должен работать
+#   2) CFTestLightItemAChild на CFTestLightItemB - тоже должен работать (exact=false)
+# ОЖИДАНИЕ: и родитель, и наследник подходят для рецепта.
+# ПРОВЕРКА: exactFirst=false позволяет использовать наследников.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeDerived
+  step:
+    firstIngredient: CFTestLightItemA    # Базовый или наследник
+    secondIngredient: CFTestLightItemB
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: false
+    keepSecond: false
+    exactFirst: false  # Принимает CFTestLightItemA И CFTestLightItemAChild
+    exactSecond: true  # Только CFTestLightItemB
+    time: 2
+  results:
+    - CFTestResultDerived
+
+# Тест Light 6: Точное совпадение (exact=true) - НЕ принимает наследников
+# ТЕСТИРОВАТЬ:
+#   1) CFTestLightItemA на CFTestLightItemB - должен работать
+#   2) CFTestLightItemAChild на CFTestLightItemB - НЕ должен работать!
+# ОЖИДАНИЕ: только точный ID CFTestLightItemA подходит.
+# ПРОВЕРКА: exactFirst=true блокирует наследников.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeExact
+  step:
+    firstIngredient: CFTestLightItemA
+    secondIngredient: CFTestLightGlass
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: false
+    keepSecond: false
+    exactFirst: true   # ТОЛЬКО CFTestLightItemA, наследники не подходят!
+    exactSecond: true
+    time: 2
+  results:
+    - CFTestResultBasic
+
+# Тест Light 7: Множественный результат
+# ТЕСТИРОВАТЬ: использовать CFTestLightSteel на CFTestLightGlass.
+# ОЖИДАНИЕ: создаются ДВА разных предмета (CFTestResultBasic И CFTestResultMultiple).
+# ПРОВЕРКА: список results с несколькими элементами.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeMultiResult
+  step:
+    firstIngredient: CFTestLightSteel
+    secondIngredient: CFTestLightGlass
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: false
+    keepSecond: false
+    exactFirst: true
+    exactSecond: true
+    time: 2
+  results:
+    - CFTestResultBasic
+    - CFTestResultMultiple
+
+# Тест Light 8: Крафт по тегам (firstIsTag/secondIsTag)
+# ТЕСТИРОВАТЬ: использовать CFTestLightTaggedMetal на CFTestLightTaggedSheet.
+# ОЖИДАНИЕ: рецепт срабатывает, т.к. оба предмета имеют нужные теги.
+# ПРОВЕРКА: Tag matching работает вместо protoId matching.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeTagMatch
+  step:
+    firstIngredient: Metal     # Это ТЕГ, не protoId!
+    secondIngredient: Sheet    # Это тоже ТЕГ!
+    firstIsTag: true           # Искать по тегу Metal
+    secondIsTag: true          # Искать по тегу Sheet
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: false
+    keepSecond: false
+    time: 2
+  results:
+    - CFTestResultBasic
+
+# Тест Light 9: Комбинация - Tag + ProtoId
+# ТЕСТИРОВАТЬ: использовать CFTestLightTaggedMetal (имеет тег CFTestTag) на CFTestLightItemB.
+# ОЖИДАНИЕ: первый ищется по тегу, второй - по protoId.
+# ПРОВЕРКА: можно комбинировать tag и protoId matching.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeTagPlusProto
+  step:
+    firstIngredient: CFTestTag      # Тег
+    secondIngredient: CFTestLightItemB  # ProtoId
+    firstIsTag: true
+    secondIsTag: false  # Второй - по protoId
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: false
+    keepSecond: false
+    exactSecond: true
+    time: 2
+  results:
+    - CFTestResultBasic
+
+# Тест Light 10: Долгий крафт
+# ТЕСТИРОВАТЬ: использовать CFTestLightScrewdriver на CFTestLightItemB.
+# ОЖИДАНИЕ: прогресс-бар 5 секунд, затем результат.
+# ПРОВЕРКА: параметр time влияет на длительность DoAfter.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeLongTime
+  step:
+    firstIngredient: CFTestLightScrewdriver
+    secondIngredient: CFTestLightItemB
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: true   # Отвёртка сохраняется
+    keepSecond: false
+    exactFirst: true
+    exactSecond: true
+    time: 5           # 5 секунд - долгий крафт для теста
+  results:
+    - CFTestResultTool
+
+# Тест Light 11: Симметричный крафт (swapped)
+# ТЕСТИРОВАТЬ:
+#   1) CFTestLightItemA (в руке) на CFTestLightItemB (на земле)
+#   2) CFTestLightItemB (в руке) на CFTestLightItemA (на земле)
+# ОЖИДАНИЕ: оба варианта работают (система проверяет swapped порядок).
+# ПРОВЕРКА: рецепт работает в любом порядке.
+- type: CFLightCraftingRecipe
+  id: CFTestLightRecipeSwappable
+  step:
+    firstIngredient: CFTestLightItemA
+    secondIngredient: CFTestLightItemB
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: false
+    keepSecond: false
+    exactFirst: true
+    exactSecond: true
+    time: 1
+  results:
+    - CFTestResultDerived
+
+# ============================================================================
+# СЕКЦИЯ 9: СПАВНЕР ДЛЯ ТЕСТИРОВАНИЯ
+# ============================================================================
+# Маркер для удобного спавна всех тестовых предметов.
+
+- type: entity
+  id: CFTestCraftingSpawner
+  name: CF Crafting Test Spawner
+  description: Спавнит все тестовые предметы для системы крафтинга.
+  suffix: TEST SPAWNER
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: red
+  - type: EntityTableSpawner
+    table: !type:AllSelector
+      children:
+        # Верстаки
+        - id: CFTestWorkbench
+        - id: CFTestWorkbenchWeaponOnly
+        - id: CFTestWorkbenchWhitelistBench
+        # Верстаки: контентные тестовые станции
+        - id: CFTestWorkbenchAmmo
+        - id: CFTestWorkbenchArmor
+        - id: CFTestWorkbenchFirearms
+        - id: CFTestWorkbenchMelee
+        - id: CFTestWorkbenchWorkshop
+        - id: CFTestWorkbenchChemistry
+        # Чертежи: базовые тесты
+        - id: CFTestBlueprintStackSteel
+        - id: CFTestBlueprintMaterialSteel
+        - id: CFTestBlueprintMultiStack
+        # Чертежи: тесты whitelist-веток рецептов
+        - id: CFTestBlueprintWhitelistKey
+        - id: CFTestBlueprintWhitelistKeyB
+        - id: CFTestBlueprintWorkbenchWhitelist
+        # Чертежи: тесты uses/maxUses
+        - id: CFTestBlueprintUsesOne
+        - id: CFTestBlueprintUsesPartial
+        - id: CFTestBlueprintUsesZero
+        - id: CFTestBlueprintToolWelder
+        - id: CFTestBlueprintMultiTool
+        - id: CFTestBlueprintToolPlusResources
+        - id: CFTestBlueprintEyeProtection
+        - id: CFTestBlueprintProtoIdExact
+        - id: CFTestBlueprintProtoIdDerived
+        - id: CFTestBlueprintMultiProtoId
+        - id: CFTestBlueprintSolutionAny
+        - id: CFTestBlueprintSolution50
+        - id: CFTestBlueprintSolution80
+        - id: CFTestBlueprintMultipleOutput
+        - id: CFTestBlueprintDisassemble
+        # Чертежи: контентные тестовые станции
+        - id: CFTestBlueprintAmmoPistolBox
+        - id: CFTestBlueprintAmmoRifleBox
+        - id: CFTestBlueprintAmmoShotgunBox
+        - id: CFTestBlueprintArmorBasic
+        - id: CFTestBlueprintArmorBasicSlim
+        - id: CFTestBlueprintArmorBulletproof
+        - id: CFTestBlueprintGunPistolMk58
+        - id: CFTestBlueprintGunRifleAk
+        - id: CFTestBlueprintGunShotgunKammerer
+        - id: CFTestBlueprintMeleeCombatKnife
+        - id: CFTestBlueprintMeleeKukriKnife
+        - id: CFTestBlueprintMeleeSurvivalKnife
+        - id: CFTestBlueprintClothingBootsWork
+        - id: CFTestBlueprintClothingBootsWinter
+        - id: CFTestBlueprintClothingGlovesLeather
+        - id: CFTestBlueprintChemPillBicaridine
+        - id: CFTestBlueprintChemPillDermaline
+        - id: CFTestBlueprintChemPillHyronalin
+        # Чертежи: тесты Job/Faction/Workbench
+        - id: CFTestBlueprintJobEngineer
+        - id: CFTestBlueprintJobMedical
+        - id: CFTestBlueprintFactionEngineering
+        - id: CFTestBlueprintMultiFaction
+        - id: CFTestBlueprintJobPlusFaction
+        - id: CFTestBlueprintWorkbenchSpecific
+        # Чертежи: комплексные
+        - id: CFTestBlueprintComplex
+        # Тестовые компоненты для CFProtoIdResource
+        - id: CFTestComponentBase
+        - id: CFTestComponentChild
+        - id: CFTestComponentGrandchild
+        - id: CFTestComponentExact
+        # Тестовые растворы для CFSolutionResource
+        - id: CFTestSolutionPureWater
+        - id: CFTestSolutionMixed50
+        - id: CFTestSolutionHighPurity
+        - id: CFTestSolutionPureEthanol
+        - id: CFTestSolutionLowPurity
+        # Медицинские реагенты в контейнерах (для CFSolutionResource на реальных лекарствах)
+        - id: SyringeBicaridine
+        - id: SyringeDermaline
+        - id: SyringeHyronalin
+        # Материалы (из основной игры)
+        - id: SheetSteel10
+        - id: SheetGlass10
+        - id: SheetPlastic10
+        - id: PartRodMetal10
+        - id: MaterialCloth10
+        # Инструменты для верстака
+        - id: Welder
+        - id: Screwdriver
+        - id: Wrench
+        - id: Crowbar
+        # Защита глаз
+        - id: ClothingHeadHatWelding
+        # ===== ПРЕДМЕТЫ ДЛЯ LIGHT CRAFTING (CFLightCraftingRecipe) =====
+        # Базовые материалы с CFCraftable
+        - id: CFTestLightRod
+        - id: CFTestLightSteel
+        - id: CFTestLightGlass
+        # Стеки с CFCraftable для тестов amountFirst/amountSecond
+        - id: CFTestLightSteelStack
+        - id: CFTestLightGlassStack
+        # Инструменты с CFCraftable для тестов keepFirst/keepSecond
+        - id: CFTestLightWrench
+        - id: CFTestLightScrewdriver
+        # Предметы для тестов наследования (exact=true/false)
+        - id: CFTestLightItemA
+        - id: CFTestLightItemAChild
+        - id: CFTestLightItemB
+        # Предметы с тегами для тестов firstIsTag/secondIsTag
+        - id: CFTestLightTaggedMetal
+        - id: CFTestLightTaggedSheet
+        # ===== ПРЕДМЕТЫ ДЛЯ CFTagRequirement =====
+        # Чертежи для тестов CFTagRequirement
+        - id: CFTestBlueprintTagPen
+        - id: CFTestBlueprintTagWrite
+        - id: CFTestBlueprintMultiTag
+        - id: CFTestBlueprintTagPlusTool
+        # Ручки с разными иерархиями для тестов
+        - id: Pen
+        - id: CMPen
+        - id: PenCentcom
+        - id: LuxuryPen
+
+# ============================================================================
+# СЕКЦИЯ 20: CFTagRequirement - ПРОВЕРКА ИНСТРУМЕНТОВ ПО ТЕГАМ
+# ============================================================================
+# CFTagRequirement проверяет наличие предмета с определённым тегом.
+# Это более надёжный способ проверки инструментов, чем CFToolRequirement,
+# так как работает с abstract прототипами и сложными иерархиями наследования.
+
+# Результат для тестов с CFTagRequirement
+- type: entity
+  parent: BaseItem
+  id: CFTestResultTagTool
+  name: test craft result (tag tool)
+  description: Результат крафта для проверки CFTagRequirement.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper
+  - type: Item
+    size: Small
+
+# Результат для комбинированного теста CFTagRequirement + ресурсы
+- type: entity
+  parent: BaseItem
+  id: CFTestResultTagPlusResources
+  name: test craft result (tag + resources)
+  description: Результат крафта для проверки CFTagRequirement вместе с ресурсами.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: envelope_closed
+  - type: Item
+    size: Small
+
+# ----------------------------------------------------------------------------
+# РЕЦЕПТЫ С CFTagRequirement
+# ----------------------------------------------------------------------------
+
+# Рецепт: требует любой предмет с тегом Pen (любая ручка)
+- type: CFCraftingRecipe
+  id: CFTestRecipeTagPen
+  name: cf-recipe-test-tag-pen
+  category: CFCatTestTools
+  result: CFTestResultTagTool
+  time: 1
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 2
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+
+# Рецепт: требует любой предмет с тегом Write (включает ручки, маркеры и т.д.)
+- type: CFCraftingRecipe
+  id: CFTestRecipeTagWrite
+  name: cf-recipe-test-tag-write
+  category: CFCatTestTools
+  result: CFTestResultTagTool
+  time: 1
+  requirements:
+    - !type:CFStackResource
+      stack: Glass
+      count: 2
+    - !type:CFTagRequirement
+      tag: Write
+      iconPrototype: Pen
+
+# Рецепт: требует несколько инструментов по тегам
+- type: CFCraftingRecipe
+  id: CFTestRecipeMultiTag
+  name: cf-recipe-test-multi-tag
+  category: CFCatTestTools
+  result: CFTestResultTagPlusResources
+  time: 2
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 3
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+    - !type:CFTagRequirement
+      tag: Screwdriver
+      iconPrototype: Screwdriver
+
+# Рецепт: комбинация CFTagRequirement и CFToolRequirement
+- type: CFCraftingRecipe
+  id: CFTestRecipeTagPlusTool
+  name: cf-recipe-test-tag-plus-tool
+  category: CFCatTestTools
+  result: CFTestResultTagPlusResources
+  time: 2
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 2
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+      allowDerived: true
+
+# ----------------------------------------------------------------------------
+# ЧЕРТЕЖИ ДЛЯ РЕЦЕПТОВ С CFTagRequirement
+# ----------------------------------------------------------------------------
+
+# Чертёж для теста с тегом Pen
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintTagPen
+  name: blueprint - tag pen test
+  description: Чертёж для проверки CFTagRequirement с тегом Pen. Любая ручка подойдёт.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeTagPen
+
+# Чертёж для теста с тегом Write
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintTagWrite
+  name: blueprint - tag write test
+  description: Чертёж для проверки CFTagRequirement с тегом Write.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeTagWrite
+
+# Чертёж для теста с несколькими тегами
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintMultiTag
+  name: blueprint - multi tag test
+  description: Чертёж для проверки нескольких CFTagRequirement.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeMultiTag
+
+# Чертёж для комбинированного теста
+- type: entity
+  parent: CFBlueprintBase
+  id: CFTestBlueprintTagPlusTool
+  name: blueprint - tag plus tool test
+  description: Чертёж для проверки комбинации CFTagRequirement и CFToolRequirement.
+  components:
+  - type: CFBlueprint
+    blueprint: CFTestRecipeTagPlusTool
+
+# ============================================================================
+# КОНЕЦ ФАЙЛА
+# ============================================================================
+# Инструкция по тестированию:
+#
+# 1. Заспавнить CFTestCraftingSpawner через админ-меню
+# 2. Открыть CFTestWorkbench
+# 3. Положить соответствующий чертёж в слот рецептов
+# 4. Положить необходимые материалы/инструменты в хранилище
+# 5. Выбрать рецепт и нажать "Craft"
+# 6. Проверить результат и побочные эффекты
+#
+# Каждый рецепт тестирует конкретную функциональность, описанную в комментариях.
+# ============================================================================

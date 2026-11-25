@@ -1,6 +1,6 @@
 - type: entity
   save: false
-  parent: RMCBaseMobSpeciesOrganic
+  parent: [RMCBaseMobSpeciesOrganic, CFSpecialMixin]
   id: CMMobHuman
   name: Urist C.M. McHands
   suffix: RMC14

@@ -1,0 +1,37 @@
+# CF Faction Terminal
+# Interactive terminal for viewing faction reputation data
+
+- type: entity
+  id: CFFactionTerminal
+  name: faction terminal
+  description: A terminal for viewing faction member standings and diplomatic relations.
+  placement:
+    mode: SnapgridCenter
+  components:
+    - type: Sprite
+      sprite: Structures/Machines/computers.rsi  # Placeholder - replace with Vault-Tec terminal sprite
+      state: computer
+    - type: Transform
+      anchored: true
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.4,-0.4,0.4,0.4"
+          density: 190
+          mask:
+            - MachineMask
+          layer:
+            - MachineLayer
+    - type: CFFactionTerminal
+    - type: UserInterface
+      interfaces:
+        enum.CFFactionTerminalUiKey.Key:
+          type: CFFactionTerminalBui
+    - type: ActivatableUI
+      key: enum.CFFactionTerminalUiKey.Key
+    - type: Clickable
+    - type: InteractionOutline

@@ -1,0 +1,214 @@
+<controls:DefaultWindow
+    xmlns="https://spacestation14.io"
+    xmlns:ui="clr-namespace:Content.Client._Forge.Factions.UI"
+    xmlns:controls="clr-namespace:Robust.Client.UserInterface.CustomControls;assembly=Robust.Client"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    Title="{Loc cf-faction-terminal-title}"
+    MinSize="700 550"
+    SetSize="700 550">
+    <PanelContainer>
+        <PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat
+                BorderColor="#4A7A4A"
+                BorderThickness="2"
+                BackgroundColor="#1A1A1A" />
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Vertical" Margin="10" VerticalExpand="True">
+            <!-- Terminal Header -->
+            <PanelContainer HorizontalExpand="True" Margin="0 0 0 4">
+                <PanelContainer.PanelOverride>
+                    <graphics:StyleBoxFlat
+                        BackgroundColor="#1F2A1F"
+                        BorderColor="#4A7A4A"
+                        BorderThickness="2" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Horizontal" Margin="12 8" HorizontalExpand="True">
+                    <Label Text="║ " StyleClasses="monospace" Modulate="#4A7A4A" />
+                    <Label Name="FactionNameLabel" Access="Public"
+                           StyleClasses="monospace"
+                           Modulate="#66AA66"
+                           Text="FACTION TERMINAL" />
+                    <Control HorizontalExpand="True" />
+                    <Label Name="MemberCountLabel" Access="Public"
+                           StyleClasses="monospace"
+                           Text="" />
+                    <Label Text=" ║" StyleClasses="monospace" Modulate="#4A7A4A" />
+                </BoxContainer>
+            </PanelContainer>
+
+            <!-- Tab Bar -->
+            <PanelContainer HorizontalExpand="True" Margin="0 4 0 8">
+                <PanelContainer.PanelOverride>
+                    <graphics:StyleBoxFlat
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#3A5A3A"
+                        BorderThickness="0 0 0 2" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Horizontal" Margin="0 0" HorizontalAlignment="Center">
+                    <!-- MEMBERS Tab -->
+                    <PanelContainer Name="MembersTabPanel" Access="Public" Margin="0 0 4 0">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat
+                                BackgroundColor="#2A3A2A"
+                                BorderColor="#66AA66"
+                                BorderThickness="2 2 2 0" />
+                        </PanelContainer.PanelOverride>
+                        <Button Name="MembersTabButton" Access="Public"
+                                Text="{Loc cf-faction-terminal-tab-members}"
+                                StyleClasses="OpenBoth"
+                                MinWidth="140"
+                                Margin="8 6 8 4" />
+                    </PanelContainer>
+
+                    <!-- RELATIONS Tab -->
+                    <PanelContainer Name="RelationsTabPanel" Access="Public" Margin="4 0 4 0">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat
+                                BackgroundColor="#1A1A1A"
+                                BorderColor="#3A5A3A"
+                                BorderThickness="1 1 1 0" />
+                        </PanelContainer.PanelOverride>
+                        <Button Name="RelationsTabButton" Access="Public"
+                                Text="{Loc cf-faction-terminal-tab-relations}"
+                                StyleClasses="OpenBoth"
+                                MinWidth="140"
+                                Margin="8 6 8 4" />
+                    </PanelContainer>
+
+                    <!-- SQUADS Tab -->
+                    <PanelContainer Name="SquadsTabPanel" Access="Public" Margin="0 0 0 0">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat
+                                BackgroundColor="#1A1A1A"
+                                BorderColor="#3A5A3A"
+                                BorderThickness="1 1 1 0" />
+                        </PanelContainer.PanelOverride>
+                        <Button Name="SquadsTabButton" Access="Public"
+                                Text="{Loc cf-faction-terminal-tab-squads}"
+                                StyleClasses="OpenBoth"
+                                MinWidth="140"
+                                Margin="8 6 8 4" />
+                    </PanelContainer>
+                </BoxContainer>
+            </PanelContainer>
+
+            <!-- No Faction Message (hidden by default) -->
+            <PanelContainer Name="NoFactionPanel" Access="Public" Visible="False" HorizontalExpand="True" VerticalExpand="True">
+                <PanelContainer.PanelOverride>
+                    <graphics:StyleBoxFlat
+                        BackgroundColor="#1F2A1F"
+                        BorderColor="#4A7A4A"
+                        BorderThickness="2" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Label Text="{Loc cf-faction-terminal-no-faction}"
+                           StyleClasses="monospace"
+                           Modulate="#AA6644"
+                           HorizontalAlignment="Center" />
+                </BoxContainer>
+            </PanelContainer>
+
+            <!-- MEMBERS Page -->
+            <Control Name="MembersPage" Access="Public" VerticalExpand="True">
+                <PanelContainer HorizontalExpand="True" VerticalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#1F2A1F"
+                            BorderColor="#4A7A4A"
+                            BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                        <!-- Section Header -->
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                            <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Label Text=" FACTION MEMBERS "
+                                   StyleClasses="monospace"
+                                   Modulate="#66AA66" />
+                            <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Control HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <!-- Members List -->
+                        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 6 0 0">
+                            <BoxContainer Name="MembersContainer" Access="Public"
+                                           Orientation="Vertical"
+                                           SeparationOverride="4" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </Control>
+
+            <!-- RELATIONS Page -->
+            <Control Name="RelationsPage" Access="Public" Visible="False" VerticalExpand="True">
+                <PanelContainer HorizontalExpand="True" VerticalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#1F2A1F"
+                            BorderColor="#4A7A4A"
+                            BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                        <!-- Section Header -->
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                            <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Label Text=" FACTION RELATIONS "
+                                   StyleClasses="monospace"
+                                   Modulate="#66AA66" />
+                            <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Control HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <!-- Relations List -->
+                        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 6 0 0">
+                            <BoxContainer Name="RelationsContainer" Access="Public"
+                                           Orientation="Vertical"
+                                           SeparationOverride="4" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </Control>
+
+            <!-- SQUADS Page -->
+            <Control Name="SquadsPage" Access="Public" Visible="False" VerticalExpand="True">
+                <PanelContainer HorizontalExpand="True" VerticalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#1F2A1F"
+                            BorderColor="#4A7A4A"
+                            BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                        <!-- Section Header -->
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                            <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Label Text=" SQUADS "
+                                   StyleClasses="monospace"
+                                   Modulate="#66AA66" />
+                            <Label Text="══════════════════════════════════════"
+                                   StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Control HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <!-- Squads List -->
+                        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 6 0 0">
+                            <BoxContainer Name="SquadsContainer" Access="Public"
+                                           Orientation="Vertical"
+                                           SeparationOverride="8" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </Control>
+
+            <!-- Footer -->
+            <BoxContainer Orientation="Horizontal" Margin="0 8 0 0" HorizontalExpand="True">
+                <Control HorizontalExpand="True" />
+                <Label Text="[ " StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                <Button Name="TerminalCloseButton" Access="Public"
+                        Text="CLOSE"
+                        StyleClasses="OpenBoth"
+                        MinWidth="100" />
+                <Label Text=" ]" StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</controls:DefaultWindow>

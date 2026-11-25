@@ -1,0 +1,173 @@
+# =============================================================================
+# CF Metal Shavings and Smeltable Items
+# =============================================================================
+# Items that can be smelted in the furnace to extract metal reagents.
+# Each item has CFSmeltableComponent and contains metal reagents in solution.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Base Shavings (Abstract)
+# -----------------------------------------------------------------------------
+- type: entity
+  abstract: true
+  id: CFShavingsBase
+  parent: BaseItem
+  description: Metal shavings that can be smelted in a furnace.
+  components:
+  - type: CFSmeltable
+    solutionName: reagent
+    consumeOnSmelt: true
+    recoveryRate: 1.0
+  - type: Tag
+    tags:
+    - CFSmeltable
+  - type: Item
+    size: Small
+  - type: Stack
+    count: 1
+
+# -----------------------------------------------------------------------------
+# Gold Shavings (Uses FalloutAurum with meltingPoint)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFShavingsBase
+  id: CFShavingsGold
+  name: gold shavings
+  description: Fine gold shavings from recycled items. Can be smelted into ingots.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: gold
+  - type: Stack
+    stackType: CFShavingsGold
+  - type: SolutionContainerManager
+    solutions:
+      reagent:
+        maxVol: 20
+        reagents:
+        - ReagentId: FalloutAurum
+          Quantity: 10
+
+# Small gold shavings (5 units)
+- type: entity
+  parent: CFShavingsGold
+  id: CFShavingsGoldSmall
+  name: small gold shavings
+  suffix: Small, 5u
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      reagent:
+        maxVol: 10
+        reagents:
+        - ReagentId: FalloutAurum
+          Quantity: 5
+
+# Large gold shavings (20 units)
+- type: entity
+  parent: CFShavingsGold
+  id: CFShavingsGoldLarge
+  name: large gold shavings
+  suffix: Large, 20u
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      reagent:
+        maxVol: 30
+        reagents:
+        - ReagentId: FalloutAurum
+          Quantity: 20
+
+# -----------------------------------------------------------------------------
+# Iron Shavings (Uses RMCIron - note: may not have meltingPoint)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFShavingsBase
+  id: CFShavingsIron
+  name: iron shavings
+  description: Rusty iron shavings. Can be smelted and purified in a furnace.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: iron
+  - type: Stack
+    stackType: CFShavingsIron
+  - type: SolutionContainerManager
+    solutions:
+      reagent:
+        maxVol: 20
+        reagents:
+        - ReagentId: RMCIron
+          Quantity: 10
+
+# -----------------------------------------------------------------------------
+# Copper Shavings
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFShavingsBase
+  id: CFShavingsCopper
+  name: copper shavings
+  description: Bright copper shavings. Can be smelted and alloyed.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: gold
+  - type: Stack
+    stackType: CFShavingsCopper
+  - type: SolutionContainerManager
+    solutions:
+      reagent:
+        maxVol: 20
+        reagents:
+        - ReagentId: RMCCopper
+          Quantity: 10
+
+# -----------------------------------------------------------------------------
+# Aluminum Shavings
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFShavingsBase
+  id: CFShavingsAluminum
+  name: aluminum shavings
+  description: Lightweight aluminum shavings. Easy to smelt.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: silver
+  - type: Stack
+    stackType: CFShavingsAluminum
+  - type: SolutionContainerManager
+    solutions:
+      reagent:
+        maxVol: 20
+        reagents:
+        - ReagentId: RMCAluminum
+          Quantity: 10
+
+# -----------------------------------------------------------------------------
+# Mixed Shavings (Multiple reagents for alloy testing)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFShavingsBase
+  id: CFShavingsMixed
+  name: mixed metal shavings
+  description: A mixture of different metal shavings. Composition unknown.
+  suffix: Test, Mixed
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: iron
+  - type: Stack
+    stackType: CFShavingsMixed
+  - type: SolutionContainerManager
+    solutions:
+      reagent:
+        maxVol: 50
+        reagents:
+        - ReagentId: RMCIron
+          Quantity: 10
+        - ReagentId: RMCCopper
+          Quantity: 10
+        - ReagentId: FalloutAurum
+          Quantity: 5
+

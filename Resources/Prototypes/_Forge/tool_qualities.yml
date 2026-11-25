@@ -1,0 +1,14 @@
+# Forge-specific tool qualities
+
+- type: tool
+  id: Lockpicking
+  name: tool-quality-lockpicking-name
+  toolName: tool-quality-lockpicking-tool-name
+  spawn: CFLockpick
+
+- type: tool
+  id: CFPowerArmorKey
+  name: tool-quality-power-armor-key-name
+  toolName: tool-quality-power-armor-key-tool-name
+  spawn: CFPowerArmorMaintenanceKey
+  icon: { sprite: Objects/Tools/wrench.rsi, state: icon }

@@ -1,0 +1,133 @@
+# =============================================================================
+# CF Smelting Recipes
+# =============================================================================
+# Recipes for casting items from molten metal in the smelting furnace.
+# Reagents must be in molten state (temp >= meltingPoint) to cast.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Smelting Categories
+# -----------------------------------------------------------------------------
+- type: CFRecipeCategory
+  id: CFCatSmeltingIngots
+  name: cf-cat-smelting-ingots
+  priority: 100
+
+- type: CFRecipeCategory
+  id: CFCatSmeltingAlloys
+  name: cf-cat-smelting-alloys
+  priority: 90
+
+- type: CFRecipeCategory
+  id: CFCatSmeltingParts
+  name: cf-cat-smelting-parts
+  priority: 80
+
+- type: CFRecipeCategory
+  id: CFCatSmeltingTest
+  name: cf-cat-smelting-test
+  priority: 10
+
+# -----------------------------------------------------------------------------
+# Ingot Recipes
+# -----------------------------------------------------------------------------
+
+# Gold Ingot (10 units of aurum)
+- type: CFSmeltingRecipe
+  id: CFRecipeGoldIngot
+  name: cf-recipe-gold-ingot
+  description: cf-recipe-gold-ingot-desc
+  category: CFCatSmeltingIngots
+  priority: 100
+  reagents:
+  - reagent: FalloutAurum
+    amount: 10
+  result: FalloutIngotAurum1
+  resultCount: 1
+
+# Small Gold Nugget (5 units)
+- type: CFSmeltingRecipe
+  id: CFRecipeGoldNugget
+  name: cf-recipe-gold-nugget
+  description: cf-recipe-gold-nugget-desc
+  category: CFCatSmeltingIngots
+  priority: 99
+  reagents:
+  - reagent: FalloutAurum
+    amount: 5
+  result: FalloutIngotAurum1
+  resultCount: 1
+  castTime: 2.0
+
+# -----------------------------------------------------------------------------
+# Test Recipes (For testing the system)
+# -----------------------------------------------------------------------------
+
+# Test: Iron bar (10 units)
+- type: CFSmeltingRecipe
+  id: CFRecipeTestIronBar
+  name: cf-recipe-test-iron-bar
+  description: cf-recipe-test-iron-bar-desc
+  category: CFCatSmeltingTest
+  priority: 50
+  reagents:
+  - reagent: RMCIron
+    amount: 10
+  result: SheetSteel1
+  resultCount: 1
+
+# Test: Copper bar (10 units)
+- type: CFSmeltingRecipe
+  id: CFRecipeTestCopperBar
+  name: cf-recipe-test-copper-bar
+  description: cf-recipe-test-copper-bar-desc
+  category: CFCatSmeltingTest
+  priority: 49
+  reagents:
+  - reagent: RMCCopper
+    amount: 10
+  result: SheetSteel1
+  resultCount: 1
+
+# Test: Aluminum bar (10 units)
+- type: CFSmeltingRecipe
+  id: CFRecipeTestAluminumBar
+  name: cf-recipe-test-aluminum-bar
+  description: cf-recipe-test-aluminum-bar-desc
+  category: CFCatSmeltingTest
+  priority: 48
+  reagents:
+  - reagent: RMCAluminum
+    amount: 10
+  result: SheetSteel1
+  resultCount: 1
+
+# Test: Bronze alloy (5 copper + 5 iron = simulated bronze)
+- type: CFSmeltingRecipe
+  id: CFRecipeTestBronze
+  name: cf-recipe-test-bronze
+  description: cf-recipe-test-bronze-desc
+  category: CFCatSmeltingAlloys
+  priority: 80
+  reagents:
+  - reagent: RMCCopper
+    amount: 5
+  - reagent: RMCIron
+    amount: 5
+  result: SheetSteel1
+  resultCount: 2
+  castTime: 4.0
+
+# Test: Multi-metal coin (small amounts of everything)
+- type: CFSmeltingRecipe
+  id: CFRecipeTestCoin
+  name: cf-recipe-test-coin
+  description: cf-recipe-test-coin-desc
+  category: CFCatSmeltingTest
+  priority: 10
+  reagents:
+  - reagent: FalloutAurum
+    amount: 2
+  result: SpaceCash100
+  resultCount: 1
+  castTime: 1.5

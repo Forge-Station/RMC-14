@@ -1,0 +1,24 @@
+# S.P.E.C.I.A.L. Character Stats System - Component Mixin
+# Add CFSpecialMixin to parent list of any mob that should have SPECIAL stats.
+#
+# IMPORTANT: The CFSpecialBui interface must be registered separately in the
+# base mob's UserInterface component (base.yml) to ensure proper merge.
+# This mixin only adds the CFSpecial component - the UI is registered there.
+
+- type: entity
+  abstract: true
+  id: CFSpecialMixin
+  description: Adds SPECIAL character stats to a mob entity.
+  components:
+  - type: CFSpecial
+    actionId: CFActionOpenSpecial
+    minStatValue: 1
+    maxStatValue: 10
+    totalPoints: 40
+  - type: CFExperience
+    progressionId: CFDefaultProgression
+  - type: CFExperienceValue
+    baseXP: 50
+    level: 1
+
+

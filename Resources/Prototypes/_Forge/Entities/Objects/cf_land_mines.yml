@@ -1,0 +1,36 @@
+# Forge land mines with perception-based detection
+# These mines are invisible to CFSpecial players beyond their Perception-based detection range
+# Detection range = Perception value in tiles (PER 1 = 1 tile, PER 10 = 10 tiles)
+
+# Explosive mines
+- type: entity
+  parent: [LandMineExplosiveUnarmed, CFPerceptionDetectableMixin]
+  id: CFLandMineExplosiveUnarmed
+  name: explosive mine
+
+- type: entity
+  parent: [LandMineExplosive, CFPerceptionDetectableMixin]
+  id: CFLandMineExplosive
+  suffix: armed
+
+# Kick mines
+- type: entity
+  parent: [LandMineKickUnarmed, CFPerceptionDetectableMixin]
+  id: CFLandMineKickUnarmed
+  name: kick mine
+
+- type: entity
+  parent: [LandMineKick, CFPerceptionDetectableMixin]
+  id: CFLandMineKick
+  suffix: armed
+
+# Modular mines
+- type: entity
+  parent: [LandMineModularUnarmed, CFPerceptionDetectableMixin]
+  id: CFLandMineModularUnarmed
+  name: modular mine
+
+- type: entity
+  parent: [LandMineModular, CFPerceptionDetectableMixin]
+  id: CFLandMineModular
+  suffix: armed

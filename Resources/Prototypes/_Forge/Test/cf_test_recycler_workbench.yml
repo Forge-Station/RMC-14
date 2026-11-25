@@ -1,0 +1,291 @@
+# =============================================================================
+# CF Recycler Workbench Test Prototypes
+# =============================================================================
+# This file contains test entities for the Recycler Workbench system.
+# Use CFTestRecyclerSpawner to spawn all test items at once.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Test Recycler Workbenches
+# -----------------------------------------------------------------------------
+
+- type: entity
+  id: CFTestRecyclerWorkbench
+  name: Test Recycler Workbench
+  description: A recycler workbench for testing. Fast recycling speed.
+  parent: BaseStructure
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/recycling.rsi
+    layers:
+    - state: grinder-o0
+  - type: CFRecyclerWorkbench
+    baseTimePerItem: 0.2
+    baseFixedTime: 0.5
+    maxRecycleTime: 5.0
+    recycleSpeed: 2.0
+    recycleSound:
+      path: /Audio/Machines/machine_switch.ogg
+  - type: ActivatableUI
+    key: enum.CFRecyclerWorkbenchUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CFRecyclerWorkbenchUiKey.Key:
+        type: CFRecyclerWorkbenchBui
+  - type: ContainerContainer
+    containers:
+      cf_recycler_input: !type:Container
+      cf_recycler_output: !type:Container
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  id: CFTestRecyclerWorkbenchSlow
+  name: Test Recycler Workbench (Slow)
+  description: A slow recycler workbench for testing DoAfter cancellation.
+  parent: CFTestRecyclerWorkbench
+  components:
+  - type: CFRecyclerWorkbench
+    baseTimePerItem: 2.0
+    baseFixedTime: 3.0
+    maxRecycleTime: 30.0
+    recycleSpeed: 0.5
+
+# -----------------------------------------------------------------------------
+# Test Recyclable Items - Basic Resources
+# -----------------------------------------------------------------------------
+
+- type: entity
+  id: CFTestRecyclableScrapMetal
+  name: Test Scrap Metal
+  description: A piece of scrap metal for recycling tests. Yields steel.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi
+    state: steel
+  - type: CFRecyclable
+    outputs:
+    - protoId: SheetSteel1
+      count: 2
+      chance: 1.0
+
+- type: entity
+  id: CFTestRecyclableScrapPlastic
+  name: Test Scrap Plastic
+  description: A piece of scrap plastic for recycling tests. Yields plastic.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/other.rsi
+    state: plastic
+  - type: CFRecyclable
+    outputs:
+    - protoId: SheetPlastic1
+      count: 1
+      chance: 1.0
+
+- type: entity
+  id: CFTestRecyclableScrapGlass
+  name: Test Scrap Glass
+  description: A piece of scrap glass for recycling tests. Yields glass.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/glass.rsi
+    state: glass
+  - type: CFRecyclable
+    outputs:
+    - protoId: SheetGlass1
+      count: 1
+      chance: 1.0
+
+# -----------------------------------------------------------------------------
+# Test Recyclable Items - Multiple Outputs
+# -----------------------------------------------------------------------------
+
+- type: entity
+  id: CFTestRecyclableMultiOutput
+  name: Test Multi-Output Item
+  description: Yields multiple different resources when recycled.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: id_mod
+  - type: CFRecyclable
+    outputs:
+    - protoId: SheetSteel1
+      count: 2
+      chance: 1.0
+    - protoId: SheetPlastic1
+      count: 1
+      chance: 1.0
+    - protoId: SheetGlass1
+      count: 1
+      chance: 0.5
+
+- type: entity
+  id: CFTestRecyclableComplex
+  name: Test Complex Item
+  description: A complex item with many outputs and varying chances.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard
+  - type: CFRecyclable
+    outputs:
+    - protoId: SheetSteel1
+      count: 3
+      chance: 1.0
+    - protoId: SheetPlastic1
+      count: 2
+      chance: 0.8
+    - protoId: SheetGlass1
+      count: 2
+      chance: 0.6
+    - protoId: CableApcStack1
+      count: 5
+      chance: 0.4
+
+# -----------------------------------------------------------------------------
+# Test Recyclable Items - Chance-based Outputs
+# -----------------------------------------------------------------------------
+
+- type: entity
+  id: CFTestRecyclableGuaranteed
+  name: Test Guaranteed Item
+  description: 100% chance to get all outputs.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi
+    state: steel_2
+  - type: CFRecyclable
+    outputs:
+    - protoId: SheetSteel1
+      count: 5
+      chance: 1.0
+
+- type: entity
+  id: CFTestRecyclableLowChance
+  name: Test Low Chance Item
+  description: 25% chance per unit. Use for probability testing.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    state: icon
+  - type: CFRecyclable
+    outputs:
+    - protoId: SheetGlass1
+      count: 4
+      chance: 0.25
+
+- type: entity
+  id: CFTestRecyclableZeroChance
+  name: Test Zero Chance Item
+  description: 0% chance - should never produce output.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    state: flare_spent
+  - type: CFRecyclable
+    outputs:
+    - protoId: SheetSteel1
+      count: 10
+      chance: 0.0
+
+# -----------------------------------------------------------------------------
+# Test Recyclable Stacks
+# -----------------------------------------------------------------------------
+
+- type: entity
+  id: CFTestRecyclableStack
+  name: Test Recyclable Stack
+  description: A stackable recyclable item. Stack count multiplies output.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi
+    state: steel
+  - type: Stack
+    stackType: TestRecyclableStack
+    count: 5
+    maxCount: 30
+  - type: CFRecyclable
+    outputs:
+    - protoId: SheetSteel1
+      count: 1
+      chance: 1.0
+
+- type: stack
+  id: TestRecyclableStack
+  name: test recyclable stack
+  spawn: CFTestRecyclableStack
+
+# -----------------------------------------------------------------------------
+# Test Non-Recyclable Items (Negative Tests)
+# -----------------------------------------------------------------------------
+
+- type: entity
+  id: CFTestNotRecyclable
+  name: Test Not Recyclable
+  description: An item without CFRecyclableComponent. Cannot be recycled.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/other.rsi
+    state: paper
+  # Note: No CFRecyclable component - should be rejected by recycler
+
+# -----------------------------------------------------------------------------
+# Test Spawner
+# -----------------------------------------------------------------------------
+
+- type: entity
+  id: CFTestRecyclerSpawner
+  name: CF Test Recycler Spawner
+  description: Spawns all test items for Recycler Workbench testing.
+  suffix: TEST SPAWNER
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: pink
+  - type: EntityTableSpawner
+    table: !type:AllSelector
+      children:
+        # Recycler workbenches
+        - id: CFTestRecyclerWorkbench
+        - id: CFTestRecyclerWorkbenchSlow
+        # Basic recyclables
+        - id: CFTestRecyclableScrapMetal
+        - id: CFTestRecyclableScrapPlastic
+        - id: CFTestRecyclableScrapGlass
+        # Multi-output items
+        - id: CFTestRecyclableMultiOutput
+        - id: CFTestRecyclableComplex
+        # Chance-based items
+        - id: CFTestRecyclableGuaranteed
+        - id: CFTestRecyclableLowChance
+        - id: CFTestRecyclableZeroChance
+        # Stacks (spawn multiple for testing)
+        - id: CFTestRecyclableStack
+        - id: CFTestRecyclableStack
+        - id: CFTestRecyclableStack
+        # Non-recyclable (negative test)
+        - id: CFTestNotRecyclable

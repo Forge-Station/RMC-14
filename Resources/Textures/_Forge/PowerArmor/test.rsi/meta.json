@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprites for testing",
+  "size": {
+    "x": 32,
+    "y": 48
+  },
+  "states": [
+    {
+      "name": "patest-closed",
+      "directions": 4
+    },
+    {
+      "name": "patest-closed-helmetoff",
+      "directions": 4
+    },
+    {
+      "name": "patest-lighton",
+      "directions": 4
+    },
+    {
+      "name": "patest-open",
+      "directions": 4
+    },
+    {
+      "name": "patest-open-helmetoff",
+      "directions": 4
+    },
+    {
+      "name": "patest-destroyed",
+      "directions": 4
+    }
+  ]
+}

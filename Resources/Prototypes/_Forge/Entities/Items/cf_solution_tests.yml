@@ -1,0 +1,93 @@
+# CF crafting solution/purity test items (для ручного тестирования CFSolutionResource)
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: CFSolutionTestBottlePure
+  # Чистый этанол: проходит любые требования, включая высокую Purity
+  name: cf test ethanol bottle (pure)
+  description: A test bottle with only ethanol for crafting purity checks.
+  components:
+  - type: Label
+    currentLabel: reagent-name-ethanol
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Ethanol
+          Quantity: 20
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: CFSolutionTestBottleDiluted
+  # Разведённый этанол: ~33% концентрации, должен проваливать Purity >= 0.5
+  name: cf test ethanol bottle (diluted)
+  description: A test bottle with ethanol diluted by water for crafting purity checks.
+  components:
+  - type: Label
+    currentLabel: reagent-name-ethanol
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Ethanol
+          Quantity: 10
+        - ReagentId: Water
+          Quantity: 20
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: CFSolutionTestBottleMixed
+  # Смешанный этанол + вода + следовые металлы: тоже ~33% концентрации
+  name: cf test ethanol bottle (mixed metals)
+  description: A test bottle with ethanol, water, and trace metals for crafting purity checks.
+  components:
+  - type: Label
+    currentLabel: reagent-name-ethanol
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 40
+        reagents:
+        - ReagentId: Ethanol
+          Quantity: 10
+        - ReagentId: Water
+          Quantity: 20
+        - ReagentId: Gold
+          Quantity: 0.271
+        - ReagentId: Uranium
+          Quantity: 0.005
+
+- type: entity
+  parent: BaseItem
+  id: CFCraftSolutionResultAny
+  # Результат для рецепта без учёта Purity
+  name: cf solvent tester
+  description: A test result for crafting that accepts any purity of ethanol.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper
+
+- type: entity
+  parent: BaseItem
+  id: CFCraftSolutionResultMedium
+  # Результат для рецепта с Purity 0.5
+  name: cf concentrated tester
+  description: A test result for crafting that needs moderately pure ethanol.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper_receipt
+
+- type: entity
+  parent: BaseItem
+  id: CFCraftSolutionResultHigh
+  # Результат для рецепта с Purity 0.8
+  name: cf pure tester
+  description: A test result for crafting that needs high-purity ethanol.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: paper_plane

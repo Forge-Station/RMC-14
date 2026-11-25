@@ -1,0 +1,146 @@
+# Lockpick tools for SPECIAL-based locks
+# Used with Agility stat for lockpicking crates
+# Hybrid approach: Tool quality for compatibility + CFLockpick for Fallout features
+#
+# Chance fields (all luck-modified):
+# - failChance: Chance for attempt to fail (lock stays locked, pick survives)
+# - breakChance: Base chance to break during process (aborts attempt)
+# - breakChanceOnSuccess: Additional break chance on successful pick
+# - breakChanceOnFail: Additional break chance on failed pick
+
+# Base lockpick - standard durability, low risk
+- type: entity
+  name: lockpick
+  parent: BaseItem
+  id: CFLockpick
+  description: A set of lock picks for bypassing mechanical locks. Essential for any wasteland scavenger.
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Tools/lockpick.rsi
+    state: icon
+  - type: Item
+    sprite: _Forge/Objects/Tools/lockpick.rsi
+    size: Tiny
+  - type: Tool
+    qualities:
+      - Lockpicking
+    useSound:
+      path: /Audio/Items/screwdriver2.ogg
+  - type: CFLockpick
+    durability: 100
+    maxDurability: 100
+    durabilityPerUse: 10
+    failChance: 0.1
+    breakChance: 0.0
+    breakChanceOnSuccess: 0.0
+    breakChanceOnFail: 0.05
+    agilityBonus: 0
+    speedMultiplier: 1.0
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 25
+  - type: StaticPrice
+    price: 50
+
+# Bobby pin - single use, high fail/break chance (Fallout style)
+- type: entity
+  name: bobby pin
+  parent: BaseItem
+  id: CFBobbyPin
+  description: A simple bobby pin. Fragile but cheap. Classic wasteland lockpicking tool.
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Tools/lockpick.rsi
+    state: icon
+  - type: Item
+    sprite: _Forge/Objects/Tools/lockpick.rsi
+    size: Tiny
+  - type: Tool
+    qualities:
+      - Lockpicking
+    useSound:
+      path: /Audio/Items/screwdriver2.ogg
+  - type: CFLockpick
+    durability: 1
+    maxDurability: 1
+    durabilityPerUse: 1
+    failChance: 0.3
+    breakChance: 0.1
+    breakChanceOnSuccess: 0.2
+    breakChanceOnFail: 0.5
+    agilityBonus: -1
+    speedMultiplier: 0.8
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 5
+  - type: StaticPrice
+    price: 5
+
+# Master lockpick - high durability, agility bonus, reliable
+- type: entity
+  name: master lockpick
+  parent: BaseItem
+  id: CFMasterLockpick
+  description: A professional-grade lockpick set. Durable and precise, making even difficult locks manageable.
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Tools/lockpick.rsi
+    state: icon
+  - type: Item
+    sprite: _Forge/Objects/Tools/lockpick.rsi
+    size: Tiny
+  - type: Tool
+    qualities:
+      - Lockpicking
+    useSound:
+      path: /Audio/Items/screwdriver2.ogg
+  - type: CFLockpick
+    durability: 200
+    maxDurability: 200
+    durabilityPerUse: 5
+    failChance: 0.0
+    breakChance: 0.0
+    breakChanceOnSuccess: 0.0
+    breakChanceOnFail: 0.0
+    agilityBonus: 2
+    speedMultiplier: 1.5
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+  - type: StaticPrice
+    price: 200
+
+# Electronic lockpick - unbreakable, fast, high agility bonus
+- type: entity
+  name: electronic lockpick
+  parent: BaseItem
+  id: CFElectronicLockpick
+  description: A high-tech electronic lockpick. Never breaks and makes quick work of any mechanical lock.
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Tools/lockpick.rsi
+    state: icon
+  - type: Item
+    sprite: _Forge/Objects/Tools/lockpick.rsi
+    size: Small
+  - type: Tool
+    qualities:
+      - Lockpicking
+    useSound:
+      path: /Audio/Items/screwdriver2.ogg
+  - type: CFLockpick
+    durability: 0
+    maxDurability: 0
+    durabilityPerUse: 0
+    failChance: 0.0
+    breakChance: 0.0
+    breakChanceOnSuccess: 0.0
+    breakChanceOnFail: 0.0
+    agilityBonus: 3
+    speedMultiplier: 2.0
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 50
+      Plastic: 50
+  - type: StaticPrice
+    price: 500

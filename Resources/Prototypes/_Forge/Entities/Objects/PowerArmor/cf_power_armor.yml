@@ -1,0 +1,148 @@
+- type: entity
+  id: CFPowerArmorBase
+  abstract: true
+  name: power armor
+  description: A mechanized suit of armor with integrated power systems and weapon mounts.
+  components:
+  - type: CFPowerArmor
+    fullPowerSpeedMultiplier: 1.0
+    emptyPowerSpeedMultiplier: 0.0
+    speedDegradeThreshold: 0.25
+    idleEnergyDrain: 1.0
+    movementEnergyDrain: 0.5
+  - type: DoAfter
+  # Mind transfer: armor becomes the player's body
+  - type: MindContainer
+  # Hands for the armor - player can pick up and use items
+  - type: GiveHands
+    hands:
+    - name: Right Hand
+      location: Right
+    - name: Left Hand
+      location: Left
+  - type: Hands
+    showInHands: true
+  # Inventory slots: backpack + 4 pockets
+  - type: Inventory
+    templateId: CFPowerArmor
+  - type: InventorySlots  # Required for inventory UI
+  # Player control components (from BaseMob)
+  - type: CombatMode  # Hand switching, combat toggle
+  - type: Input
+    context: "human"
+  - type: Actions
+  - type: Alerts
+  - type: Eye
+  - type: ContentEye
+  - type: CameraRecoil
+  - type: Examiner
+  # Flashlight
+  - type: PointLight
+    enabled: false
+    radius: 6
+    offset: "0, 0.5"
+    softness: 3
+    color: "#FFFFEE"
+    netsync: false
+  - type: ComplexInteraction  # Required for normal pickup behavior (vs InteractionActivate)
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: _Forge/PowerArmor/test.rsi
+    layers:
+    - map: [ "enum.CFPowerArmorVisualLayers.Base" ]
+      state: patest-closed
+    - map: [ "enum.CFPowerArmorVisualLayers.Light" ]
+      state: patest-lighton
+      shader: unshaded
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CFPowerArmorVisuals.Open:
+        base:
+          True: { state: patest-open }
+          False: { state: patest-closed }
+      enum.CFPowerArmorVisuals.Broken:
+        base:
+          True: { state: patest-destroyed }
+      enum.CFPowerArmorVisuals.Light:
+        light:
+          True: { visible: true }
+          False: { visible: false }
+  - type: MobMover
+  - type: InputMover
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 4.0
+  - type: Physics
+    bodyType: KinematicController
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.40
+        density: 1000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Pullable  # Allow dragging (Q + LMB) - very heavy due to density 1000
+  # Bare-hands prying for doors (Alt+LMB like Xenos)
+  - type: Prying
+    pryPowered: true    # Can pry powered doors
+    speedModifier: 1.5  # Faster than default (Power Armor is strong)
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:CFPowerArmorDestroyedBehavior
+  - type: MeleeWeapon
+    hidden: true
+    attackRate: 1.0
+    damage:
+      types:
+        Blunt: 35
+    soundHit:
+      collection: MetalThud
+  - type: ContainerContainer
+    containers:
+      cf-power-armor-pilot: !type:ContainerSlot
+      cf-power-armor-battery: !type:ContainerSlot
+      cf-power-armor-modules: !type:Container
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+  - type: FootstepModifier
+    footstepSoundCollection:
+      path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  - type: UserInterface
+    interfaces:
+      enum.CFPowerArmorUiKey.Key:
+        type: CFPowerArmorBoundUserInterface
+
+- type: entity
+  parent: CFPowerArmorBase
+  id: CFPowerArmorTest
+  name: T-45d power armor
+  description: A prototype suit of powered combat armor. This experimental model features integrated servo-motors and a fusion cell power supply.
+  components:
+  - type: Sprite
+    sprite: _Forge/PowerArmor/test.rsi
+  - type: ContainerFill
+    containers:
+      cf-power-armor-battery:
+      - PowerCellHigh
+      back:
+      - CFPowerArmorBackpack

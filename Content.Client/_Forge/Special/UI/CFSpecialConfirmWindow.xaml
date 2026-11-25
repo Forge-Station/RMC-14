@@ -1,0 +1,38 @@
+<ui:CFSpecialConfirmWindow
+    xmlns="https://spacestation14.io"
+    xmlns:ui="clr-namespace:Content.Client._Forge.Special.UI"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    Title="{Loc cf-special-confirm-title}"
+    MinSize="400 140"
+    Resizable="False">
+    <PanelContainer>
+        <PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat
+                BorderColor="#4A7A4A"
+                BorderThickness="2"
+                BackgroundColor="#1A1A1A" />
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Vertical" Margin="16" HorizontalAlignment="Center">
+            <RichTextLabel Name="MessageLabel" Access="Public"
+                           HorizontalAlignment="Center"
+                           Margin="0 0 0 16"
+                           Text="{Loc cf-special-confirm-message}" />
+            <!-- Terminal-style Buttons -->
+            <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center">
+                <Label Text="[ " StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                <Button Name="NoButton" Access="Public"
+                        Text="{Loc cf-special-confirm-no}"
+                        StyleClasses="OpenBoth"
+                        MinWidth="80" />
+                <Label Text=" ]" StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                <Control MinWidth="16" />
+                <Label Text="[ " StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                <Button Name="YesButton" Access="Public"
+                        Text="{Loc cf-special-confirm-yes}"
+                        StyleClasses="OpenBoth"
+                        MinWidth="80" />
+                <Label Text=" ]" StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</ui:CFSpecialConfirmWindow>

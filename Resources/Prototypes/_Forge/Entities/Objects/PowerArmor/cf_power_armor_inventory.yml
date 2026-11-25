@@ -1,0 +1,51 @@
+# Power Armor inventory template
+# Has: back (backpack), 4 pockets
+- type: inventoryTemplate
+  id: CFPowerArmor
+  slots:
+  - name: back
+    slotTexture: back
+    fullTextureName: template_small
+    slotFlags: BACK
+    slotGroup: SecondHotbar
+    stripTime: 6
+    uiWindowPos: 1,0
+    strippingWindowPos: 1,0
+    displayName: Back
+    stripHidden: true  # Hide from strip menu - integrated storage cannot be stripped
+  - name: pocket1
+    slotTexture: pocket
+    fullTextureName: template_small
+    slotFlags: POCKET
+    slotGroup: MainHotbar
+    stripTime: 3
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,1
+    displayName: Pocket 1
+  - name: pocket2
+    slotTexture: pocket
+    fullTextureName: template_small
+    slotFlags: POCKET
+    slotGroup: MainHotbar
+    stripTime: 3
+    uiWindowPos: 1,1
+    strippingWindowPos: 1,1
+    displayName: Pocket 2
+  - name: pocket3
+    slotTexture: pocket
+    fullTextureName: template_small
+    slotFlags: POCKET
+    slotGroup: MainHotbar
+    stripTime: 3
+    uiWindowPos: 2,1
+    strippingWindowPos: 2,0
+    displayName: Pocket 3
+  - name: pocket4
+    slotTexture: pocket
+    fullTextureName: template_small
+    slotFlags: POCKET
+    slotGroup: MainHotbar
+    stripTime: 3
+    uiWindowPos: 3,1
+    strippingWindowPos: 2,1
+    displayName: Pocket 4

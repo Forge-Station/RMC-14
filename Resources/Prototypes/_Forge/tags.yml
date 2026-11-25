@@ -1,0 +1,20 @@
+- type: Tag
+  id: CFBrahdo
+
+# Тестовый тег для CFLightCraftingRecipe
+- type: Tag
+  id: CFTestTag
+
+# Smelting Furnace tags
+- type: Tag
+  id: CFFuel
+
+- type: Tag
+  id: CFSmeltable
+
+- type: Tag
+  id: CFSmeltingFurnace
+
+# Power Armor tags
+- type: Tag
+  id: CFPowerArmorKey

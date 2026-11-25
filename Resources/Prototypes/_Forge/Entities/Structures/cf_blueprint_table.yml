@@ -1,0 +1,40 @@
+- type: entity
+  id: CFBlueprintTable
+  name: blueprint table
+  description: A specialized table for restoring, copying, and studying blueprints.
+  placement:
+    mode: SnapgridCenter
+  components:
+    - type: Sprite
+      sprite: Structures/Furniture/Tables/generic.rsi
+      state: full
+    - type: Transform
+      anchored: true
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.4,-0.4,0.4,0.4"
+          density: 190
+          mask:
+            - MachineMask
+          layer:
+            - MachineLayer
+    - type: ContainerContainer
+      containers:
+        cf_blueprint_table_slot: !type:ContainerSlot
+        cf_blueprint_table_storage: !type:Container
+    - type: CFBlueprintTable
+      studyBaseChance: 0.7
+    - type: UserInterface
+      interfaces:
+        enum.CFBlueprintTableUiKey.Key:
+          type: CFBlueprintTableBui
+    - type: ActivatableUI
+      key: enum.CFBlueprintTableUiKey.Key
+      singleUser: true
+    - type: Clickable
+    - type: InteractionOutline

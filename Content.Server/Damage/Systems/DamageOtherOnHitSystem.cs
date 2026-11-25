@@ -37,7 +37,16 @@ namespace Content.Server.Damage.Systems
             if (TerminatingOrDeleted(args.Target))
                 return;
 
-            var dmg = _damageable.TryChangeDamage(args.Target, component.Damage * _damageable.UniversalThrownDamageModifier, component.IgnoreResistances, origin: args.Component.Thrower);
+            // ═══════════════════════════════════════════════════════════════════════════
+            // FORGE: Apply thrown damage modifiers (e.g., Strength stat)
+            // ═══════════════════════════════════════════════════════════════════════════
+            var thrownDamage = component.Damage;
+            var thrownDamageEv = new GetThrownDamageEvent(uid, thrownDamage, args.Component.Thrower);
+            RaiseLocalEvent(uid, ref thrownDamageEv, true);
+            thrownDamage = thrownDamageEv.Damage;
+            // ═══════════════════════════════════════════════════════════════════════════
+
+            var dmg = _damageable.TryChangeDamage(args.Target, thrownDamage * _damageable.UniversalThrownDamageModifier, component.IgnoreResistances, origin: args.Component.Thrower); // FORGE: 'thrownDamage' was 'component.Damage'
 
             // Log damage only for mobs. Useful for when people throw spears at each other, but also avoids log-spam when explosions send glass shards flying.
             if (dmg != null && HasComp<MobStateComponent>(args.Target))
@@ -58,7 +67,16 @@ namespace Content.Server.Damage.Systems
 
         private void OnDamageExamine(EntityUid uid, DamageOtherOnHitComponent component, ref DamageExamineEvent args)
         {
-            _damageExamine.AddDamageExamine(args.Message, _damageable.ApplyUniversalAllModifiers(component.Damage * _damageable.UniversalThrownDamageModifier), Loc.GetString("damage-throw"));
+            // ═══════════════════════════════════════════════════════════════════════════
+            // FORGE: Apply thrown damage modifiers for examine (using examiner as context)
+            // ═══════════════════════════════════════════════════════════════════════════
+            var examineDamage = component.Damage;
+            var examineEv = new GetThrownDamageEvent(uid, examineDamage, args.User);
+            RaiseLocalEvent(uid, ref examineEv, true);
+            examineDamage = examineEv.Damage;
+            // ═══════════════════════════════════════════════════════════════════════════
+
+            _damageExamine.AddDamageExamine(args.Message, _damageable.ApplyUniversalAllModifiers(examineDamage * _damageable.UniversalThrownDamageModifier), Loc.GetString("damage-throw")); // FORGE: 'examineDamage' was 'component.Damage'
         }
 
         /// <summary>

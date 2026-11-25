@@ -1,0 +1,67 @@
+# Level progression configuration for the Forge experience system.
+# Players start at level 0. First achievable level is 1.
+# XP Formula: baseXP × targetLevel
+
+- type: cfLevelProgression
+  id: CFDefaultProgression
+  levels:
+    - level: 1
+      xPRequired: 100
+      skillPoints: 1
+    - level: 2
+      xPRequired: 250
+      skillPoints: 1
+    - level: 3
+      xPRequired: 450
+      skillPoints: 1
+    - level: 4
+      xPRequired: 700
+      skillPoints: 1
+    - level: 5
+      xPRequired: 1000
+      skillPoints: 2  # Bonus at level 5
+    - level: 6
+      xPRequired: 1400
+      skillPoints: 1
+    - level: 7
+      xPRequired: 1900
+      skillPoints: 1
+    - level: 8
+      xPRequired: 2500
+      skillPoints: 1
+    - level: 9
+      xPRequired: 3200
+      skillPoints: 1
+    - level: 10
+      xPRequired: 4000
+      skillPoints: 2  # Bonus at level 10
+    - level: 11
+      xPRequired: 4900
+      skillPoints: 1
+    - level: 12
+      xPRequired: 5900
+      skillPoints: 1
+    - level: 13
+      xPRequired: 7000
+      skillPoints: 1
+    - level: 14
+      xPRequired: 8200
+      skillPoints: 1
+    - level: 15
+      xPRequired: 9500
+      skillPoints: 2  # Bonus at level 15
+    - level: 16
+      xPRequired: 10900
+      skillPoints: 1
+    - level: 17
+      xPRequired: 12400
+      skillPoints: 1
+    - level: 18
+      xPRequired: 14000
+      skillPoints: 1
+    - level: 19
+      xPRequired: 15700
+      skillPoints: 1
+    - level: 20
+      xPRequired: 17500
+      skillPoints: 3  # Bonus at level 20 (MAX)

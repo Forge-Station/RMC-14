@@ -1,0 +1,21 @@
+# CF Crafting test items used by example recipes
+
+- type: entity
+  id: WeaponPartExample
+  parent: BaseItem
+  name: weapon part example
+  description: A simple placeholder weapon component for crafting tests.
+  components:
+    - type: Sprite
+      sprite: Objects/Misc/bureaucracy.rsi
+      state: nano_paper
+
+- type: entity
+  id: WeaponExample
+  parent: BaseItem
+  name: weapon example
+  description: A simple placeholder weapon for crafting tests.
+  components:
+    - type: Sprite
+      sprite: Objects/Misc/bureaucracy.rsi
+      state: nano_paper

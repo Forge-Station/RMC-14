@@ -1,0 +1,14 @@
+# Power Armor integrated storage
+# Has empty equipped sprite so nothing renders on the Power Armor model
+# Has SelfUnremovableClothing so pilot cannot remove it
+- type: entity
+  parent: CMBackpackMarine
+  id: CFPowerArmorBackpack
+  name: integrated storage unit
+  description: An internal storage compartment integrated into the Power Armor frame.
+  components:
+  - type: SelfUnremovableClothing
+  - type: Sprite
+    sprite: _Forge/PowerArmor/pa_backpack.rsi
+  - type: Clothing
+    sprite: _Forge/PowerArmor/pa_backpack.rsi

@@ -1,0 +1,72 @@
+# Base Power Armor action
+- type: entity
+  abstract: true
+  parent: BaseAction
+  id: CFBasePowerArmorAction
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    checkCanInteract: false
+    checkConsciousness: false
+
+# Toggle hatch (single button replaces Open/Close)
+- type: entity
+  parent: CFBasePowerArmorAction
+  id: CFActionPowerArmorToggleHatch
+  name: Toggle Hatch
+  description: Toggle the Power Armor's front hatch open or closed.
+  components:
+  - type: Action
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_overload_off
+    iconOn:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_overload_on
+  - type: InstantAction
+    event: !type:CFPowerArmorToggleHatchActionEvent
+
+# Exit armor
+- type: entity
+  parent: CFBasePowerArmorAction
+  id: CFActionPowerArmorExit
+  name: Exit Power Armor
+  description: Climb out of the Power Armor.
+  components:
+  - type: Action
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_eject
+  - type: InstantAction
+    event: !type:CFPowerArmorExitActionEvent
+
+# Inventory UI
+- type: entity
+  parent: CFBasePowerArmorAction
+  id: CFActionPowerArmorInventory
+  name: Power Armor Inventory
+  description: Open the Power Armor's module interface.
+  components:
+  - type: Action
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_view_stats
+  - type: InstantAction
+    event: !type:CFPowerArmorInventoryActionEvent
+
+# Toggle flashlight
+- type: entity
+  parent: CFBasePowerArmorAction
+  id: CFActionPowerArmorToggleLight
+  name: Toggle Flashlight
+  description: Turn the helmet flashlight on or off.
+  components:
+  - type: Action
+    icon:
+      sprite: Objects/Tools/flashlight.rsi
+      state: flashlight
+    iconOn:
+      sprite: Objects/Tools/flashlight.rsi
+      state: flashlight-on
+  - type: InstantAction
+    event: !type:CFPowerArmorToggleLightActionEvent

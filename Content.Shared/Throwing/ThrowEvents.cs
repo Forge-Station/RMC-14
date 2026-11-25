@@ -1,3 +1,5 @@
+using Content.Shared.Damage;
+
 namespace Content.Shared.Throwing
 {
     /// <summary>
@@ -36,4 +38,17 @@ namespace Content.Shared.Throwing
         {
         }
     }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // FORGE: Thrown damage modifier event
+    // Allows systems to modify thrown item damage before it's applied.
+    // Used by: Content.Shared/_Forge/Special/Modifiers/CFStrengthModifierSystem.cs
+    // ═══════════════════════════════════════════════════════════════════════════
+    /// <summary>
+    ///     Raised on thrown item to allow modifying damage before applying.
+    ///     Thrower field contains the entity who threw (for stat lookups).
+    /// </summary>
+    [ByRefEvent]
+    public record struct GetThrownDamageEvent(EntityUid Thrown, DamageSpecifier Damage, EntityUid? Thrower);
+    // ═══════════════════════════════════════════════════════════════════════════
 }

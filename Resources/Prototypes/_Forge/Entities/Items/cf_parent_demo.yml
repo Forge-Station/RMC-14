@@ -1,0 +1,123 @@
+# CF crafting parent/derived matching demo items
+
+# Базовый предмет для демонстрации allowDerived=true (родители принимаются)
+- type: entity
+  parent: KitchenKnife
+  id: CFCraftKnifeBaseDemo
+  name: demo knife base
+  description: A base knife used to demonstrate parent-aware CF crafting requirements.
+
+# Наследник, который должен подходить при allowDerived=true
+- type: entity
+  parent: CFCraftKnifeBaseDemo
+  id: CFCraftKnifeVariantDemo
+  name: demo knife variant
+  description: A variant knife that still counts for the demo recipe thanks to parent matching.
+
+# Продукт, который создаётся в демо с allowDerived=true
+- type: entity
+  parent: KitchenKnife
+  id: CFCraftKnifeProductDemo
+  name: demo knife product
+  description: Result of the parent-matching crafting demo.
+
+# ---------- Exact match demo ----------
+
+# База, которая должна совпасть точно (allowDerived=false)
+- type: entity
+  parent: KitchenKnife
+  id: CFCraftExactBaseDemo
+  name: demo exact knife base
+  description: A knife that only matches exact ID in the exact-match demo.
+
+# Наследник, который НЕ должен засчитываться при allowDerived=false
+- type: entity
+  parent: CFCraftExactBaseDemo
+  id: CFCraftExactVariantDemo
+  name: demo exact knife variant
+  description: A variant knife that should not satisfy exact-match recipes.
+
+# Продукт для рецепта с точным матчем
+- type: entity
+  parent: KitchenKnife
+  id: CFCraftExactProductDemo
+  name: demo exact knife product
+  description: Result of the exact-match crafting demo.
+
+# ---------- Multi-level derived demo ----------
+
+# База для проверки многоуровневого наследования (родитель -> ребёнок -> внук)
+- type: entity
+  parent: KitchenKnife
+  id: CFCraftMultiBaseDemo
+  name: demo multi base knife
+  description: Base knife for multi-level parent matching demo.
+
+# Первый уровень наследника
+- type: entity
+  parent: CFCraftMultiBaseDemo
+  id: CFCraftMultiChildDemo
+  name: demo multi child knife
+  description: Child knife for multi-level parent matching demo.
+
+# Второй уровень (внук базового)
+- type: entity
+  parent: CFCraftMultiChildDemo
+  id: CFCraftMultiGrandchildDemo
+  name: demo multi grandchild knife
+  description: Grandchild knife for multi-level parent matching demo.
+
+# Продукт для многоуровневого демо
+- type: entity
+  parent: KitchenKnife
+  id: CFCraftMultiProductDemo
+  name: demo multi knife product
+  description: Result of the multi-level parent matching demo.
+
+# ---------- Multi-parent demo ----------
+
+# База для теста с несколькими родителями (один из них совпадает с требуемым)
+- type: entity
+  parent: KitchenKnife
+  id: CFCraftMultiParentBaseDemo
+  name: demo multi-parent base knife
+  description: Base knife for multi-parent matching demo.
+
+# Альтернативный базовый родитель, чтобы показать множественное наследование
+- type: entity
+  parent: KitchenKnife
+  id: CFCraftAltBaseDemo
+  name: demo alternative base knife
+  description: Alternative base knife to combine in parents list.
+
+# Предмет с двумя родителями: один совпадает с требуемым, другой нет
+- type: entity
+  parent:
+    - CFCraftMultiParentBaseDemo  # должен матчиться при allowDerived=true
+    - CFCraftAltBaseDemo          # дополнительный родитель
+  id: CFCraftMultiParentChildDemo
+  name: demo multi-parent child knife
+  description: Child knife with multiple parents for multi-parent matching demo.
+
+# Продукт для мульти-парент демо
+- type: entity
+  parent: KitchenKnife
+  id: CFCraftMultiParentProductDemo
+  name: demo multi-parent knife product
+  description: Result of the multi-parent parent matching demo.
+
+# ---------- Multi-parent demo on real base prototypes ----------
+
+# Пример с несколькими родителями из реальных базовых прототипов (как у RMCBaseWeaponSniperRifle)
+- type: entity
+  parent: [ CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals ]
+  id: CFCraftMultiParentRifleDemo
+  name: demo multi-parent rifle
+  description: Demo rifle inheriting multiple base prototypes to test allowDerived with parent arrays.
+
+# Продукт для демо с несколькими родителями из реальных баз
+- type: entity
+  parent: [ CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals ]
+  id: CFCraftMultiParentRifleProductDemo
+  name: demo multi-parent rifle product
+  description: Result of the multi-parent rifle demo recipe.

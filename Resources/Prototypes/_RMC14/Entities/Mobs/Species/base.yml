@@ -161,6 +161,9 @@
         type: DialogBui
       enum.ViewIntelObjectivesUI.Key:
         type: ViewIntelObjectivesBui
+      # Forge: S.P.E.C.I.A.L. character stats UI (includes Squad tab)
+      enum.CFSpecialUiKey.Key:
+        type: CFSpecialBui
   - type: Infectable
   - type: Tackleable
   - type: XenoNestable

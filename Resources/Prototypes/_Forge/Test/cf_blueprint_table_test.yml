@@ -1,0 +1,12 @@
+- type: entity
+  parent: BaseItem
+  id: CFTestStudyItem
+  name: mysterious device
+  description: Looks like it could be studied to learn something.
+  components:
+    - type: Sprite
+      sprite: Objects/Misc/module.rsi
+      state: generic
+    - type: CFBlueprintStudySource
+      studyBlueprints:
+        - CFTestBlueprintStackSteel

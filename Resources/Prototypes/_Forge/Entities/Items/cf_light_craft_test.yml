@@ -1,0 +1,21 @@
+# Light crafting test ingredients using existing sprites
+
+# Craftable single metal rod for light crafting demos
+- type: entity
+  parent: PartRodMetal1
+  id: CFCraftRodMetal
+  name: craft rod
+  suffix: ForgeTest
+  description: A single metal rod prepared for light crafting tests.
+  components:
+  - type: CFCraftable
+
+# Craftable single wooden plank for light crafting demos
+- type: entity
+  parent: RMCPlankWood1
+  id: CFCraftWoodPlank
+  name: craft plank
+  suffix: ForgeTest
+  description: A single wooden plank prepared for light crafting tests.
+  components:
+  - type: CFCraftable

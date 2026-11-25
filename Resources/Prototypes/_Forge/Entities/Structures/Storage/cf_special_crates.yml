@@ -1,0 +1,279 @@
+# SPECIAL-Based Lockable Crates
+# These crates require SPECIAL stats (Strength/Agility) to unlock
+
+# Base abstract crate with SPECIAL lock
+- type: entity
+  abstract: true
+  parent: CrateBaseWeldable
+  id: CFSpecialCrateBase
+  name: secured crate
+  description: A reinforced crate with a specialized lock. Requires either brute force or finesse to open.
+  components:
+  - type: CFSpecialLock
+    basePryTime: 7.5
+    baseLockpickTime: 7.5
+  - type: Construction
+    graph: CFSpecialCrate
+    node: cfspecialcrate
+    containers:
+      - entity_storage
+  - type: Icon
+    sprite: Structures/Storage/Crates/secure.rsi
+    state: icon
+  - type: Sprite
+    sprite: Structures/Storage/Crates/secure.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: locked
+      map: ["enum.LockVisualLayers.Lock"]
+      shader: unshaded
+    - state: paper
+      sprite: Structures/Storage/Crates/labels.rsi
+      offset: "-0.5,0"
+      map: ["enum.PaperLabelVisuals.Layer"]
+  - type: GenericVisualizer
+    visuals:
+      enum.CFSpecialLockVisuals.IsLocked:
+        enum.LockVisualLayers.Lock:
+          True: { state: locked }
+          False: { state: unlocked }
+      enum.PaperLabelVisuals.HasLabel:
+        enum.PaperLabelVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+      enum.PaperLabelVisuals.LabelType:
+        enum.PaperLabelVisuals.Layer:
+          Paper: { state: paper }
+          Bounty: { state: bounty }
+          CaptainsPaper: { state: captains_paper }
+          Invoice: { state: invoice }
+
+# Both methods available (crowbar and screwdriver)
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateBoth
+  name: secured crate
+  description: A reinforced crate that can be opened with either brute force (crowbar) or finesse (screwdriver).
+  components:
+  - type: CFSpecialLock
+    minStrength: 3
+    maxStrength: 7
+    minAgility: 3
+    maxAgility: 7
+    basePryTime: 7.5
+    baseLockpickTime: 7.5
+
+# Pry-only variant (crowbar only, no screwdriver)
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCratePryOnly
+  name: reinforced crate
+  description: A heavily reinforced crate. The lock mechanism is too crude to pick - brute force with a crowbar is required.
+  components:
+  - type: CFSpecialLock
+    minStrength: 4
+    maxStrength: 8
+    minAgility: 0
+    maxAgility: 0
+    basePryTime: 7.5
+
+# Lockpick-only variant (screwdriver only, no crowbar)
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateLockpickOnly
+  name: electronic crate
+  description: A crate with a sophisticated electronic lock. It can only be opened by picking the lock with a screwdriver.
+  components:
+  - type: CFSpecialLock
+    minStrength: 0
+    maxStrength: 0
+    minAgility: 4
+    maxAgility: 8
+    baseLockpickTime: 7.5
+
+# ============================================
+# TEST CRATES - Various difficulty levels
+# ============================================
+
+# Test crate with low requirements
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateTest
+  name: test secured crate
+  suffix: Testing
+  description: A test crate with low SPECIAL requirements for testing purposes.
+  components:
+  - type: CFSpecialLock
+    minStrength: 1
+    maxStrength: 3
+    minAgility: 1
+    maxAgility: 3
+    basePryTime: 7.5
+    baseLockpickTime: 7.5
+  - type: StorageFill
+    contents:
+    - id: Crowbar
+    - id: CFLockpick
+
+# Very Easy - AG 1 required (anyone can do it)
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateVeryEasy
+  name: flimsy locked crate
+  suffix: AG 1
+  description: A poorly secured crate. Even the most clumsy person could pick this lock.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 1
+    requiredAgility: 1
+    baseLockpickTime: 3.0
+    basePryTime: 3.0
+
+# Easy - AG 3 required
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateEasy
+  name: simple locked crate
+  suffix: AG 3
+  description: A basic locked crate. Requires minimal lockpicking skill.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 3
+    requiredAgility: 3
+    baseLockpickTime: 5.0
+    basePryTime: 5.0
+
+# Medium - AG 5 required (default stat)
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateMedium
+  name: standard locked crate
+  suffix: AG 5
+  description: A standard locked crate. Requires average dexterity to pick.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 5
+    requiredAgility: 5
+    baseLockpickTime: 7.5
+    basePryTime: 7.5
+
+# Hard - AG 7 required
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateHard
+  name: reinforced locked crate
+  suffix: AG 7
+  description: A well-secured crate. Requires significant dexterity to pick this lock.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 7
+    requiredAgility: 7
+    baseLockpickTime: 10.0
+    basePryTime: 10.0
+
+# Very Hard - AG 9 required
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateVeryHard
+  name: high-security crate
+  suffix: AG 9
+  description: A heavily secured crate. Only the most nimble can hope to pick this lock.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 9
+    requiredAgility: 9
+    baseLockpickTime: 15.0
+    basePryTime: 15.0
+
+# Master - AG 10 required (max stat)
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateMaster
+  name: master-locked crate
+  suffix: AG 10
+  description: An extremely secure crate. Only a master lockpicker could open this without force.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 10
+    requiredAgility: 10
+    baseLockpickTime: 20.0
+    basePryTime: 20.0
+
+# Lockpick-only test crates (no crowbar option)
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateLockpickEasy
+  name: electronic lock crate
+  suffix: Lockpick Only, AG 3
+  description: An electronic lock that can only be bypassed with lockpicks.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 0
+    requiredAgility: 3
+    baseLockpickTime: 5.0
+
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCrateLockpickHard
+  name: advanced electronic lock crate
+  suffix: Lockpick Only, AG 7
+  description: A sophisticated electronic lock. Brute force won't work here.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 0
+    requiredAgility: 7
+    baseLockpickTime: 12.0
+
+# Pry-only test crates (no lockpick option)
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCratePryEasy
+  name: crude locked crate
+  suffix: Pry Only, STR 3
+  description: A crude mechanical lock. Too primitive to pick - use a crowbar.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 3
+    requiredAgility: 0
+    basePryTime: 5.0
+
+- type: entity
+  parent: CFSpecialCrateBase
+  id: CFSpecialCratePryHard
+  name: heavy reinforced crate
+  suffix: Pry Only, STR 7
+  description: A massively reinforced crate. Only raw strength can open this.
+  components:
+  - type: CFSpecialLock
+    requiredStrength: 7
+    requiredAgility: 0
+    basePryTime: 12.0
+
+# ============================================
+# TEST KIT - Crate with all lockpicking tools
+# ============================================
+
+- type: entity
+  parent: CrateGeneric
+  id: CFLockpickTestKit
+  name: lockpick test kit
+  suffix: All Tools
+  description: A crate containing all lockpicking tools for testing the SPECIAL lock system.
+  components:
+  - type: StorageFill
+    contents:
+    # All lockpick variants
+    - id: CFBobbyPin
+      amount: 10
+    - id: CFLockpick
+      amount: 3
+    - id: CFMasterLockpick
+    - id: CFElectronicLockpick
+    # Crowbar for prying
+    - id: Crowbar

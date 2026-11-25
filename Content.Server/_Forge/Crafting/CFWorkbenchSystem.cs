@@ -9,6 +9,8 @@ using Content.Shared._Forge.Crafting.Events;
 using Content.Shared._Forge.Crafting.Prototypes;
 using Content.Shared._Forge.Crafting.Requirements;
 using Content.Shared._Forge.Crafting.UI;
+using Content.Shared._Forge.Special;
+using Content.Shared._Forge.Special.Modifiers;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -662,7 +664,8 @@ public sealed class CFWorkbenchSystem : CFSharedCraftingSystem
     private void StartCraft(Entity<CFWorkbenchComponent> workbench, EntityUid user, CFCraftingPrototype recipe)
     {
         var craftSpeed = MathF.Max(workbench.Comp.CraftSpeed, 0.01f);
-        var craftTime = recipe.CraftTime / craftSpeed;
+        var intMultiplier = GetIntelligenceMultiplier(user);
+        var craftTime = (int)Math.Ceiling(recipe.CraftTime / (craftSpeed * intMultiplier));
 
         var doAfterArgs = new DoAfterArgs(
             EntityManager,
@@ -915,7 +918,8 @@ public sealed class CFWorkbenchSystem : CFSharedCraftingSystem
             return;
 
         var craftSpeed = MathF.Max(workbench.Comp.CraftSpeed, 0.01f);
-        var disassembleTime = recipe.CraftTime / craftSpeed;
+        var intMultiplier = GetIntelligenceMultiplier(user);
+        var disassembleTime = (int)Math.Ceiling(recipe.CraftTime / (craftSpeed * intMultiplier));
 
         var doAfterArgs = new DoAfterArgs(
             EntityManager,
@@ -1217,6 +1221,23 @@ public sealed class CFWorkbenchSystem : CFSharedCraftingSystem
             workbench.Comp.ActiveUser != null);
 
         _ui.SetUiState(workbench.Owner, CFWorkbenchUiKey.Key, state);
+    }
+
+    #endregion
+
+    #region Intelligence Modifier
+
+    /// <summary>
+    /// Gets crafting speed multiplier based on user's Intelligence stat.
+    /// </summary>
+    private float GetIntelligenceMultiplier(EntityUid user)
+    {
+        if (TryComp<CFSpecialComponent>(user, out var special))
+        {
+            var intelligence = special.Stats.GetValueOrDefault(CFSpecialStatType.Intelligence, 5);
+            return CFIntelligenceModifierSystem.GetCraftingSpeedMultiplier(intelligence);
+        }
+        return 1.0f;
     }
 
     #endregion

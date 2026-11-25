@@ -1,0 +1,160 @@
+# CF Crafting Recipes
+
+# Test recipe requiring blueprint
+- type: CFCraftingRecipe
+  id: CFRecipeTestItem
+  recipeItem: CFBlueprintTestItem  # Requires this blueprint in recipe book
+  category: CFCatMisc
+  priority: 10
+  craftTime: 3
+  disassembleChance: 0.8
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 2
+  result: SheetSteel1
+  resultCount: 1
+
+# Example recipe with tools
+- type: CFCraftingRecipe
+  id: CFRecipeWeaponExample
+  recipeItem: CFBlueprintWeaponExample
+  requiredWorkbench: CFWorkbenchWeapon
+  category: CFCatWeapons
+  priority: 50
+  craftTime: 5
+  disassembleChance: 0.5
+  requirements:
+    - !type:CFStackResource
+      stack: Steel
+      count: 5
+    - !type:CFProtoIdResource
+      protoId: WeaponPartExample
+      count: 2
+    - !type:CFToolRequirement
+      toolProtoId: Welder
+    - !type:CFToolRequirement
+      toolProtoId: Screwdriver
+  conditions:
+    - !type:CFWelderEyeProtectionCondition
+  result: WeaponExample
+  resultCount: 1
+
+# Демо: рецепт принимает наследников базового ножа (allowDerived=true)
+- type: CFCraftingRecipe
+  id: CFRecipeParentKnifeDemo
+  recipeItem: CFBlueprintParentKnifeDemo
+  category: CFCatMisc
+  priority: 15
+  craftTime: 2
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: CFCraftKnifeBaseDemo
+      count: 1
+      allowDerived: true
+  result: CFCraftKnifeProductDemo
+  resultCount: 1
+
+# Демо: рецепт требует точного совпадения (allowDerived не указан / false)
+- type: CFCraftingRecipe
+  id: CFRecipeExactKnifeDemo
+  recipeItem: CFBlueprintExactKnifeDemo
+  category: CFCatMisc
+  priority: 14
+  craftTime: 2
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: CFCraftExactBaseDemo
+      count: 1
+  result: CFCraftExactProductDemo
+  resultCount: 1
+
+# Демо: многоуровневое наследование, принимает детей и внуков (allowDerived=true)
+- type: CFCraftingRecipe
+  id: CFRecipeMultiKnifeDemo
+  recipeItem: CFBlueprintMultiKnifeDemo
+  category: CFCatMisc
+  priority: 13
+  craftTime: 2
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: CFCraftMultiBaseDemo
+      count: 1
+      allowDerived: true
+  result: CFCraftMultiProductDemo
+  resultCount: 1
+
+# Демо: множественные родители, один из которых соответствует требуемому (allowDerived=true)
+- type: CFCraftingRecipe
+  id: CFRecipeMultiParentKnifeDemo
+  recipeItem: CFBlueprintMultiParentKnifeDemo
+  category: CFCatMisc
+  priority: 12
+  craftTime: 2
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: CFCraftMultiParentBaseDemo
+      count: 1
+      allowDerived: true
+  result: CFCraftMultiParentProductDemo
+  resultCount: 1
+
+# Демо: множественные родители на реальных базах (пример как у RMCBaseWeaponSniperRifle)
+- type: CFCraftingRecipe
+  id: CFRecipeMultiParentRifleDemo
+  recipeItem: CFBlueprintMultiParentRifleDemo
+  category: CFCatMisc
+  priority: 11
+  craftTime: 2
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: CFCraftMultiParentRifleDemo
+      count: 1
+      allowDerived: true
+  result: CFCraftMultiParentRifleProductDemo
+  resultCount: 1
+
+# CF solution purity test recipes
+# Рецепт без проверки чистоты: должен проходить на любых смесях с достаточным объёмом этанола
+- type: CFCraftingRecipe
+  id: CFRecipeSolutionAnyEthanol
+  recipeItem: CFBlueprintSolutionAnyEthanol
+  category: CFCatMisc
+  priority: 9
+  craftTime: 1
+  requirements:
+    - !type:CFSolutionResource
+      reagent: Ethanol
+      amount: 10
+  result: CFCraftSolutionResultAny
+  resultCount: 1
+
+# Рецепт с Purity 0.5: только растворы с >=50% этанола должны засчитываться
+- type: CFCraftingRecipe
+  id: CFRecipeSolutionEthanol50
+  recipeItem: CFBlueprintSolutionEthanol50
+  category: CFCatMisc
+  priority: 8
+  craftTime: 1
+  requirements:
+    - !type:CFSolutionResource
+      reagent: Ethanol
+      amount: 10
+      purity: 0.5
+  result: CFCraftSolutionResultMedium
+  resultCount: 1
+
+# Рецепт с Purity 0.8: требует почти чистый этанол
+- type: CFCraftingRecipe
+  id: CFRecipeSolutionEthanol80
+  recipeItem: CFBlueprintSolutionEthanol80
+  category: CFCatMisc
+  priority: 7
+  craftTime: 1
+  requirements:
+    - !type:CFSolutionResource
+      reagent: Ethanol
+      amount: 15
+      purity: 0.8
+  result: CFCraftSolutionResultHigh
+  resultCount: 1

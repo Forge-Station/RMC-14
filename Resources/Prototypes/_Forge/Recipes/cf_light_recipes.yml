@@ -1,0 +1,64 @@
+# CF Light Crafting Recipes (InteractUsing-based)
+
+# Example light recipe - combine two items
+- type: CFLightCraftingRecipe
+  id: CFLightRecipeExample
+  step:
+    firstIngredient: ClothScrap
+    secondIngredient: GlassSheet
+    amountFirst: 1
+    amountSecond: 5
+    keepFirst: false
+    keepSecond: false
+    exactFirst: true
+    exactSecond: true
+    time: 2
+  results:
+    - Bandage
+
+# Example light recipe with kit (kit is kept)
+- type: CFLightCraftingRecipe
+  id: CFLightRecipeWithKit
+  step:
+    firstIngredient: CFSkinsKitTest
+    secondIngredient: MetalRod
+    amountFirst: 1
+    amountSecond: 1
+    keepFirst: true    # Kit is preserved
+    keepSecond: false  # Rod is consumed
+    exactFirst: true
+    exactSecond: true
+    time: 3
+  results:
+    - Spear
+
+# Kit recipe producing multiple results (for Examine testing)
+- type: CFLightCraftingRecipe
+  id: CFLightRecipeKitRodMulti
+  step:
+    firstIngredient: CFSkinsKitTest
+    secondIngredient: CFCraftRodMetal
+    amountSecond: 1
+    keepFirst: true
+    keepSecond: false
+    exactFirst: true
+    exactSecond: true
+    time: 2
+  results:
+    - Spear
+    - SpearReinforced
+
+# Kit recipe with a different ingredient to show multiple entries per kit
+- type: CFLightCraftingRecipe
+  id: CFLightRecipeKitWood
+  step:
+    firstIngredient: CFSkinsKitTest
+    secondIngredient: CFCraftWoodPlank
+    amountSecond: 1
+    keepFirst: true
+    keepSecond: false
+    exactFirst: true
+    exactSecond: true
+    time: 2
+  results:
+    - BaseBallBat

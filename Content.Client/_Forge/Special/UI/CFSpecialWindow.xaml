@@ -1,0 +1,588 @@
+<ui:CFSpecialWindow
+    xmlns="https://spacestation14.io"
+    xmlns:ui="clr-namespace:Content.Client._Forge.Special.UI"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    Title="{Loc cf-special-window-title}"
+    MinSize="855 700"
+    SetSize="855 700">
+    <PanelContainer>
+        <PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat
+                BorderColor="#4A7A4A"
+                BorderThickness="2"
+                BackgroundColor="#1A1A1A" />
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Vertical" Margin="10" VerticalExpand="True">
+            <!-- Terminal Header - Clean Pip-Boy Style -->
+            <PanelContainer HorizontalExpand="True" Margin="0 0 0 4">
+                <PanelContainer.PanelOverride>
+                    <graphics:StyleBoxFlat
+                        BackgroundColor="#1F2A1F"
+                        BorderColor="#4A7A4A"
+                        BorderThickness="2" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Horizontal" Margin="12 8" HorizontalExpand="True">
+                    <Label Text="║ " StyleClasses="monospace" Modulate="#4A7A4A" />
+                    <Label Name="CharacterNameLabel" Access="Public"
+                           StyleClasses="monospace"
+                           Modulate="#66AA66"
+                           Text="CHARACTER NAME" />
+                    <Control HorizontalExpand="True" />
+                    <Label Name="AgeLabel" Access="Public"
+                           StyleClasses="monospace"
+                           Text="AGE: --" />
+                    <Label Text=" │ " StyleClasses="monospace" Modulate="#4A7A4A" />
+                    <Label Name="GenderLabel" Access="Public"
+                           StyleClasses="monospace"
+                           Text="GENDER: --" />
+                    <Label Text=" │ " StyleClasses="monospace" Modulate="#4A7A4A" />
+                    <Label Name="RaceLabel" Access="Public"
+                           StyleClasses="monospace"
+                           Text="RACE: --" />
+                    <Label Text=" ║" StyleClasses="monospace" Modulate="#4A7A4A" />
+                </BoxContainer>
+            </PanelContainer>
+
+            <!-- Tab Bar - Integrated Terminal Style -->
+            <PanelContainer HorizontalExpand="True" Margin="0 4 0 8">
+                <PanelContainer.PanelOverride>
+                    <graphics:StyleBoxFlat
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#3A5A3A"
+                        BorderThickness="0 0 0 2" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Horizontal" Margin="0 0" HorizontalAlignment="Center">
+                    <!-- SPECIAL Tab -->
+                    <PanelContainer Name="SpecialTabPanel" Access="Public" Margin="0 0 4 0">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat
+                                BackgroundColor="#2A3A2A"
+                                BorderColor="#66AA66"
+                                BorderThickness="2 2 2 0" />
+                        </PanelContainer.PanelOverride>
+                        <Button Name="SpecialTabButton" Access="Public"
+                                Text="{Loc cf-special-tab-special}"
+                                StyleClasses="OpenBoth"
+                                MinWidth="140"
+                                Margin="8 6 8 4" />
+                    </PanelContainer>
+
+                    <!-- FACTIONS Tab -->
+                    <PanelContainer Name="FactionsTabPanel" Access="Public" Margin="4 0">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat
+                                BackgroundColor="#1A1A1A"
+                                BorderColor="#3A5A3A"
+                                BorderThickness="1 1 1 0" />
+                        </PanelContainer.PanelOverride>
+                        <Button Name="FactionsTabButton" Access="Public"
+                                Text="{Loc cf-special-tab-factions}"
+                                StyleClasses="OpenBoth"
+                                MinWidth="140"
+                                Margin="8 6 8 4" />
+                    </PanelContainer>
+
+                    <!-- SQUAD Tab -->
+                    <PanelContainer Name="SquadTabPanel" Access="Public" Margin="4 0 0 0">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat
+                                BackgroundColor="#1A1A1A"
+                                BorderColor="#3A5A3A"
+                                BorderThickness="1 1 1 0" />
+                        </PanelContainer.PanelOverride>
+                        <Button Name="SquadTabButton" Access="Public"
+                                Text="{Loc cf-special-tab-squad}"
+                                StyleClasses="OpenBoth"
+                                MinWidth="140"
+                                Margin="8 6 8 4" />
+                    </PanelContainer>
+                </BoxContainer>
+            </PanelContainer>
+
+            <!-- SPECIAL Page: Three Columns -->
+            <Control Name="SpecialPage" Access="Public" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                <!-- Left Column: S.P.E.C.I.A.L. Stats -->
+                <PanelContainer MinWidth="240" MinHeight="360" MaxHeight="360" HorizontalExpand="True" Margin="0 0 4 0">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#1F2A1F"
+                            BorderColor="#4A7A4A"
+                            BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                        <!-- Section Header -->
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                            <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Label Text=" S.P.E.C.I.A.L. "
+                                   StyleClasses="monospace"
+                                   Modulate="#66AA66" />
+                            <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Control HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <!-- Stats content -->
+                        <BoxContainer Name="StatsContainer" Access="Public"
+                                       Orientation="Vertical"
+                                       SeparationOverride="2"
+                                       Margin="0 6 0 0" />
+                        <Control VerticalExpand="True" />
+
+                        <!-- Bottom section with points -->
+                        <Label Text="────────────────────────"
+                               StyleClasses="monospace"
+                               HorizontalAlignment="Center"
+                               Modulate="#3A5A3A"
+                               Margin="0 4 0 0" />
+
+                        <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
+                            <Label Text="{Loc cf-special-points-remaining}"
+                                   StyleClasses="monospace"
+                                   VerticalAlignment="Center"
+                                   Modulate="#AA8844" />
+                            <Control HorizontalExpand="True" />
+                            <Label Name="PointsRemainingLabel" Access="Public"
+                                   StyleClasses="monospace"
+                                   VerticalAlignment="Center"
+                                   Modulate="#66AA66"
+                                   Text="0" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+
+                <!-- Center Column: Derived Stats -->
+                <PanelContainer MinWidth="240" MinHeight="360" MaxHeight="360" HorizontalExpand="True" Margin="4 0">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#1F2A1F"
+                            BorderColor="#4A7A4A"
+                            BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                        <!-- Section Header -->
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                            <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Label Text=" DERIVED STATS "
+                                   StyleClasses="monospace"
+                                   Modulate="#66AA66" />
+                            <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Control HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 6 0 0">
+                            <BoxContainer Name="DerivedStatsContainer" Access="Public"
+                                           Orientation="Vertical"
+                                           SeparationOverride="2" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </PanelContainer>
+
+                <!-- Right Column: Skills -->
+                <PanelContainer MinWidth="240" MinHeight="360" MaxHeight="360" HorizontalExpand="True" Margin="4 0 0 0">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#1F2A1F"
+                            BorderColor="#4A7A4A"
+                            BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                        <!-- Section Header -->
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                            <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Label Text=" SKILLS "
+                                   StyleClasses="monospace"
+                                   Modulate="#66AA66" />
+                            <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Control HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 6 0 0">
+                            <BoxContainer Name="SkillsContainer" Access="Public"
+                                           Orientation="Vertical"
+                                           SeparationOverride="2" />
+                        </ScrollContainer>
+
+                        <!-- Bottom section with skill points -->
+                        <Label Text="────────────────────────"
+                               StyleClasses="monospace"
+                               HorizontalAlignment="Center"
+                               Modulate="#3A5A3A"
+                               Margin="0 4 0 0" />
+
+                        <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
+                            <Label Text="{Loc cf-special-skillpoints-available}"
+                                   StyleClasses="monospace"
+                                   VerticalAlignment="Center"
+                                   Modulate="#AA8844" />
+                            <Control HorizontalExpand="True" />
+                            <Label Name="SkillPointsAvailableLabel" Access="Public"
+                                   StyleClasses="monospace"
+                                   VerticalAlignment="Center"
+                                   Modulate="#66AA66"
+                                   Text="0" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+
+            <!-- Description Panel - Terminal Style -->
+            <PanelContainer HorizontalExpand="True" VerticalExpand="True" MinHeight="100" Margin="0 8 0 0">
+                <PanelContainer.PanelOverride>
+                    <graphics:StyleBoxFlat
+                        BackgroundColor="#1F2A1F"
+                        BorderColor="#4A7A4A"
+                        BorderThickness="2" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                    <!-- Section Header -->
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                        <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                        <Label Text=" " StyleClasses="monospace" />
+                        <Label Name="DescriptionTitleLabel" Access="Public"
+                               StyleClasses="monospace"
+                               Modulate="#66AA66"
+                               Text="{Loc cf-special-section-description}" />
+                        <Label Text=" " StyleClasses="monospace" />
+                        <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                        <Control HorizontalExpand="True" />
+                    </BoxContainer>
+
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False" ReserveScrollbarSpace="True" Margin="0 6 0 0">
+                        <RichTextLabel Name="DescriptionLabel" Access="Public"
+                                       HorizontalExpand="True"
+                                       MaxWidth="720"
+                                       Margin="0 0 8 0"
+                                       Text="{Loc cf-special-description-default}" />
+                    </ScrollContainer>
+                </BoxContainer>
+            </PanelContainer>
+            </BoxContainer>
+            </Control>
+
+            <!-- FACTIONS Page: Two-Column Layout -->
+            <Control Name="FactionsPage" Access="Public" Visible="False" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                <!-- Main Content Row -->
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                    <!-- Left Column: Faction List (larger) -->
+                    <PanelContainer HorizontalExpand="True" MinWidth="480" MinHeight="360" MaxHeight="360">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat
+                                BackgroundColor="#1F2A1F"
+                                BorderColor="#4A7A4A"
+                                BorderThickness="2" />
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                            <!-- Section Header -->
+                            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                                <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                                <Label Text=" FACTION REPUTATION "
+                                       StyleClasses="monospace"
+                                       Modulate="#66AA66" />
+                                <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                                <Control HorizontalExpand="True" />
+                            </BoxContainer>
+
+                            <!-- Faction List -->
+                            <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 6 0 0">
+                                <BoxContainer Name="FactionsContainer" Access="Public"
+                                               Orientation="Vertical"
+                                               SeparationOverride="4" />
+                            </ScrollContainer>
+                        </BoxContainer>
+                    </PanelContainer>
+
+                    <Control MinWidth="8" />
+
+                    <!-- Right Column: Reputation Legend -->
+                    <PanelContainer MinWidth="280" MinHeight="360" MaxHeight="360">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat
+                                BackgroundColor="#1F2A1F"
+                                BorderColor="#4A7A4A"
+                                BorderThickness="2" />
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                            <!-- Section Header -->
+                            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                                <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                                <Label Text=" LEGEND "
+                                       StyleClasses="monospace"
+                                       Modulate="#66AA66" />
+                                <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                                <Control HorizontalExpand="True" />
+                            </BoxContainer>
+
+                            <!-- Reputation levels legend -->
+                            <BoxContainer Orientation="Vertical" Margin="0 6 0 0" SeparationOverride="2">
+                                <Label Text="> Legendary  [+100]" StyleClasses="monospace" Modulate="#44CC44" />
+                                <Label Text="> Revered    [+80]" StyleClasses="monospace" Modulate="#55CC66" />
+                                <Label Text="> Idolized   [+60]" StyleClasses="monospace" Modulate="#66AA66" />
+                                <Label Text="> Liked      [+40]" StyleClasses="monospace" Modulate="#77AA66" />
+                                <Label Text="> Accepted   [+20]" StyleClasses="monospace" Modulate="#88AA66" />
+                                <Label Text="> Neutral    [0]" StyleClasses="monospace" Modulate="#AA8844" />
+                                <Label Text="> Mixed Rep  [-20]" StyleClasses="monospace" Modulate="#AA7744" />
+                                <Label Text="> Unpopular  [-40]" StyleClasses="monospace" Modulate="#AA6644" />
+                                <Label Text="> Shunned    [-60]" StyleClasses="monospace" Modulate="#AA5544" />
+                                <Label Text="> Hated      [-80]" StyleClasses="monospace" Modulate="#AA4444" />
+                                <Label Text="> Vilified   [-100]" StyleClasses="monospace" Modulate="#CC4444" />
+                            </BoxContainer>
+
+                            <Control VerticalExpand="True" />
+                        </BoxContainer>
+                    </PanelContainer>
+                </BoxContainer>
+
+                <!-- Description Panel for Factions - Terminal Style -->
+                <PanelContainer HorizontalExpand="True" VerticalExpand="True" MinHeight="100" Margin="0 8 0 0">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#1F2A1F"
+                            BorderColor="#4A7A4A"
+                            BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                        <!-- Section Header -->
+                        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                            <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Label Text=" " StyleClasses="monospace" />
+                            <Label Name="FactionDescriptionTitleLabel" Access="Public"
+                                   StyleClasses="monospace"
+                                   Modulate="#66AA66"
+                                   Text="{Loc cf-special-section-faction-info}" />
+                            <Label Text=" " StyleClasses="monospace" />
+                            <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Control HorizontalExpand="True" />
+                        </BoxContainer>
+
+                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False" ReserveScrollbarSpace="True" Margin="0 6 0 0">
+                            <RichTextLabel Name="FactionDescriptionLabel" Access="Public"
+                                           HorizontalExpand="True"
+                                           MaxWidth="720"
+                                           Margin="0 0 8 0"
+                                           Text="{Loc cf-special-faction-description-default}" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+            </Control>
+
+            <!-- SQUAD Page -->
+            <Control Name="SquadPage" Access="Public" Visible="False" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                <!-- No Squad Panel -->
+                <PanelContainer Name="NoSquadPanel" Access="Public" HorizontalExpand="True" VerticalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#1F2A1F"
+                            BorderColor="#4A7A4A"
+                            BorderThickness="2" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <Label Text="{Loc cf-squad-not-in-squad}"
+                               StyleClasses="monospace"
+                               Modulate="#AA8844" />
+                    </BoxContainer>
+                </PanelContainer>
+
+                <!-- Squad Content Panel (when in squad) -->
+                <Control Name="SquadContentPanel" Access="Public" Visible="False" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                    <!-- Header with Squad Name and Action Buttons -->
+                    <PanelContainer HorizontalExpand="True" Margin="0 0 0 8">
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat
+                                BackgroundColor="#1F2A1F"
+                                BorderColor="#4A7A4A"
+                                BorderThickness="2" />
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Horizontal" Margin="10 6" HorizontalExpand="True">
+                            <Label Text="╔══ " StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Label Name="SquadNameLabel" Access="Public"
+                                   StyleClasses="monospace"
+                                   Modulate="#66AA66"
+                                   Text="SQUAD NAME" />
+                            <Label Text=" ══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                            <Control HorizontalExpand="True" />
+                            <!-- Leader Controls: Rename and Disband -->
+                            <BoxContainer Name="SquadLeaderControls" Access="Public" Orientation="Horizontal" Visible="False">
+                                <Label Text="[ " StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                                <Button Name="SquadRenameButton" Access="Public"
+                                        Text="{Loc cf-squad-rename-button}"
+                                        StyleClasses="OpenBoth" />
+                                <Label Text=" ]" StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                                <Control MinWidth="8" />
+                                <Label Text="[ " StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                                <Button Name="SquadDisbandButton" Access="Public"
+                                        Text="{Loc cf-squad-disband-button}"
+                                        StyleClasses="OpenBoth"
+                                        Modulate="#CC6666" />
+                                <Label Text=" ]" StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                            </BoxContainer>
+                            <!-- Member Controls: Leave -->
+                            <BoxContainer Name="SquadMemberControls" Access="Public" Orientation="Horizontal" Visible="False">
+                                <Label Text="[ " StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                                <Button Name="SquadLeaveButton" Access="Public"
+                                        Text="{Loc cf-squad-leave-button}"
+                                        StyleClasses="OpenBoth" />
+                                <Label Text=" ]" StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                            </BoxContainer>
+                        </BoxContainer>
+                    </PanelContainer>
+
+                    <!-- Two-Column Layout: ROSTER and SQUAD INFO -->
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+                        <!-- Left Column: ROSTER (Members List) -->
+                        <PanelContainer HorizontalExpand="True" MinWidth="480" MinHeight="300">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat
+                                    BackgroundColor="#1F2A1F"
+                                    BorderColor="#4A7A4A"
+                                    BorderThickness="2" />
+                            </PanelContainer.PanelOverride>
+                            <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                                <!-- ROSTER Header -->
+                                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                                    <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                                    <Label Text=" ROSTER "
+                                           StyleClasses="monospace"
+                                           Modulate="#66AA66" />
+                                    <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                                    <Control HorizontalExpand="True" />
+                                </BoxContainer>
+
+                                <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 6 0 0">
+                                    <BoxContainer Name="SquadMembersContainer" Access="Public"
+                                                   Orientation="Vertical"
+                                                   SeparationOverride="4" />
+                                </ScrollContainer>
+                            </BoxContainer>
+                        </PanelContainer>
+
+                        <Control MinWidth="8" />
+
+                        <!-- Right Column: SQUAD INFO -->
+                        <PanelContainer MinWidth="280" MinHeight="300">
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat
+                                    BackgroundColor="#1F2A1F"
+                                    BorderColor="#4A7A4A"
+                                    BorderThickness="2" />
+                            </PanelContainer.PanelOverride>
+                            <BoxContainer Orientation="Vertical" Margin="10 8" VerticalExpand="True">
+                                <!-- SQUAD INFO Header -->
+                                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                                    <Label Text="╔══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                                    <Label Text=" SQUAD INFO "
+                                           StyleClasses="monospace"
+                                           Modulate="#66AA66" />
+                                    <Label Text="══" StyleClasses="monospace" Modulate="#4A7A4A" />
+                                    <Control HorizontalExpand="True" />
+                                </BoxContainer>
+
+                                <!-- Squad Info Content -->
+                                <BoxContainer Orientation="Vertical" Margin="0 6 0 0" SeparationOverride="3">
+                                    <!-- Members count -->
+                                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                                        <Label Text="> " StyleClasses="monospace" Modulate="#3A5A3A" />
+                                        <Label Text="{Loc cf-squad-info-members}"
+                                               StyleClasses="monospace"
+                                               Modulate="#AA8844" />
+                                        <Control HorizontalExpand="True" />
+                                        <Label Name="SquadInfoMemberCountLabel" Access="Public"
+                                               StyleClasses="monospace"
+                                               Modulate="#66AA66"
+                                               Text="0" />
+                                    </BoxContainer>
+                                    <!-- Faction -->
+                                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                                        <Label Text="> " StyleClasses="monospace" Modulate="#3A5A3A" />
+                                        <Label Text="{Loc cf-squad-info-faction}"
+                                               StyleClasses="monospace"
+                                               Modulate="#AA8844" />
+                                        <Control HorizontalExpand="True" />
+                                        <Label Name="SquadInfoFactionLabel" Access="Public"
+                                               StyleClasses="monospace"
+                                               Modulate="#66AA66"
+                                               Text="---" />
+                                    </BoxContainer>
+                                    <!-- Squad Points -->
+                                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                                        <Label Text="> " StyleClasses="monospace" Modulate="#3A5A3A" />
+                                        <Label Text="{Loc cf-squad-info-points}"
+                                               StyleClasses="monospace"
+                                               Modulate="#AA8844" />
+                                        <Control HorizontalExpand="True" />
+                                        <Label Name="SquadInfoPointsLabel" Access="Public"
+                                               StyleClasses="monospace"
+                                               Modulate="#66AA66"
+                                               Text="0/0" />
+                                    </BoxContainer>
+                                </BoxContainer>
+
+                                <!-- Separator -->
+                                <Label Text="────────────────────────"
+                                       StyleClasses="monospace"
+                                       HorizontalAlignment="Center"
+                                       Modulate="#4A7A4A"
+                                       Margin="0 10 0 6" />
+
+                                <!-- Future Squad Properties Container -->
+                                <BoxContainer Name="SquadPropertiesContainer" Access="Public"
+                                               Orientation="Vertical"
+                                               VerticalExpand="True"
+                                               SeparationOverride="3" />
+                            </BoxContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+                </BoxContainer>
+                </Control>
+            </BoxContainer>
+            </Control>
+
+            <!-- Footer: XP Bar and Terminal-style Buttons -->
+            <BoxContainer Orientation="Horizontal" Margin="0 8 0 0" HorizontalExpand="True">
+                <!-- XP Progress Bar - Left Side -->
+                <PanelContainer Name="XPBarPanel" Access="Public" MinHeight="28" VerticalAlignment="Center">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#1F2A1F"
+                            BorderColor="#4A7A4A"
+                            BorderThickness="1" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Horizontal" Margin="8 4">
+                        <Label Name="XPLevelLabel" Access="Public"
+                               Text="LV 0"
+                               StyleClasses="monospace"
+                               Modulate="#66AA66"
+                               VerticalAlignment="Center" />
+                        <Control MinWidth="8" />
+                        <Label Name="XPProgressLabel" Access="Public"
+                               Text="▯▯▯▯▯▯▯▯▯▯"
+                               StyleClasses="monospace"
+                               Modulate="#66AA66"
+                               VerticalAlignment="Center" />
+                    </BoxContainer>
+                </PanelContainer>
+
+                <Control HorizontalExpand="True" />
+
+                <!-- Buttons - Right Side -->
+                <Label Text="[ " StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                <Button Name="CancelButton" Access="Public"
+                        Text="{Loc cf-special-button-cancel}"
+                        StyleClasses="OpenBoth"
+                        MinWidth="100" />
+                <Label Text=" ]" StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                <Control MinWidth="16" />
+                <Label Text="[ " StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+                <Button Name="ConfirmButton" Access="Public"
+                        Text="{Loc cf-special-button-confirm}"
+                        StyleClasses="OpenBoth"
+                        MinWidth="100" />
+                <Label Text=" ]" StyleClasses="monospace" Modulate="#3A5A3A" VerticalAlignment="Center" />
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</ui:CFSpecialWindow>

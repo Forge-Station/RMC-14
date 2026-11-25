@@ -1,0 +1,31 @@
+# CF Crafting Recipe Categories
+
+- type: CFRecipeCategory
+  id: CFCatWeapons
+  name: cf-cat-weapons
+  priority: 100
+
+- type: CFRecipeCategory
+  id: CFCatArmor
+  name: cf-cat-armor
+  priority: 90
+
+- type: CFRecipeCategory
+  id: CFCatTools
+  name: cf-cat-tools
+  priority: 80
+
+- type: CFRecipeCategory
+  id: CFCatMedical
+  name: cf-cat-medical
+  priority: 70
+
+- type: CFRecipeCategory
+  id: CFCatConstruction
+  name: cf-cat-construction
+  priority: 60
+
+- type: CFRecipeCategory
+  id: CFCatMisc
+  name: cf-cat-misc
+  priority: 10

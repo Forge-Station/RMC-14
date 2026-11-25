@@ -1,0 +1,29 @@
+# Fallout Primary Factions
+# These are separate from NPC factions - used for player reputation system.
+# Global reputation between factions starts at 0 (neutral).
+# Personal reputation is configured per-job via AddComponentSpecial.
+
+# Default/Neutral faction for entities without specific faction assignment
+- type: cfPrimaryFaction
+  id: CFNeutralFaction
+  name: cf-faction-neutral-name
+  description: cf-faction-neutral-desc
+  color: "#808080"
+
+- type: cfPrimaryFaction
+  id: CFNCRFaction
+  name: cf-faction-ncr-name
+  description: cf-faction-ncr-desc
+  color: "#D4A855"
+
+- type: cfPrimaryFaction
+  id: CFLegionFaction
+  name: cf-faction-legion-name
+  description: cf-faction-legion-desc
+  color: "#8B0000"
+
+- type: cfPrimaryFaction
+  id: CFBoSFaction
+  name: cf-faction-bos-name
+  description: cf-faction-bos-desc
+  color: "#4A90D9"

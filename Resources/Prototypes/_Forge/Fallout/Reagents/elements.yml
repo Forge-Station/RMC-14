@@ -1,0 +1,10 @@
+- type: reagent
+  id: FalloutAurum
+  name: reagent-name-fallout-aurum
+  group: Elements
+  desc: reagent-desc-fallout-aurum
+  physicalDesc: reagent-physical-desc-reasonably-metallic
+  flavor: metallic
+  color: "#F7C430"
+  boilingPoint: 2700.0
+  meltingPoint: 1064.76

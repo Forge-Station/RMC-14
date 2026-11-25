@@ -1,0 +1,219 @@
+# =============================================================================
+# CF Solid Fuel Items
+# =============================================================================
+# Items that can be used as fuel in the smelting furnace.
+# Each fuel type has different burn time and heat output.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Base Fuel Item (Abstract)
+# -----------------------------------------------------------------------------
+- type: entity
+  abstract: true
+  id: CFFuelBase
+  parent: BaseItem
+  description: A fuel item for the smelting furnace.
+  components:
+  - type: CFSolidFuel
+    burnTime: 30
+    heatMultiplier: 1.0
+  - type: Tag
+    tags:
+    - CFFuel
+
+# -----------------------------------------------------------------------------
+# Wood Fuel
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFFuelBase
+  id: CFFuelWood
+  name: firewood
+  description: A bundle of dry wood for burning. Low heat output but easy to find.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/materials.rsi
+    state: wood
+  - type: Item
+    size: Normal
+  - type: CFSolidFuel
+    burnTime: 20
+    heatMultiplier: 0.8
+
+# -----------------------------------------------------------------------------
+# Coal Fuel
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFFuelBase
+  id: CFFuelCoal
+  name: coal
+  description: A chunk of coal. Burns hot and long.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: coal
+  - type: Item
+    size: Small
+  - type: CFSolidFuel
+    burnTime: 60
+    heatMultiplier: 1.5
+
+# -----------------------------------------------------------------------------
+# Charcoal (Refined fuel)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFFuelBase
+  id: CFFuelCharcoal
+  name: charcoal
+  description: Refined charcoal. Burns hotter than regular wood.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: coal
+  - type: Item
+    size: Small
+  - type: CFSolidFuel
+    burnTime: 45
+    heatMultiplier: 1.2
+
+# -----------------------------------------------------------------------------
+# Plasma Fuel (High-tier)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFFuelBase
+  id: CFFuelPlasma
+  name: plasma crystal
+  description: A crystallized plasma chunk. Extremely high heat output.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: plasma
+  - type: Item
+    size: Small
+  - type: CFSolidFuel
+    burnTime: 90
+    heatMultiplier: 2.5
+
+# -----------------------------------------------------------------------------
+# Test Fuel (For testing - instant heat)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFFuelBase
+  id: CFFuelTest
+  name: test fuel
+  description: Test fuel that burns extremely fast with high heat. For testing only.
+  suffix: Test
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: bananium
+  - type: Item
+    size: Tiny
+  - type: CFSolidFuel
+    burnTime: 300
+    heatMultiplier: 10.0
+
+# =============================================================================
+# Stackable Fuel Items
+# =============================================================================
+# These fuel items can be stacked and will be consumed one at a time.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Stackable Wood Fuel (Base)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: BaseItem
+  id: CFFuelWoodStackable
+  name: firewood
+  description: A bundle of dry wood for burning. Can be stacked.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/materials.rsi
+    state: wood
+    layers:
+    - state: wood
+      map: ["base"]
+  - type: Appearance
+  - type: Item
+    size: Normal
+  - type: CFSolidFuel
+    burnTime: 20
+    heatMultiplier: 0.8
+  - type: Tag
+    tags:
+    - CFFuel
+  - type: Stack
+    stackType: CFFuelWoodStack
+    baseLayer: base
+    count: 30
+    layerStates:
+    - wood
+    - wood_2
+    - wood_3
+
+- type: entity
+  parent: CFFuelWoodStackable
+  id: CFFuelWoodStackable10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: CFFuelWoodStackable
+  id: CFFuelWoodStackable1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+# -----------------------------------------------------------------------------
+# Stackable Coal Fuel (Base)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: BaseItem
+  id: CFFuelCoalStackable
+  name: coal
+  description: A chunk of coal. Burns hot and long. Can be stacked.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Materials/fuel.rsi
+    state: coal_3
+    layers:
+    - state: coal_3
+      map: ["base"]
+  - type: Appearance
+  - type: Item
+    size: Small
+  - type: CFSolidFuel
+    burnTime: 60
+    heatMultiplier: 1.5
+  - type: Tag
+    tags:
+    - CFFuel
+  - type: Stack
+    stackType: CFFuelCoalStack
+    baseLayer: base
+    count: 30
+    layerStates:
+    - coal_1
+    - coal_2
+    - coal_3
+
+- type: entity
+  parent: CFFuelCoalStackable
+  id: CFFuelCoalStackable10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: CFFuelCoalStackable
+  id: CFFuelCoalStackable1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1

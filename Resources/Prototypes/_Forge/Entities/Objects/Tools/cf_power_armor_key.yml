@@ -1,0 +1,19 @@
+- type: entity
+  parent: BaseItem
+  id: CFPowerArmorMaintenanceKey
+  name: power armor maintenance key
+  description: A specialized tool for quick removal of power armor battery packs.
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/multitool.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Tool
+    qualities:
+    - CFPowerArmorKey
+    useSound:
+      path: /Audio/Items/change_drill.ogg
+  - type: Tag
+    tags:
+    - CFPowerArmorKey

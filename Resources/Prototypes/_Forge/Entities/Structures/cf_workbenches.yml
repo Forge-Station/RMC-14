@@ -1,0 +1,65 @@
+# CF Crafting Workbenches
+
+# Base abstract workbench
+- type: entity
+  abstract: true
+  id: CFWorkbenchBase
+  name: workbench
+  description: A sturdy workbench for crafting items.
+  placement:
+    mode: SnapgridCenter
+  components:
+    - type: Sprite
+      sprite: Structures/Storage/closet.rsi  # Placeholder - replace with actual workbench sprite
+      state: generic
+    - type: Transform
+      anchored: true
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.4,-0.4,0.4,0.4"
+          density: 190
+          mask:
+            - MachineMask
+          layer:
+            - MachineLayer
+    - type: Tag
+      tags:
+        - CFWorkbench
+    - type: ContainerContainer
+      containers:
+        cf_workbench_storage: !type:Container
+        cf_workbench_recipes: !type:Container
+    - type: CFWorkbench
+      storageContainerId: cf_workbench_storage
+      recipesContainerId: cf_workbench_recipes
+      recipeWhitelist:
+        components:
+          - CFBlueprint
+    - type: UserInterface
+      interfaces:
+        enum.CFWorkbenchUiKey.Key:
+          type: CFWorkbenchBui
+    - type: ActivatableUI
+      key: enum.CFWorkbenchUiKey.Key
+      singleUser: true
+    - type: Clickable
+    - type: InteractionOutline
+
+# Test workbench for general crafting
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFWorkbenchGeneral
+  name: general workbench
+  description: A general-purpose workbench for basic crafting.
+
+# Weapon workbench
+- type: entity
+  parent: CFWorkbenchBase
+  id: CFWorkbenchWeapon
+  name: weapon workbench
+  description: A specialized workbench for crafting weapons.

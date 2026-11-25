@@ -1,0 +1,14 @@
+# Reputation Configuration
+# Pattern similar to DamageModifierSet - all values are configurable.
+
+- type: cfReputationConfig
+  id: CFDefaultReputationConfig
+  killPersonalPenalty: -10    # Personal rep lost when killing faction member
+  killGlobalPenalty: -5       # Global rep lost (only for player kills)
+  personalRepMin: -100
+  personalRepMax: 100
+  globalRepMin: -1000
+  globalRepMax: 1000
+  # Optional faction-specific overrides (uncomment to use)
+  # factionKillOverrides:
+  #   CFNCRFaction: -15       # Example: extra penalty for killing NCR

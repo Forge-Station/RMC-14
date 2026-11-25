@@ -1,0 +1,39 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                     xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                     Title="{Loc 'cf-power-armor-ui-title'}"
+                     MinSize="400 300"
+                     SetSize="420 320">
+    <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="10">
+        <!-- Energy Display -->
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 0 10">
+            <Label Text="Energy:" Margin="0 0 5 0"/>
+            <ProgressBar Name="EnergyBar"
+                        HorizontalExpand="True"
+                        SetHeight="25"
+                        MaxValue="1"
+                        Value="0">
+                <Label Name="EnergyLabel"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+            </ProgressBar>
+        </BoxContainer>
+
+        <!-- Module Header -->
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 0 5">
+            <Label Text="Installed Modules" StyleClasses="LabelHeading"/>
+            <Control HorizontalExpand="True"/>
+            <Label Name="ModuleCountLabel" Text="0/3"/>
+        </BoxContainer>
+
+        <!-- Module List -->
+        <PanelContainer VerticalExpand="True" HorizontalExpand="True">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#1B1B1E"/>
+            </PanelContainer.PanelOverride>
+            <ScrollContainer HScrollEnabled="False" VerticalExpand="True" HorizontalExpand="True">
+                <BoxContainer Name="ModuleContainer" Orientation="Vertical" HorizontalExpand="True"/>
+            </ScrollContainer>
+        </PanelContainer>
+    </BoxContainer>
+</controls:FancyWindow>

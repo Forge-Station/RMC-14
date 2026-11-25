@@ -1,0 +1,18 @@
+# CF Crafting Tags
+
+- type: Tag
+  id: CFWorkbench
+
+- type: Tag
+  id: CFBlueprint
+
+- type: Tag
+  id: CFCraftable
+
+# Тестовый тег для проверки workbenchWhitelist в CFCraftingRecipe
+- type: Tag
+  id: CFTestWorkbenchWhitelist
+
+# Тестовый тег для проверки recipeWhitelist в CFCraftingRecipe
+- type: Tag
+  id: CFTestBlueprintWhitelistKey

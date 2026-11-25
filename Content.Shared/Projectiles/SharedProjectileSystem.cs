@@ -29,6 +29,19 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Projectiles;
 
+// ═══════════════════════════════════════════════════════════════════════════
+// FORGE: Embed removal time modifier event
+// Allows systems to modify extraction time (e.g., Strength stat = faster).
+// Used by: Content.Server/_Forge/Special/Modifiers/CFStrengthModifierSystem.cs
+// ═══════════════════════════════════════════════════════════════════════════
+/// <summary>
+///     Raised on embedded item to allow modifying extraction time.
+///     Higher Strength = faster extraction (time is divided by multiplier).
+/// </summary>
+[ByRefEvent]
+public record struct GetEmbedRemovalTimeEvent(EntityUid Embedded, float RemovalTime, EntityUid User);
+// ═══════════════════════════════════════════════════════════════════════════
+
 public abstract partial class SharedProjectileSystem : EntitySystem
 {
     public const string ProjectileFixture = "projectile";
@@ -242,9 +255,18 @@ public abstract partial class SharedProjectileSystem : EntitySystem
 
         args.Handled = true;
 
+        // ═══════════════════════════════════════════════════════════════════════════
+        // FORGE: Apply embed removal time modifiers (e.g., Strength stat)
+        // ═══════════════════════════════════════════════════════════════════════════
+        var removalTime = embeddable.Comp.RemovalTime.Value;
+        var removalEv = new GetEmbedRemovalTimeEvent(embeddable, removalTime, args.User);
+        RaiseLocalEvent(embeddable, ref removalEv, true);
+        removalTime = removalEv.RemovalTime;
+        // ═══════════════════════════════════════════════════════════════════════════
+
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager,
             args.User,
-            embeddable.Comp.RemovalTime.Value,
+            removalTime, // FORGE: was 'embeddable.Comp.RemovalTime.Value'
             new RemoveEmbeddedProjectileEvent(),
             eventTarget: embeddable,
             target: embeddable));

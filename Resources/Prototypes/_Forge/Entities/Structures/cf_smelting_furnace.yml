@@ -1,0 +1,116 @@
+# =============================================================================
+# CF Smelting Furnace Prototypes
+# =============================================================================
+# Furnace workbench for melting metal shavings and casting items.
+# Uses internal temperature tracking (not atmospheric).
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Base Furnace (Abstract)
+# -----------------------------------------------------------------------------
+- type: entity
+  abstract: true
+  id: CFSmeltingFurnaceBase
+  name: smelting furnace
+  description: A furnace for melting metals and casting items. Feed it fuel to heat up.
+  parent: BaseStructure
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/recycling.rsi
+    layers:
+    - state: grinder-o0
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 250
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  # Containers for items
+  - type: ContainerContainer
+    containers:
+      cf_furnace_input: !type:Container
+      cf_furnace_fuel: !type:Container
+  # Solutions for liquids
+  - type: SolutionContainerManager
+    solutions:
+      cf_furnace_liquid_fuel:
+        maxVol: 100
+      cf_furnace_crucible:
+        maxVol: 1000
+  # The main furnace component
+  - type: CFSmeltingFurnace
+    inputContainerId: cf_furnace_input
+    fuelContainerId: cf_furnace_fuel
+    liquidFuelSolutionId: cf_furnace_liquid_fuel
+    crucibleSolutionId: cf_furnace_crucible
+    ambientTemperature: 293.15
+    maxTemperature: 2500
+    heatingRate: 50
+    coolingRate: 10
+    crucibleMaxVolume: 1000
+    castTime: 3
+    solidFuelWhitelist:
+      components:
+      - CFSolidFuel
+  # UI
+  - type: ActivatableUI
+    key: enum.CFSmeltingFurnaceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CFSmeltingFurnaceUiKey.Key:
+        type: CFSmeltingFurnaceBui
+  # Tags
+  - type: Tag
+    tags:
+    - Structure
+    - CFSmeltingFurnace
+
+# -----------------------------------------------------------------------------
+# Standard Furnace
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFSmeltingFurnaceBase
+  id: CFSmeltingFurnace
+  name: smelting furnace
+  description: A basic furnace for melting scrap metal and casting ingots. Burns solid fuel like wood or coal.
+  suffix: Standard
+
+# -----------------------------------------------------------------------------
+# Test Furnace (Fast heating for testing)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFSmeltingFurnaceBase
+  id: CFSmeltingFurnaceTest
+  name: test smelting furnace
+  description: A test furnace with accelerated heating and smelting. For development testing only.
+  suffix: Test, Fast
+  components:
+  - type: CFSmeltingFurnace
+    heatingRate: 500
+    coolingRate: 100
+    castTime: 0.5
+    smeltRatePerSecond: 50  # 10x faster smelting for quick testing
+
+# -----------------------------------------------------------------------------
+# Advanced Furnace (Higher max temp, faster)
+# -----------------------------------------------------------------------------
+- type: entity
+  parent: CFSmeltingFurnaceBase
+  id: CFSmeltingFurnaceAdvanced
+  name: advanced smelting furnace
+  description: An improved furnace capable of reaching higher temperatures for exotic alloys.
+  suffix: Advanced
+  components:
+  - type: CFSmeltingFurnace
+    maxTemperature: 3500
+    heatingRate: 75
+    crucibleMaxVolume: 2000

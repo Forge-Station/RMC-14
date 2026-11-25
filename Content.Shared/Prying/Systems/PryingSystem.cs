@@ -149,7 +149,8 @@ public sealed class PryingSystem : EntitySystem
     {
         var modEv = new GetPryTimeModifierEvent(user);
 
-        RaiseLocalEvent(target, ref modEv);
+        // FORGE: was 'RaiseLocalEvent(target, ref modEv);'
+        RaiseLocalEvent(target, ref modEv, true);
         var doAfterArgs = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(modEv.BaseTime * modEv.PryTimeModifier / toolModifier), new DoorPryDoAfterEvent(), target, target, tool)
         {
             BreakOnDamage = false,

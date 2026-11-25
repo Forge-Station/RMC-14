@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Fallout ingot sprites created for RMC-14 Forge by the development team.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "aluminium"
+    },
+    {
+      "name": "aluminium_2"
+    },
+    {
+      "name": "aluminium_3"
+    },
+    {
+      "name": "aluminium-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "aluminium-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "argentum"
+    },
+    {
+      "name": "argentum_2"
+    },
+    {
+      "name": "argentum_3"
+    },
+    {
+      "name": "argentum-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "argentum-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "aurum"
+    },
+    {
+      "name": "aurum_2"
+    },
+    {
+      "name": "aurum_3"
+    },
+    {
+      "name": "aurum-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "aurum-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "bronze"
+    },
+    {
+      "name": "bronze_2"
+    },
+    {
+      "name": "bronze_3"
+    },
+    {
+      "name": "bronze-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "bronze-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "cuprum"
+    },
+    {
+      "name": "cuprum_2"
+    },
+    {
+      "name": "cuprum_3"
+    },
+    {
+      "name": "cuprum-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "cuprum-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plumbum"
+    },
+    {
+      "name": "plumbum_2"
+    },
+    {
+      "name": "plumbum_3"
+    },
+    {
+      "name": "plumbum-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plumbum-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "steel"
+    },
+    {
+      "name": "steel_2"
+    },
+    {
+      "name": "steel_3"
+    },
+    {
+      "name": "steel-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "steel-inhand-right",
+      "directions": 4
+    }
+  ]
+}

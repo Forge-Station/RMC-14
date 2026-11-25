@@ -1,0 +1,119 @@
+# Lockpicking Test Spawners
+# Use these markers on test maps to spawn lockpicking test setups
+
+# Spawns a complete lockpicking test kit (crate with all tools)
+- type: entity
+  name: Lockpick Test Kit Spawner
+  id: CFSpawnLockpickTestKit
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Structures/Storage/Crates/generic.rsi
+        state: icon
+  - type: ConditionalSpawner
+    prototypes:
+      - CFLockpickTestKit
+
+# Spawns all difficulty crates in a row for testing
+- type: entity
+  name: All Lockable Crates Spawner
+  id: CFSpawnAllLockableCrates
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: red
+      - sprite: Structures/Storage/Crates/secure.rsi
+        state: icon
+  - type: ConditionalSpawner
+    prototypes:
+      - CFSpecialCrateVeryEasy
+      - CFSpecialCrateEasy
+      - CFSpecialCrateMedium
+      - CFSpecialCrateHard
+      - CFSpecialCrateVeryHard
+      - CFSpecialCrateMaster
+
+# Spawns just a standard lockpick
+- type: entity
+  name: Lockpick Spawner
+  id: CFSpawnLockpick
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Forge/Objects/Tools/lockpick.rsi
+        state: icon
+  - type: ConditionalSpawner
+    prototypes:
+      - CFLockpick
+
+# Spawns bobby pins (cheap, breakable)
+- type: entity
+  name: Bobby Pin Spawner
+  id: CFSpawnBobbyPin
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Forge/Objects/Tools/lockpick.rsi
+        state: icon
+  - type: ConditionalSpawner
+    prototypes:
+      - CFBobbyPin
+
+# Spawns master lockpick
+- type: entity
+  name: Master Lockpick Spawner
+  id: CFSpawnMasterLockpick
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: pink
+      - sprite: _Forge/Objects/Tools/lockpick.rsi
+        state: icon
+  - type: ConditionalSpawner
+    prototypes:
+      - CFMasterLockpick
+
+# Spawns electronic lockpick
+- type: entity
+  name: Electronic Lockpick Spawner
+  id: CFSpawnElectronicLockpick
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: pink
+      - sprite: _Forge/Objects/Tools/lockpick.rsi
+        state: icon
+  - type: ConditionalSpawner
+    prototypes:
+      - CFElectronicLockpick
+
+# Random difficulty crate spawner (for loot distribution)
+- type: entity
+  name: Random Locked Crate Spawner
+  id: CFSpawnRandomLockedCrate
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+      - state: blue
+      - sprite: Structures/Storage/Crates/secure.rsi
+        state: icon
+  - type: RandomSpawner
+    prototypes:
+      - CFSpecialCrateVeryEasy
+      - CFSpecialCrateEasy
+      - CFSpecialCrateMedium
+      - CFSpecialCrateHard
+    rarePrototypes:
+      - CFSpecialCrateVeryHard
+      - CFSpecialCrateMaster
+    rareChance: 0.15

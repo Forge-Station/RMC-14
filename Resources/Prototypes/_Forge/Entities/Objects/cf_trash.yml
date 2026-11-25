@@ -1,0 +1,18 @@
+# Trash items spawned when locked crates are smashed open
+# These replace destroyed items based on attacker's Luck stat
+
+- type: entity
+  parent: BaseItem
+  id: CFCrateTrash
+  name: broken junk
+  description: Remains of items destroyed when a container was smashed open.
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/Tins/beans.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: SpaceGarbage
+  - type: Tag
+    tags:
+    - Trash

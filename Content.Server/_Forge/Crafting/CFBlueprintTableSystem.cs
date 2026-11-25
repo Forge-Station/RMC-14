@@ -8,6 +8,8 @@ using Content.Shared._Forge.Crafting.Events;
 using Content.Shared._Forge.Crafting.Prototypes;
 using Content.Shared._Forge.Crafting.Requirements;
 using Content.Shared._Forge.Crafting.UI;
+using Content.Shared._Forge.Special;
+using Content.Shared._Forge.Special.Modifiers;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -217,7 +219,8 @@ public sealed class CFBlueprintTableSystem : CFSharedCraftingSystem
             return;
 
         var craftSpeed = MathF.Max(table.Comp.CraftSpeed, 0.01f);
-        var craftTime = opProto.Time / craftSpeed;
+        var intMultiplier = GetIntelligenceMultiplier(user);
+        var craftTime = (int)Math.Ceiling(opProto.Time / (craftSpeed * intMultiplier));
 
         var doAfterArgs = new DoAfterArgs(
             EntityManager,
@@ -692,5 +695,18 @@ public sealed class CFBlueprintTableSystem : CFSharedCraftingSystem
                 return;
             }
         }
+    }
+
+    /// <summary>
+    /// Gets blueprint work speed multiplier based on user's Intelligence stat.
+    /// </summary>
+    private float GetIntelligenceMultiplier(EntityUid user)
+    {
+        if (TryComp<CFSpecialComponent>(user, out var special))
+        {
+            var intelligence = special.Stats.GetValueOrDefault(CFSpecialStatType.Intelligence, 5);
+            return CFIntelligenceModifierSystem.GetCraftingSpeedMultiplier(intelligence);
+        }
+        return 1.0f;
     }
 }

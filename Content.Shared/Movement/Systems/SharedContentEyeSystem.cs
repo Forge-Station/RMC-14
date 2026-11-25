@@ -8,6 +8,7 @@ using Content.Shared.Movement.Components;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
 using Robust.Shared.Serialization;
+using Content.Shared._Forge.Camera;  // FORGE: Perception-based zoom
 
 namespace Content.Shared.Movement.Systems;
 
@@ -128,6 +129,13 @@ public abstract class SharedContentEyeSystem : EntitySystem
     {
         _eye.SetPvsScale(uid, 1);
         SetZoom(uid, DefaultZoom, eye: component);
+
+        // ═══════════════════════════════════════════════════════════════════════════
+        // FORGE: Allow systems to re-apply stat-based zoom after reset
+        // Used by: Content.Shared/_Forge/Special/Modifiers/CFPerceptionModifierSystem.cs
+        var ev = new CFZoomResetEvent();
+        RaiseLocalEvent(uid, ref ev);
+        // ═══════════════════════════════════════════════════════════════════════════
     }
 
     public void SetMaxZoom(EntityUid uid, Vector2 value, ContentEyeComponent? component = null)

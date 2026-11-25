@@ -50,6 +50,10 @@
         sprite: /Textures/_RMC14/Interface/map_blips.rsi
         state: background_shipside
     - type: MutinyEligible
+    - type: CFPrimaryFactionMember
+      primaryFaction: CFNCRFaction
+      reputation:
+        CFNCRFaction: 50
 
 - type: startingGear
   id: CMGearMaintTech

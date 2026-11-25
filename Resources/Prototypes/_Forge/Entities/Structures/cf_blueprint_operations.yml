@@ -1,0 +1,51 @@
+# Blueprint Table Operations
+
+- type: CFBlueprintOperation
+  id: CFBlueprintRestore
+  time: 3
+  requirements:
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+
+- type: CFBlueprintOperation
+  id: CFBlueprintCopy
+  time: 5
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: Paper
+      count: 1
+      allowDerived: true
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+
+- type: CFBlueprintOperation
+  id: CFBlueprintStudy
+  time: 10
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: Paper
+      count: 2
+      allowDerived: true
+    - !type:CFToolRequirement
+      toolProtoId: Multitool
+      allowDerived: true
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
+
+- type: CFBlueprintOperation
+  id: CFBlueprintRepair
+  time: 8
+  requirements:
+    - !type:CFProtoIdResource
+      protoId: Paper
+      count: 1
+      allowDerived: true
+    - !type:CFStackResource
+      stack: Plastic
+      count: 1
+    - !type:CFTagRequirement
+      tag: Pen
+      iconPrototype: Pen
